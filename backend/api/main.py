@@ -1,0 +1,125 @@
+import logging
+import secrets
+from contextlib import asynccontextmanager
+from datetime import date
+from functools import lru_cache
+
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
+from fastapi.responses import JSONResponse
+from pydantic import ValidationError
+
+from backend.schemas.models import Filters, IncidentInput, Machine, SearchRequest, Severity
+from backend.services.container import Service
+from core.logging import configure_logging
+from database.repositories import DuplicateIncident
+
+
+@lru_cache
+def get_service():
+    return Service()
+
+
+@asynccontextmanager
+async def lifespan(app):
+    configure_logging()
+    yield
+
+
+app = FastAPI(title="Factory Intelligence AI", version="0.1.0", lifespan=lifespan)
+
+
+@app.exception_handler(Exception)
+async def unavailable(request: Request, exc: Exception):
+    logging.getLogger("factory").error(f"dependency_failure type={type(exc).__name__}")
+    return JSONResponse(
+        status_code=503,
+        content={
+            "detail": "Service dependency unavailable. Check configuration and System Health."
+        },
+    )
+
+
+@app.get("/health/live")
+def live():
+    return {"status": "ok", "version": "0.1.0"}
+
+
+@app.get("/health")
+def health(service=Depends(get_service)):
+    return {
+        "status": "ok",
+        "database": service.repository.health(),
+        "embedding_provider": service.embedder.provider,
+        "embedding_identity": service.embedder.identity,
+        "llm_provider": service.settings.llm_provider,
+        "dataset_notice": "Bundled records are SYNTHETIC; user-added provenance may differ.",
+        "writes_require_key": bool(service.settings.api_write_key.get_secret_value()),
+    }
+
+
+@app.post("/search")
+def search(body: SearchRequest, service=Depends(get_service)):
+    return {
+        "hits": [
+            h.model_dump(mode="json", exclude={"incident": {"embedding"}})
+            for h in service.engine.retrieve(body)
+        ]
+    }
+
+
+@app.post("/ask")
+def ask(body: SearchRequest, service=Depends(get_service)):
+    return service.engine.answer(body).model_dump(
+        mode="json", exclude={"historical_incidents": {"__all__": {"incident": {"embedding"}}}}
+    )
+
+
+@app.get("/incidents")
+def incidents(
+    machine: Machine | None = None,
+    severity: Severity | None = None,
+    min_downtime: float | None = Query(None, ge=0),
+    max_downtime: float | None = Query(None, ge=0),
+    date_from: date | None = None,
+    date_to: date | None = None,
+    limit: int = Query(100, ge=1, le=1000),
+    offset: int = Query(0, ge=0, le=10000),
+    service=Depends(get_service),
+):
+    try:
+        filters = Filters(
+            machine=machine,
+            severity=severity,
+            min_downtime=min_downtime,
+            max_downtime=max_downtime,
+            date_from=date_from,
+            date_to=date_to,
+        )
+    except ValidationError as exc:
+        raise HTTPException(422, "Invalid filter range") from exc
+    rows = service.repository.list(filters, limit, offset)
+    return {
+        "incidents": [i.model_dump(mode="json", exclude={"embedding"}) for i in rows],
+        "limit": limit,
+        "offset": offset,
+        "returned": len(rows),
+    }
+
+
+@app.get("/incidents/{incident_id}")
+def incident(incident_id: str, service=Depends(get_service)):
+    row = service.repository.get(incident_id)
+    if row is None:
+        raise HTTPException(404, "Incident not found")
+    return row.model_dump(mode="json", exclude={"embedding"})
+
+
+@app.post("/incidents", status_code=201)
+def create_incident(body: IncidentInput, x_api_key: str = Header(""), service=Depends(get_service)):
+    key = service.settings.api_write_key.get_secret_value()
+    if key and not secrets.compare_digest(key, x_api_key):
+        raise HTTPException(401, "Valid write API key required")
+    try:
+        return service.insert(body).model_dump(mode="json", exclude={"embedding"})
+    except DuplicateIncident as exc:
+        raise HTTPException(409, str(exc)) from exc

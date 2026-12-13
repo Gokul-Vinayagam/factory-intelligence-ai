@@ -1,0 +1,116 @@
+from __future__ import annotations
+
+import sqlite3
+from typing import Protocol
+
+from backend.schemas.models import Filters, Incident
+from embeddings.providers import cosine
+
+
+class DuplicateIncident(ValueError):
+    pass
+
+
+class Repository(Protocol):
+    def insert(self, incident: Incident) -> None: ...
+    def get(self, incident_id: str) -> Incident | None: ...
+    def list(self, filters: Filters, limit: int = 1000, offset: int = 0) -> list[Incident]: ...
+    def search(
+        self, vector: list[float], filters: Filters, limit: int
+    ) -> list[tuple[Incident, float]]: ...
+    def health(self) -> dict: ...
+
+
+class SQLiteRepository:
+    def __init__(self, path, identity):
+        self.path, self.identity = path, identity
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with self.connect() as db:
+            db.execute("PRAGMA journal_mode=WAL")
+            db.execute("CREATE TABLE IF NOT EXISTS metadata (key TEXT PRIMARY KEY, value TEXT)")
+            db.execute(
+                "INSERT OR IGNORE INTO metadata VALUES ('embedding_identity',?)", (identity,)
+            )
+            if (
+                db.execute("SELECT value FROM metadata WHERE key='embedding_identity'").fetchone()[
+                    0
+                ]
+                != identity
+            ):
+                raise ValueError("Embedding provider changed: use a new store")
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS incidents (id TEXT PRIMARY KEY, fingerprint TEXT UNIQUE, machine TEXT, severity TEXT, date TEXT, downtime REAL, payload TEXT NOT NULL)"
+            )
+            db.execute(
+                "CREATE INDEX IF NOT EXISTS incident_filters ON incidents(machine,severity,date,downtime)"
+            )
+
+    def connect(self):
+        return sqlite3.connect(self.path, timeout=30)
+
+    def insert(self, i):
+        if i.embedding_model != self.identity:
+            raise ValueError("Embedding identity mismatch")
+        try:
+            with self.connect() as db:
+                db.execute(
+                    "INSERT INTO incidents VALUES (?,?,?,?,?,?,?)",
+                    (
+                        i.incident_id,
+                        i.fingerprint(),
+                        i.machine,
+                        i.severity,
+                        i.date.isoformat(),
+                        i.downtime_hours,
+                        i.model_dump_json(),
+                    ),
+                )
+        except sqlite3.IntegrityError as exc:
+            raise DuplicateIncident("Incident ID or exact incident content already exists") from exc
+
+    def get(self, incident_id):
+        with self.connect() as db:
+            row = db.execute("SELECT payload FROM incidents WHERE id=?", (incident_id,)).fetchone()
+        return Incident.model_validate_json(row[0]) if row else None
+
+    @staticmethod
+    def clause(f):
+        clauses, values = [], []
+        for col, op, value in [
+            ("machine", "=", f.machine),
+            ("severity", "=", f.severity),
+            ("downtime", ">=", f.min_downtime),
+            ("downtime", "<=", f.max_downtime),
+            ("date", ">=", f.date_from),
+            ("date", "<=", f.date_to),
+        ]:
+            if value is not None:
+                clauses.append(f"{col} {op} ?")
+                values.append(value.isoformat() if hasattr(value, "isoformat") else value)
+        return (" WHERE " + " AND ".join(clauses) if clauses else ""), values
+
+    def list(self, filters, limit=1000, offset=0):
+        clause, values = self.clause(filters)
+        with self.connect() as db:
+            rows = db.execute(
+                "SELECT payload FROM incidents"
+                + clause
+                + " ORDER BY date DESC,id LIMIT ? OFFSET ?",
+                [*values, limit, offset],
+            ).fetchall()
+        return [Incident.model_validate_json(r[0]) for r in rows]
+
+    def search(self, vector, filters, limit):
+        clause, values = self.clause(filters)
+        with self.connect() as db:
+            rows = db.execute("SELECT payload FROM incidents" + clause, values).fetchall()
+        incidents = [Incident.model_validate_json(r[0]) for r in rows]
+        return sorted(
+            [(i, cosine(vector, i.embedding)) for i in incidents],
+            key=lambda item: (-item[1], item[0].incident_id),
+        )[:limit]
+
+    def health(self):
+        with self.connect() as db:
+            count = db.execute("SELECT COUNT(*) FROM incidents").fetchone()[0]
+        return {"provider": "sqlite", "connected": True, "count": count, "count_exact": True}
