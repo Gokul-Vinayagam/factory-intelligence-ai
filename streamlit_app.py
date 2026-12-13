@@ -5,7 +5,7 @@ from app.components import views
 
 st.set_page_config(page_title="Factory Intelligence AI", page_icon="⚙", layout="wide")
 st.markdown(
-    """<style>.block-container{max-width:1400px;padding-top:2rem}
+    """<style>.block-container{max-width:1400px;padding-top:4.5rem}
 [data-testid="stSidebar"]{border-right:1px solid #203148}
 [data-testid="stMetric"]{background:#111f32;border:1px solid #24364d;border-radius:12px;padding:18px}
 [data-testid="stMetricLabel"]{font-size:.7rem;letter-spacing:.05em;color:#9bb0c6}

@@ -26,6 +26,8 @@ def main():
                     "run",
                     "streamlit_app.py",
                     "--server.port=8501",
+                    "--server.address=127.0.0.1",
+                    "--browser.serverAddress=127.0.0.1",
                 ],
             ]:
                 processes.append(subprocess.Popen(command, cwd=ROOT, stdout=output, stderr=output))

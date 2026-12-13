@@ -1,0 +1,37 @@
+services:
+  backend:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SQLITE_PATH: /app/runtime/incidents.db
+      EMBEDDING_CACHE: /app/runtime/embeddings.db
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - runtime:/app/runtime
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=10)"]
+      interval: 20s
+      timeout: 15s
+      start_period: 45s
+      retries: 5
+  dashboard:
+    build: .
+    command: ["streamlit", "run", "streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    environment:
+      BACKEND_URL: http://backend:8000
+      API_WRITE_KEY: ${API_WRITE_KEY:-}
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+volumes:
+  runtime:
