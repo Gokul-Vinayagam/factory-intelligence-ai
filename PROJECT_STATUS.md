@@ -1,43 +1,46 @@
-# FACTORY INTELLIGENCE AI — current handoff
+# FACTORY INTELLIGENCE AI — standalone handoff
 
 Updated: 14 December 2026 (Asia/Kolkata).
 
-## Current result
+## Permanent architecture
 
-Recovered offline application implemented. **51 tests passed; 94% measured core
-coverage**. Lint and formatting passed. All six dashboard pages rendered in
-Streamlit's test harness. Generated and validated 500 SYNTHETIC records; a fresh
-50-question hash retrieval benchmark completed. Exact outputs are in
-`tests/results/` and `evaluation/results/hash/`.
+SQLite is the primary persistent database. Default operation must require no
+internet, cloud account/database, API key, external authentication or external LLM.
+All six pages use local FastAPI, local embeddings and deterministic evidence.
+Preserve this permanent requirement in future work.
 
-| Requirement | Status |
+## Completed changes
+
+Existing SQLite, dataset, RAG and dashboard features were preserved. Added default
+OFFLINE_MODE=true, cloud-provider rejection, local-only verified MiniLM loading,
+explicit online model preparation, local backend validation, localhost startup,
+local API docs, optional-only Astra dependency and offline Docker configuration.
+Documented platform-matched wheel preparation, offline installation, model transfer,
+image transfer, data backups and explicit vector migration. No dataset regeneration.
+
+## Actual verification
+
+**65 tests passed; 96% core coverage.** Existing tests and new offline tests ran.
+Real acceptance passed all six pages, UI logging, search, deterministic answers,
+no-match handling and separate backend-process restart. The temporary SQLite store
+retained 501 records. Server non-loopback DNS/socket operations and external
+browser page requests were denied; zero external attempts were observed.
+Evidence: tests/results/pytest.txt, junit.xml and offline-runtime.json.
+
+| Scope | Status |
 |---|---|
-| FastAPI, schema validation, error redaction, structured logs | Implemented; tested |
-| SQLite persistent insertion, duplicate handling and filtering | Implemented; tested |
-| Cached local hash embeddings | Implemented; tested |
-| Pinned sentence-transformers MiniLM provider | Implemented; recovery run not repeated |
-| Astra vector collection and metadata filters | Implemented; SDK adapter mock-tested |
-| Live Astra connection | BLOCKED: no credentials supplied |
-| Retrieval, reranking, citations, abstention, downtime range | Implemented; tested |
-| Optional compatible LLM selection and deterministic fallback | Implemented; mock-tested; no live LLM call |
-| Six-page Streamlit dashboard and incident logging | Implemented; UI rendering and API insertion tested |
-| Synthetic dataset and statistics | 500 validated; 125 records per machine |
-| Evaluation | 50 questions; JSON, CSV, Markdown and SVG generated |
-| Tests, lint and coverage | Passed on recovered source |
-| GitHub Actions | Configured; no hosted run claimed |
-| Docker and Compose | Files supplied, YAML parsed; runtime unverified (Docker absent) |
-| Documentation, logo, hero and diagrams | Included |
-| Screenshots and recording | Real desktop/mobile captures and demo recording completed; mobile overflow check passed |
-| GitHub push and hosted deployment | BLOCKED: no destination remote/hosting authorization configured |
+| Local hash runtime without API keys/accounts | Passed with external requests denied |
+| SQLite persistence after process restart | Passed, including UI-added incident |
+| Existing search, filters, citations, downtime and dashboard | Tests passed |
+| Local MiniLM loading options and artifact integrity | Mock-tested; real weights not exercised this turn |
+| Disconnected Python/wheel installation | Documented; not tested on clean target OS |
+| Docker runtime/network/volume behavior | Unverified: Docker unavailable |
+| Optional cloud integrations | Retained, disabled; not acceptance gates |
+| GitHub/hosted deployment | Not required for standalone use; not performed |
 
-## Fresh measured benchmark
-
-Hash provider, SQLite exact cosine; threshold 0.32; 500 synthetic records.
-Recall@1: 0.0972; Recall@3: 0.2916; Recall@5: 0.4860; Hit Rate@3: 1.0;
-MRR@5: 1.0; no-match accuracy: 10/10; filter correctness: 1.0;
-positive match rate: 1.0. Mean retrieval latency: 12.1193 ms; p95: 32.896 ms.
-These are template-linked regression results, not independent industrial
-accuracy or production reliability. See the benchmark report for denominators.
+The prior 50-question hash benchmark remains in evaluation/results/hash. Retrieval
+logic and dataset did not change, so it was not rerun. These template-linked
+metrics are not independent industrial accuracy or failure-forecasting claims.
 
 ## Recovery note
 
@@ -49,22 +52,13 @@ MiniLM's recovered code has not been rerun against downloaded weights, to respec
 the request to use fewer credits. The original Git objects were lost; the supplied
 bundle contains new, meaningful recovery milestones, not invented old history.
 
-## Budget
+## Cost and next steps
 
-Last user-reported balance: 58%. User permitted up to 50 percentage points this
-week, then requested lower consumption. Actual coding-credit usage and an updated
-balance are not exposed to this agent and cannot be calculated reliably. No paid
-embedding or LLM APIs, purchases, upgrades or deployments were used. Local
-deterministic fixtures and one recovered verification pass kept costs down.
+The current credit percentage was not supplied (latest prompt has a placeholder).
+Actual platform credit usage cannot be measured here. Changes were incremental;
+no model weights, paid APIs or cloud infrastructure were used for this change.
 
-## Next actions, in priority order
-
-1. Supply the intended GitHub destination; inspect it before publishing these commits.
-2. Supply Astra endpoint/token through private environment configuration; run setup,
-   explicit seed and measured live smoke checks.
-3. Recheck the pinned semantic provider on the deployment host, then calibrate
-   retrieval and abstention on independent positive and hard negative questions.
-4. Run Docker/Compose on a Docker-equipped host and deploy only after health checks.
-5. Add per-user authentication, authorization, rate limits and operational controls
-   before exposing real incident records or accepting multiple concurrent writers.
-
+The standalone hash-mode acceptance criterion is verified on this host. Optional
+next checks are a clean offline install on the target platform, Docker execution
+on a Docker-equipped machine, and real MiniLM inference with prepared weights.
+None requires Astra or an external LLM. Preserve runtime/ when upgrading.

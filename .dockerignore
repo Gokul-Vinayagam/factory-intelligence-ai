@@ -12,3 +12,5 @@ tests
 assets/screenshots
 *.zip
 history.bundle
+models
+wheelhouse

@@ -74,7 +74,7 @@ def test_query_and_input_validation():
 )
 def test_credentials(options):
     with pytest.raises(ValidationError):
-        Settings(_env_file=None, **options)
+        Settings(_env_file=None, offline_mode=False, **options)
 
 
 def test_embeddings_cache(settings, monkeypatch):

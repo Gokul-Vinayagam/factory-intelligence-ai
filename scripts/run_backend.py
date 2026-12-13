@@ -1,3 +1,5 @@
+import os
+
 import uvicorn
 
 from backend.services.container import Service
@@ -11,7 +13,12 @@ def main():
         service = Service(settings)
         if service.repository.health()["count"] == 0:
             print(seed(service))
-    uvicorn.run("backend.api.main:app", host="0.0.0.0", port=8000, access_log=False)
+    uvicorn.run(
+        "backend.api.main:app",
+        host=os.getenv("FACTORY_BIND_HOST", "127.0.0.1"),
+        port=8000,
+        access_log=False,
+    )
 
 
 if __name__ == "__main__":

@@ -128,6 +128,7 @@ def test_astra_adapter(service):
     ],
 )
 def test_invalid_llm_content(service, settings, content):
+    settings.offline_mode = False  # Explicit opt-in; transport remains mocked.
     hits = service.engine.retrieve(SearchRequest(query="CNC spindle vibration bearing wear"))
     response = MagicMock()
     response.json.return_value = {"choices": [{"message": {"content": content}}]}
@@ -138,6 +139,7 @@ def test_invalid_llm_content(service, settings, content):
 
 
 def test_valid_llm_selection(service, settings):
+    settings.offline_mode = False  # Explicit opt-in; transport remains mocked.
     hits = service.engine.retrieve(SearchRequest(query="CNC spindle vibration bearing wear"))
     identifier = hits[0].incident.incident_id
     response = MagicMock()

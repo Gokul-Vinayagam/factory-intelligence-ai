@@ -4,7 +4,7 @@
 
 **AI-Powered Industrial Breakdown Intelligence & Predictive Maintenance Assistant.**
 
-An evidence-first maintenance portfolio application for CNC machines, conveyors,
+A standalone, evidence-first maintenance application for CNC machines, conveyors,
 industrial presses and air compressors. A technician describes symptoms; the app
 retrieves similar incident records, exposes documented causes and historical
 actions, and computes a downtime range only when the retrieved evidence supports it.
@@ -21,12 +21,29 @@ This application demonstrates how validated records, vector retrieval, metadata
 filters, citations and explicit abstention can make that knowledge inspectable.
 Historical fixes are observations, not guaranteed safe repair procedures.
 
+## Standalone by default — permanent architecture
+
+SQLite is the permanent primary database. FastAPI and Streamlit run locally;
+incidents, queries and embeddings stay on your machine. **No Astra account, cloud
+database, API key, external authentication or internet connection is required
+during normal runtime.** All six pages use this same local backend.
+
+`OFFLINE_MODE=true` (the default) rejects external database and LLM providers.
+Hash embeddings require no model download, and evidence answers are deterministic,
+not an external LLM response. Telemetry and Streamlit address autodetection are
+disabled by local startup settings. The dashboard rejects remote backend URLs;
+the API reference at `/docs` is served locally without CDN scripts.
+
+Python and dependencies must first be installed. For a disconnected machine,
+prepare wheels and optional model weights on a connected machine in advance.
+See [the offline installation procedure](docs/DEPLOYMENT.md).
+
 ## Features
 
 - Six Streamlit pages: Executive Overview, AI Breakdown Copilot, Incident Explorer,
   Log New Incident, Analytics and System Health.
 - FastAPI with Pydantic validation, structured logging, health checks and optional write-key authentication.
-- Persistent SQLite demo mode and AstraPy 2.3+ vector collection adapter.
+- Persistent local SQLite primary database; legacy Astra adapter is optional and disabled.
 - Cached local embeddings: zero-download lexical hash baseline or pinned MiniLM semantic model.
 - Machine, severity, downtime and date filters; vector candidates plus application-level reranking.
 - Retrieved incident citations, constrained optional LLM selection, deterministic fallback and no-match responses.
@@ -68,32 +85,43 @@ streamlit run streamlit_app.py
 
 Open [the dashboard](http://localhost:8501) or [API documentation](http://localhost:8000/docs).
 The default mode needs no credentials or paid APIs. Data and vectors persist in
-`runtime/`. To configure other providers, copy `.env.example` to `.env`.
+`runtime/` across process and machine restarts. Keep this directory when upgrading.
+Relative data paths resolve against the project root, independently of your shell's
+working directory. Copy `.env.example` to `.env` only if customization is needed.
+For automatic first-run seeding, use `python -m scripts.run_backend` instead of
+the seed and uvicorn commands; it seeds only an empty SQLite database.
 
-For semantic search, install CPU PyTorch and `requirements-semantic.txt`, set
-`EMBEDDING_PROVIDER=sentence-transformers`, then use a **new SQLite path or Astra
-collection** and reingest. Changing the model or revision must not reuse a store
-containing incompatible vectors. The first model download needs network access.
+For semantic search, prepare CPU dependencies and local MiniLM weights in advance
+with `python -m scripts.prepare_model --download` on a connected preparation
+machine. Then set `EMBEDDING_PROVIDER=sentence-transformers` and
+`EMBEDDING_MODEL_PATH` to the copied model directory. Runtime uses
+`local_files_only=True`, verifies the artifact's hashes and never downloads or
+silently falls back to another model. Missing or modified weights fail clearly.
+Use a **new SQLite path** and reingest when changing embedding identities. Existing
+hash stores remain compatible; legacy MiniLM stores require explicit reembedding
+because local artifact hashes are now part of their identity.
 
-## Astra, LLM and deployment
+## Optional legacy integrations
 
-See [deployment and Astra setup](docs/DEPLOYMENT.md) for exact configuration.
-Supply `ASTRA_DB_API_ENDPOINT` and `ASTRA_DB_APPLICATION_TOKEN`; provision using
-`python -m scripts.setup_astra`, then explicitly seed with
-`python -m scripts.seed --allow-astra`. No live Astra connection is claimed without
-credentials. Mock adapter tests validate calls, not remote availability.
+Existing Astra and compatible-LLM adapters are retained for explicit optional use,
+not as dependencies of the standalone product. `astrapy` is no longer part of
+the base installation. Both adapters are rejected with `OFFLINE_MODE=true`.
+Enabling them requires an explicit change to `OFFLINE_MODE=false` plus provider
+selection and configuration, and abandons the offline guarantee. Cloud adapters
+can transmit records/questions when enabled; never enable them unintentionally.
+See the optional-integration section of [deployment documentation](docs/DEPLOYMENT.md).
 
-The optional `openai-compatible` LLM provider accepts a base URL, model and API key.
-It selects evidence IDs only. Invalid citations or provider failures fall back to
-deterministic evidence composition. A ChatGPT subscription does not imply API access.
+## Local Docker
 
 ```bash
 docker compose up --build
 ```
 
 Docker Compose v2.24+ starts both services, seeds an empty local database and
-persists it in a named volume. Default host ports are bound to localhost.
-Docker build/startup remains unverified where Docker is unavailable.
+persists it in a named volume. Default host ports are bound to localhost, and
+the containers share an internal network. Compose forces SQLite, deterministic
+answers and offline mode. Prebuilt images can be transferred using `docker save`
+and `docker load`. Docker runtime remains unverified here because Docker is unavailable.
 
 ## Evaluation and tests
 
@@ -102,6 +130,7 @@ pip install -r requirements-dev.txt
 ruff check .
 ruff format --check .
 pytest --cov --cov-report=term
+python -m scripts.verify_offline
 python -m evaluation.run
 # Optional after installing semantic dependencies:
 python -m evaluation.run --provider sentence-transformers --output evaluation/results/minilm
@@ -117,6 +146,15 @@ The 40 positive questions and 10 out-of-domain negatives are a template-linked
 regression set, not an independent industrial benchmark. Subjective answer quality,
 hard in-domain abstention, live Astra performance and production reliability are
 not established by these numbers. All results refer to the recorded run and provider.
+
+**Current verification:** 65 tests passed; 96% core coverage. The real offline
+acceptance run exercised all six pages, UI incident logging, search, deterministic
+answers, abstention and a separate backend process restart with persisted data.
+Python server egress and external browser requests were denied; zero external
+attempts were observed. [Machine-readable evidence](tests/results/offline-runtime.json).
+This validates local hash mode on this host. Local-only MiniLM loading and artifact
+integrity are unit-tested with a mocked model, not a downloaded real MiniLM run;
+Docker and platform-specific offline installation have not been exercised here.
 
 ## Visuals
 
@@ -152,4 +190,4 @@ and logging · `database/` adapters · `embeddings/` cache and providers · `rag
 retrieval and evidence composition · `data/` synthetic fixtures · `evaluation/`
 questions and measured reports · `tests/` offline verification · `docs/` deployment.
 
-MIT licensed. No GitHub publication or hosted deployment is claimed by this archive.
+MIT licensed. No GitHub publication or hosted deployment is required or claimed.

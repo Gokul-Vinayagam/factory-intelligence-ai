@@ -9,11 +9,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore")
+    offline_mode: bool = True
     database_provider: Literal["sqlite", "astra"] = "sqlite"
     sqlite_path: Path = ROOT / "runtime/incidents.db"
     embedding_provider: Literal["hash", "sentence-transformers"] = "hash"
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     embedding_revision: str = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    embedding_model_path: Path = ROOT / "models/all-MiniLM-L6-v2"
     embedding_dimension: int = Field(384, ge=32, le=4096)
     embedding_cache: Path = ROOT / "runtime/embeddings.db"
     similarity_threshold: float = Field(0.32, ge=0, le=1)
@@ -29,6 +31,16 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def credentials(self):
+        if self.offline_mode and (
+            self.database_provider != "sqlite" or self.llm_provider != "deterministic"
+        ):
+            raise ValueError(
+                "OFFLINE_MODE=true requires SQLite and deterministic answers; external providers are disabled"
+            )
+        for field in ("sqlite_path", "embedding_cache", "embedding_model_path"):
+            value = getattr(self, field)
+            if not value.is_absolute():
+                setattr(self, field, ROOT / value)
         if self.database_provider == "astra" and not (
             self.astra_db_api_endpoint and self.astra_db_application_token.get_secret_value()
         ):

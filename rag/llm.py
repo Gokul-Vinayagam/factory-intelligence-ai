@@ -24,6 +24,8 @@ class OpenAICompatibleSelector:
         self.settings = settings
 
     def select(self, query, hits):
+        if self.settings.offline_mode:
+            raise ValueError("External LLM disabled by OFFLINE_MODE; no request was sent")
         token = self.settings.llm_api_key.get_secret_value()
         evidence = [
             {

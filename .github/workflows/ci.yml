@@ -20,6 +20,10 @@ jobs:
           python -m scripts.validate_data
       - name: Tests and coverage
         run: pytest --cov --cov-report=xml --cov-report=term --cov-fail-under=80
+      - name: Local runtime acceptance with external networking denied
+        run: |
+          playwright install --with-deps chromium --only-shell
+          python -m scripts.verify_offline
       - name: Reproduce benchmark
         run: python -m evaluation.run --output evaluation/results/ci
       - name: Validate Compose and build container
@@ -31,4 +35,5 @@ jobs:
           name: quality-evidence
           path: |
             coverage.xml
+            tests/results/offline-runtime.json
             evaluation/results/ci/

@@ -1,86 +1,177 @@
-# Configuration and deployment
+# Standalone installation and operation
 
-## Astra DB
+The permanent primary architecture is local Streamlit → local FastAPI → SQLite,
+local embeddings and deterministic evidence composition. No account, API key,
+external authentication, external database or internet is needed at runtime.
 
-1. Choose an Astra DB Serverless database supporting vector collections. Verify
-   your account's current free allocation; no subscription purchase is required by this code.
-2. Copy `.env.example` to `.env` and set `DATABASE_PROVIDER=astra`,
-   `ASTRA_DB_API_ENDPOINT`, `ASTRA_DB_APPLICATION_TOKEN`, `ASTRA_DB_KEYSPACE` and a
-   new `ASTRA_DB_COLLECTION`. Never commit `.env` or a real token.
-3. Choose hash or sentence-transformers embeddings before provisioning. MiniLM
-   produces 384 dimensions. Keep the supplied pinned revision for the supplied
-   model; if changing models, change `EMBEDDING_REVISION` too.
-4. Run `python -m scripts.setup_astra`. It creates a cosine vector collection with
-   selective metadata indexes. It never drops or overwrites an existing collection.
-5. Run `python -m scripts.seed --allow-astra`. This is an explicit cloud write of
-   500 synthetic records. Reruns skip known duplicates; embeddings are cached.
-6. Start the API, call `/health`, then `/search` with machine and severity filters.
-   Record observed results before marking live integration passed.
+## Normal installation on a connected machine
 
-The adapter was implemented against official AstraPy 2.3+ documentation:
+Use Python 3.12 and run commands from the project root:
 
-- https://docs.datastax.com/en/astra-api-docs/_attachments/python-client/astrapy/info.html
-- https://docs.datastax.com/en/astra-api-docs/_attachments/python-client/astrapy/collection.html
+```bash
+python -m venv .venv
+# Linux/macOS:
+source .venv/bin/activate
+# Windows PowerShell instead: .venv\Scripts\Activate.ps1
+pip install -r requirements.lock
+python -m scripts.run_backend
+```
 
-It uses `DataAPIClient.get_database`, `CollectionDefinition.builder()` with
-`with_vector_dimension`, `with_vector_metric` and `with_indexing`; query uses
-`find(filter, sort={"$vector": vector}, include_similarity=True)`. Raw cosine is
-recomputed on returned vectors for a consistent confidence gate. No native hybrid
-search is claimed. Provider/model identity separates caches and stored vectors.
+In a second activated terminal: `streamlit run streamlit_app.py`.
+Open http://127.0.0.1:8501. Local API reference: http://127.0.0.1:8000/docs.
+The first backend start seeds an empty database; subsequent starts preserve records.
+No `.env` file is required. Defaults are SQLite, hash embeddings, deterministic
+answers and `OFFLINE_MODE=true`. Local single-user operation needs no password/key.
 
-## Local storage and security
+## Install on a disconnected machine
 
-SQLite uses transactions, WAL, parameterized queries, a unique incident ID and a
-unique content fingerprint. It is a small-dataset offline demo store, not a
-distributed vector database. Astra uses atomic `_id` uniqueness and a non-atomic
-content precheck; serialize ingestion before relying on content uniqueness with
-multiple writers. External writers must not mix embedding models in a collection.
+An offline machine still needs Python and compatible dependency files. Prepare
+on a connected machine matching the target **OS, CPU architecture and Python
+minor version**. Linux wheels are not a Windows installer.
 
-Set `API_WRITE_KEY` before exposing writes. A shared key is service authentication,
-not per-user authorization. Read routes expose incident data. Before hosting real
-records add user authentication, tenant controls, TLS, rate limiting, request-size
-limits, audit logs, retention policies and backups. Errors and structured logs omit
-exception text so SDK secrets are not accidentally returned. Never connect the
-application to machine-control systems or use it to authorize repairs.
+On the connected preparation machine:
 
-## Streamlit Community Cloud
+```bash
+python -m pip download --only-binary=:all: -r requirements.lock --dest wheelhouse
+```
 
-Deploy `streamlit_app.py` from GitHub with Python 3.12. Deploy FastAPI separately
-and set a reachable HTTPS `BACKEND_URL` and matching `API_WRITE_KEY` in Streamlit
-secrets. Root secrets can be provided as environment variables. The dashboard
-does not launch a backend on Community Cloud. A hosted `localhost` URL refers to
-the dashboard's own host, not your backend. Use Astra for persistent hosted records;
-local cloud disk may be ephemeral. Check current host memory and service limits.
+Copy the source, lock, complete wheelhouse and a suitable Python installer to the
+disconnected machine. Install Python, create/activate a virtual environment, then:
 
-Official instructions:
-https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy
+```bash
+python -m pip install --no-index --find-links wheelhouse -r requirements.lock
+python -m scripts.run_backend
+# Second terminal:
+streamlit run streamlit_app.py
+```
 
-## Backend and Docker
+Hash mode needs **no model files or downloads**. Do not run package/model download
+commands or a Docker build requiring downloads during offline runtime. If a wheel
+is unavailable, prepare/build it on a matching connected machine first. This source
+archive does not bundle Python, wheels, Docker images or real MiniLM weights.
+Platform-specific air-gapped installation is documented, not claimed tested on
+every platform.
 
-Run `uvicorn backend.api.main:app --host 0.0.0.0 --port 8000 --no-access-log` behind
-an authenticated HTTPS proxy. `/health/live` checks the process and `/health`
-performs a database read. Provision cloud schema explicitly before deployment.
-The Compose default image uses hash embeddings and non-root users; no model
-download occurs. A semantic image must add CPU PyTorch, the semantic requirements
-and a persistent model cache. Do not run multiple replicas against independent SQLite files.
+## Optional local MiniLM semantic embeddings
 
-Compose uses an optional `.env` file (requires v2.24+) and a named database volume.
-Do not delete the volume if it contains records you need. The supplied workflow
-validates Compose and builds the Docker image on a Docker-equipped runner; a
-configured workflow is not a successful hosted CI run.
+MiniLM runs on your CPU. Prepare dependencies and weights before disconnecting:
 
-## Optional inference
+1. Create a clean preparation venv on a matching connected machine.
+2. Install CPU PyTorch: `pip install torch --index-url https://download.pytorch.org/whl/cpu`.
+3. Install `pip install -r requirements-semantic.txt`.
+4. Run `python -m scripts.prepare_model --download`. This explicit online step is
+   never called by the app. The pinned public MiniLM revision requires no account
+   or token. Verified existing artifacts are reused; incomplete directories fail.
+5. Freeze the environment: `pip freeze > requirements-offline-semantic.lock`.
+   Download its wheels: `pip download --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-offline-semantic.lock --dest wheelhouse`.
+6. Transfer the frozen lock, wheels and complete `models/all-MiniLM-L6-v2/`
+   directory. Install using `pip install --no-index --find-links wheelhouse -r requirements-offline-semantic.lock`.
+7. Configure `.env`:
 
-Set `LLM_PROVIDER=openai-compatible`, `LLM_BASE_URL`, `LLM_MODEL` and any required
-`LLM_API_KEY`. A local compatible provider can avoid inference charges. External
-providers may bill separately. Queries, selected symptoms and causes are sent to
-that provider. The model can select only supplied IDs: free-form repair commands
-and numerical estimates are not accepted. Malformed responses fall back safely.
+```dotenv
+OFFLINE_MODE=true
+DATABASE_PROVIDER=sqlite
+LLM_PROVIDER=deterministic
+EMBEDDING_PROVIDER=sentence-transformers
+EMBEDDING_MODEL_PATH=models/all-MiniLM-L6-v2
+SQLITE_PATH=runtime/incidents-minilm.db
+```
 
-## GitHub
+Keep the default model/revision/dimension unless deliberately preparing a different
+compatible artifact. `factory-model.json` records model, revision, dimension and
+file SHA-256 hashes. Runtime verifies them, passes only the local directory to
+SentenceTransformer, sets `local_files_only=True`, and disables remote code,
+Hub access and telemetry. Missing or modified files fail clearly. Content identity
+joins the vector-cache/database identity. Relocating identical weights is safe;
+changing weights changes the identity.
 
-No destination remote was supplied for this project. The archive includes a
-`history.bundle` of recovered milestones. To restore history, run
-`git clone history.bundle factory-intelligence-ai`. Inspect the intended remote
-before adding it and pushing; do not overwrite existing history or force-push.
-No repository creation, push or deployment has been performed.
+**Never change models in place over existing vectors.** Hash stores stay compatible.
+Legacy MiniLM stores require an explicit new store and reembedding because their
+old identity did not include artifact hashes. `python -m scripts.seed` reembeds the
+bundled data; user-added records must also be exported and reinserted explicitly.
+Keep the old database until migration is verified. No automatic migration/deletion.
+
+The local loader and integrity checks are unit-tested with mocks. Real MiniLM
+offline inference was not repeated for this change; verify it on the target host
+before claiming semantic-mode acceptance there.
+
+Official loader reference: https://sbert.net/docs/package_reference/sentence_transformer/model.html
+
+## Persistence and privacy
+
+`runtime/incidents.db` stores records/vectors; `runtime/embeddings.db` is the cache.
+Relative paths resolve against the project root. Restarting does not reset files.
+For a simple consistent backup, stop the backend and copy the entire `runtime/`
+directory. Do not delete it, overwrite it with a fresh archive, or run
+`docker compose down -v` if you need the records. Protect local files with normal
+OS permissions and disk encryption as appropriate.
+
+Default servers bind to loopback. Telemetry is disabled, Streamlit's browser
+address is explicit, and API docs have no CDN scripts. Offline mode rejects remote
+backend URLs; Docker alone allows the fixed `backend` service for internal traffic.
+No questions or incident records go to third parties in default operation.
+No write key is required locally. `.env`, secrets, runtime databases, wheel caches
+and model directories are excluded from Git.
+
+## Docker, including disconnected operation
+
+On a connected preparation machine with Docker and Compose v2.24+:
+
+```bash
+docker compose build
+docker compose up
+```
+
+Both services use `factory-intelligence-ai:standalone`. The image includes hash
+mode and no mandatory cloud SDK. Compose forces SQLite/deterministic/offline mode,
+uses a persistent named volume and internal network, and publishes only localhost
+ports. Containers run as a non-root user. SQLite is seeded only when empty.
+
+Prepare an offline target by transferring a prebuilt image:
+
+```bash
+# Connected machine:
+docker save factory-intelligence-ai:standalone -o factory-intelligence-ai-image.tar
+# Disconnected machine after transferring the image and Compose file:
+docker load -i factory-intelligence-ai-image.tar
+docker compose up --no-build --pull never
+```
+
+Docker itself must already be installed. An offline source build also needs its
+base image and wheels locally; source alone does not supply them. The default image
+omits semantic dependencies/weights. A semantic variant must prepare these and mount
+its model read-only. Docker is unavailable here: configuration was parsed, but
+image build, networking and volume behavior remain unverified on an actual host.
+
+## Verification
+
+`pytest --cov` runs the existing suite plus offline tests: no credentials/cloud SDKs,
+network-denied deterministic answers and abstention, six-page rendering, remote-URL
+rejection, model artifact/loader checks and fresh-interpreter persistence.
+
+For browser acceptance, prepare dev dependencies and Playwright Chromium, then
+run `python -m scripts.verify_offline`. It uses temporary data, denies server
+non-loopback DNS/socket attempts, blocks external browser page requests, logs an
+incident through the UI, restarts FastAPI and verifies 501 persisted records.
+Evidence is in `tests/results/offline-runtime.json`. This passed in hash mode with
+zero observed external attempts. It is application-level denial, not an OS-wide
+firewall audit. It never modifies the user's incident database.
+
+## Optional legacy integrations — outside standalone acceptance
+
+Existing Astra and compatible-LLM adapters remain optional and disabled. Keep
+`OFFLINE_MODE=true` for local use. No connected integration is an acceptance gate.
+
+For intentional Astra use: install `requirements-cloud.txt`, set
+`OFFLINE_MODE=false`, `DATABASE_PROVIDER=astra`, endpoint/token/keyspace/collection,
+then explicitly run `scripts.setup_astra` and `scripts.seed --allow-astra`.
+No live Astra verification is claimed; existing adapter mock tests remain.
+
+For intentional external inference: set `OFFLINE_MODE=false`,
+`LLM_PROVIDER=openai-compatible`, URL/model and any required key. It sends the
+question and selected evidence to the configured endpoint, outside the standalone
+privacy guarantee. Invalid output still falls back to evidence composition.
+Default deterministic answers do not use an external LLM.
+
+No GitHub account or hosting service is needed to run locally. The bundled Git
+history supports optional publication; no remote push/deployment was performed.

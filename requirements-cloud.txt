@@ -1,0 +1,2 @@
+# Optional legacy Astra adapter; not needed for standalone installation.
+astrapy>=2.3,<3

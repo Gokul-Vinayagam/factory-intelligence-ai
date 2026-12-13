@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "embedding_provider": "hash",
+  "llm_provider": "deterministic",
+  "database": "sqlite",
+  "dashboard_pages": 6,
+  "ui_insert": true,
+  "backend_process_restart": true,
+  "persisted_records": 501,
+  "no_match_fallback": true,
+  "server_external_attempts": [],
+  "browser_external_requests": [],
+  "scope": "Python server socket audit denies non-loopback DNS/connect; browser routes deny external page requests. Real MiniLM weights and Docker not exercised."
+}

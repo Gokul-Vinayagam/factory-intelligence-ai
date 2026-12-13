@@ -1,3 +1,5 @@
+import html
+import json
 import logging
 import secrets
 from contextlib import asynccontextmanager
@@ -5,7 +7,7 @@ from datetime import date
 from functools import lru_cache
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import ValidationError
 
 from backend.schemas.models import Filters, IncidentInput, Machine, SearchRequest, Severity
@@ -25,7 +27,22 @@ async def lifespan(app):
     yield
 
 
-app = FastAPI(title="Factory Intelligence AI", version="0.1.0", lifespan=lifespan)
+app = FastAPI(
+    title="Factory Intelligence AI",
+    version="0.1.0",
+    lifespan=lifespan,
+    docs_url=None,
+    redoc_url=None,
+)
+
+
+@app.get("/docs", include_in_schema=False, response_class=HTMLResponse)
+def offline_api_docs():
+    return (
+        "<html><head><title>Factory API reference</title></head><body><h1>Factory Intelligence AI API</h1><p>Local API reference. <a href='/openapi.json'>OpenAPI JSON</a></p><pre>"
+        + html.escape(json.dumps(app.openapi(), indent=2))
+        + "</pre></body></html>"
+    )
 
 
 @app.exception_handler(Exception)
@@ -52,6 +69,7 @@ def health(service=Depends(get_service)):
         "embedding_provider": service.embedder.provider,
         "embedding_identity": service.embedder.identity,
         "llm_provider": service.settings.llm_provider,
+        "offline_mode": service.settings.offline_mode,
         "dataset_notice": "Bundled records are SYNTHETIC; user-added provenance may differ.",
         "writes_require_key": bool(service.settings.api_write_key.get_secret_value()),
     }

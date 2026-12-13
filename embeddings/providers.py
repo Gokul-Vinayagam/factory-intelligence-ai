@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 import sqlite3
 from threading import Lock
 
@@ -29,11 +30,22 @@ class Embedder:
                 stop_words="english",
             )
         else:
+            from embeddings.local_model import verify_model
+
+            digest = verify_model(settings)
+            # Runtime must never resolve a Hub model, download files, or send telemetry.
+            os.environ["HF_HUB_OFFLINE"] = "1"
+            os.environ["TRANSFORMERS_OFFLINE"] = "1"
+            os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
             from sentence_transformers import SentenceTransformer
 
-            self.identity += ":" + settings.embedding_revision
+            self.identity += ":" + settings.embedding_revision + ":" + digest
             self.model = SentenceTransformer(
-                settings.embedding_model, revision=settings.embedding_revision, device="cpu"
+                str(settings.embedding_model_path),
+                device="cpu",
+                local_files_only=True,
+                trust_remote_code=False,
+                token=False,
             )
             dimension = getattr(self.model, "get_embedding_dimension", None)
             actual = dimension() if dimension else self.model.get_sentence_embedding_dimension()
