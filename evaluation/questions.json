@@ -1,0 +1,1471 @@
+[
+  {
+    "id": "Q-001",
+    "query": "CNC spindle vibrates at high speed; bearing noise is increasing",
+    "expected_incident_ids": [
+      "SYN-0001",
+      "SYN-0021",
+      "SYN-0041",
+      "SYN-0061",
+      "SYN-0081",
+      "SYN-0101",
+      "SYN-0121",
+      "SYN-0141",
+      "SYN-0161",
+      "SYN-0181",
+      "SYN-0201",
+      "SYN-0221",
+      "SYN-0241",
+      "SYN-0261",
+      "SYN-0281",
+      "SYN-0301",
+      "SYN-0321",
+      "SYN-0341",
+      "SYN-0361",
+      "SYN-0381",
+      "SYN-0401",
+      "SYN-0421",
+      "SYN-0441",
+      "SYN-0461",
+      "SYN-0481"
+    ],
+    "expected_machine": "CNC",
+    "relevant_root_cause": "Spindle bearing wear",
+    "filters": {
+      "machine": "CNC"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 0,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-002",
+    "query": "Investigate this reported fault: cnc spindle vibrates at high speed; bearing noise is increasing",
+    "expected_incident_ids": [
+      "SYN-0161",
+      "SYN-0261",
+      "SYN-0321",
+      "SYN-0341",
+      "SYN-0441",
+      "SYN-0461"
+    ],
+    "expected_machine": "CNC",
+    "relevant_root_cause": "Spindle bearing wear",
+    "filters": {
+      "machine": "CNC",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 0,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-003",
+    "query": "CNC tool changer stalls with a misaligned proximity sensor",
+    "expected_incident_ids": [
+      "SYN-0002",
+      "SYN-0022",
+      "SYN-0042",
+      "SYN-0062",
+      "SYN-0082",
+      "SYN-0102",
+      "SYN-0122",
+      "SYN-0142",
+      "SYN-0162",
+      "SYN-0182",
+      "SYN-0202",
+      "SYN-0222",
+      "SYN-0242",
+      "SYN-0262",
+      "SYN-0282",
+      "SYN-0302",
+      "SYN-0322",
+      "SYN-0342",
+      "SYN-0362",
+      "SYN-0382",
+      "SYN-0402",
+      "SYN-0422",
+      "SYN-0442",
+      "SYN-0462",
+      "SYN-0482"
+    ],
+    "expected_machine": "CNC",
+    "relevant_root_cause": "Tool carousel proximity sensor misalignment",
+    "filters": {
+      "machine": "CNC"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 1,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-004",
+    "query": "Investigate this reported fault: cnc tool changer stalls with a misaligned proximity sensor",
+    "expected_incident_ids": [
+      "SYN-0102",
+      "SYN-0182",
+      "SYN-0222",
+      "SYN-0262",
+      "SYN-0362",
+      "SYN-0462"
+    ],
+    "expected_machine": "CNC",
+    "relevant_root_cause": "Tool carousel proximity sensor misalignment",
+    "filters": {
+      "machine": "CNC",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 1,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-005",
+    "query": "CNC axis following error and restricted ballscrew lubrication",
+    "expected_incident_ids": [
+      "SYN-0003",
+      "SYN-0023",
+      "SYN-0043",
+      "SYN-0063",
+      "SYN-0083",
+      "SYN-0103",
+      "SYN-0123",
+      "SYN-0143",
+      "SYN-0163",
+      "SYN-0183",
+      "SYN-0203",
+      "SYN-0223",
+      "SYN-0243",
+      "SYN-0263",
+      "SYN-0283",
+      "SYN-0303",
+      "SYN-0323",
+      "SYN-0343",
+      "SYN-0363",
+      "SYN-0383",
+      "SYN-0403",
+      "SYN-0423",
+      "SYN-0443",
+      "SYN-0463",
+      "SYN-0483"
+    ],
+    "expected_machine": "CNC",
+    "relevant_root_cause": "Ballscrew lubrication restriction",
+    "filters": {
+      "machine": "CNC"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 2,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-006",
+    "query": "Investigate this reported fault: cnc axis following error and restricted ballscrew lubrication",
+    "expected_incident_ids": [
+      "SYN-0063",
+      "SYN-0083",
+      "SYN-0103",
+      "SYN-0143",
+      "SYN-0183",
+      "SYN-0203",
+      "SYN-0223",
+      "SYN-0243",
+      "SYN-0303",
+      "SYN-0323"
+    ],
+    "expected_machine": "CNC",
+    "relevant_root_cause": "Ballscrew lubrication restriction",
+    "filters": {
+      "machine": "CNC",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 2,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-007",
+    "query": "CNC coolant flow is low and the filter appears clogged",
+    "expected_incident_ids": [
+      "SYN-0004",
+      "SYN-0024",
+      "SYN-0044",
+      "SYN-0064",
+      "SYN-0084",
+      "SYN-0104",
+      "SYN-0124",
+      "SYN-0144",
+      "SYN-0164",
+      "SYN-0184",
+      "SYN-0204",
+      "SYN-0224",
+      "SYN-0244",
+      "SYN-0264",
+      "SYN-0284",
+      "SYN-0304",
+      "SYN-0324",
+      "SYN-0344",
+      "SYN-0364",
+      "SYN-0384",
+      "SYN-0404",
+      "SYN-0424",
+      "SYN-0444",
+      "SYN-0464",
+      "SYN-0484"
+    ],
+    "expected_machine": "CNC",
+    "relevant_root_cause": "Clogged coolant filter",
+    "filters": {
+      "machine": "CNC"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 3,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-008",
+    "query": "Investigate this reported fault: cnc coolant flow is low and the filter appears clogged",
+    "expected_incident_ids": [
+      "SYN-0024",
+      "SYN-0144",
+      "SYN-0244",
+      "SYN-0284",
+      "SYN-0484"
+    ],
+    "expected_machine": "CNC",
+    "relevant_root_cause": "Clogged coolant filter",
+    "filters": {
+      "machine": "CNC",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 3,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-009",
+    "query": "CNC dimensions drift after warmup with a thermal compensation error",
+    "expected_incident_ids": [
+      "SYN-0005",
+      "SYN-0025",
+      "SYN-0045",
+      "SYN-0065",
+      "SYN-0085",
+      "SYN-0105",
+      "SYN-0125",
+      "SYN-0145",
+      "SYN-0165",
+      "SYN-0185",
+      "SYN-0205",
+      "SYN-0225",
+      "SYN-0245",
+      "SYN-0265",
+      "SYN-0285",
+      "SYN-0305",
+      "SYN-0325",
+      "SYN-0345",
+      "SYN-0365",
+      "SYN-0385",
+      "SYN-0405",
+      "SYN-0425",
+      "SYN-0445",
+      "SYN-0465",
+      "SYN-0485"
+    ],
+    "expected_machine": "CNC",
+    "relevant_root_cause": "Thermal compensation configuration error",
+    "filters": {
+      "machine": "CNC"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 4,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-010",
+    "query": "Investigate this reported fault: cnc dimensions drift after warmup with a thermal compensation error",
+    "expected_incident_ids": [
+      "SYN-0185",
+      "SYN-0205",
+      "SYN-0345",
+      "SYN-0385",
+      "SYN-0425"
+    ],
+    "expected_machine": "CNC",
+    "relevant_root_cause": "Thermal compensation configuration error",
+    "filters": {
+      "machine": "CNC",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 4,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-011",
+    "query": "Conveyor belt drifts sideways near a misaligned idler roller",
+    "expected_incident_ids": [
+      "SYN-0006",
+      "SYN-0026",
+      "SYN-0046",
+      "SYN-0066",
+      "SYN-0086",
+      "SYN-0106",
+      "SYN-0126",
+      "SYN-0146",
+      "SYN-0166",
+      "SYN-0186",
+      "SYN-0206",
+      "SYN-0226",
+      "SYN-0246",
+      "SYN-0266",
+      "SYN-0286",
+      "SYN-0306",
+      "SYN-0326",
+      "SYN-0346",
+      "SYN-0366",
+      "SYN-0386",
+      "SYN-0406",
+      "SYN-0426",
+      "SYN-0446",
+      "SYN-0466",
+      "SYN-0486"
+    ],
+    "expected_machine": "Conveyor",
+    "relevant_root_cause": "Conveyor roller alignment error",
+    "filters": {
+      "machine": "Conveyor"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 5,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-012",
+    "query": "Investigate this reported fault: conveyor belt drifts sideways near a misaligned idler roller",
+    "expected_incident_ids": [
+      "SYN-0046",
+      "SYN-0106",
+      "SYN-0226",
+      "SYN-0266",
+      "SYN-0286",
+      "SYN-0346",
+      "SYN-0466",
+      "SYN-0486"
+    ],
+    "expected_machine": "Conveyor",
+    "relevant_root_cause": "Conveyor roller alignment error",
+    "filters": {
+      "machine": "Conveyor",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 5,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-013",
+    "query": "Conveyor drive trips and a roller bearing has seized",
+    "expected_incident_ids": [
+      "SYN-0007",
+      "SYN-0027",
+      "SYN-0047",
+      "SYN-0067",
+      "SYN-0087",
+      "SYN-0107",
+      "SYN-0127",
+      "SYN-0147",
+      "SYN-0167",
+      "SYN-0187",
+      "SYN-0207",
+      "SYN-0227",
+      "SYN-0247",
+      "SYN-0267",
+      "SYN-0287",
+      "SYN-0307",
+      "SYN-0327",
+      "SYN-0347",
+      "SYN-0367",
+      "SYN-0387",
+      "SYN-0407",
+      "SYN-0427",
+      "SYN-0447",
+      "SYN-0467",
+      "SYN-0487"
+    ],
+    "expected_machine": "Conveyor",
+    "relevant_root_cause": "Seized conveyor roller bearing",
+    "filters": {
+      "machine": "Conveyor"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 6,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-014",
+    "query": "Investigate this reported fault: conveyor drive trips and a roller bearing has seized",
+    "expected_incident_ids": [
+      "SYN-0027",
+      "SYN-0107",
+      "SYN-0187",
+      "SYN-0247",
+      "SYN-0307",
+      "SYN-0327",
+      "SYN-0407"
+    ],
+    "expected_machine": "Conveyor",
+    "relevant_root_cause": "Seized conveyor roller bearing",
+    "filters": {
+      "machine": "Conveyor",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 6,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-015",
+    "query": "Conveyor products accumulate at a dirty photoelectric sensor",
+    "expected_incident_ids": [
+      "SYN-0008",
+      "SYN-0028",
+      "SYN-0048",
+      "SYN-0068",
+      "SYN-0088",
+      "SYN-0108",
+      "SYN-0128",
+      "SYN-0148",
+      "SYN-0168",
+      "SYN-0188",
+      "SYN-0208",
+      "SYN-0228",
+      "SYN-0248",
+      "SYN-0268",
+      "SYN-0288",
+      "SYN-0308",
+      "SYN-0328",
+      "SYN-0348",
+      "SYN-0368",
+      "SYN-0388",
+      "SYN-0408",
+      "SYN-0428",
+      "SYN-0448",
+      "SYN-0468",
+      "SYN-0488"
+    ],
+    "expected_machine": "Conveyor",
+    "relevant_root_cause": "Blocked photoelectric sensor lens",
+    "filters": {
+      "machine": "Conveyor"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 7,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-016",
+    "query": "Investigate this reported fault: conveyor products accumulate at a dirty photoelectric sensor",
+    "expected_incident_ids": [
+      "SYN-0008",
+      "SYN-0088",
+      "SYN-0188",
+      "SYN-0268",
+      "SYN-0368",
+      "SYN-0408",
+      "SYN-0468"
+    ],
+    "expected_machine": "Conveyor",
+    "relevant_root_cause": "Blocked photoelectric sensor lens",
+    "filters": {
+      "machine": "Conveyor",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 7,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-017",
+    "query": "Conveyor belt slips on acceleration with low belt tension",
+    "expected_incident_ids": [
+      "SYN-0009",
+      "SYN-0029",
+      "SYN-0049",
+      "SYN-0069",
+      "SYN-0089",
+      "SYN-0109",
+      "SYN-0129",
+      "SYN-0149",
+      "SYN-0169",
+      "SYN-0189",
+      "SYN-0209",
+      "SYN-0229",
+      "SYN-0249",
+      "SYN-0269",
+      "SYN-0289",
+      "SYN-0309",
+      "SYN-0329",
+      "SYN-0349",
+      "SYN-0369",
+      "SYN-0389",
+      "SYN-0409",
+      "SYN-0429",
+      "SYN-0449",
+      "SYN-0469",
+      "SYN-0489"
+    ],
+    "expected_machine": "Conveyor",
+    "relevant_root_cause": "Insufficient conveyor belt tension",
+    "filters": {
+      "machine": "Conveyor"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 8,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-018",
+    "query": "Investigate this reported fault: conveyor belt slips on acceleration with low belt tension",
+    "expected_incident_ids": [
+      "SYN-0049",
+      "SYN-0069",
+      "SYN-0089",
+      "SYN-0129",
+      "SYN-0229",
+      "SYN-0269",
+      "SYN-0289",
+      "SYN-0309",
+      "SYN-0429",
+      "SYN-0449",
+      "SYN-0469"
+    ],
+    "expected_machine": "Conveyor",
+    "relevant_root_cause": "Insufficient conveyor belt tension",
+    "filters": {
+      "machine": "Conveyor",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 8,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-019",
+    "query": "Conveyor loses speed feedback through a damaged encoder cable",
+    "expected_incident_ids": [
+      "SYN-0010",
+      "SYN-0030",
+      "SYN-0050",
+      "SYN-0070",
+      "SYN-0090",
+      "SYN-0110",
+      "SYN-0130",
+      "SYN-0150",
+      "SYN-0170",
+      "SYN-0190",
+      "SYN-0210",
+      "SYN-0230",
+      "SYN-0250",
+      "SYN-0270",
+      "SYN-0290",
+      "SYN-0310",
+      "SYN-0330",
+      "SYN-0350",
+      "SYN-0370",
+      "SYN-0390",
+      "SYN-0410",
+      "SYN-0430",
+      "SYN-0450",
+      "SYN-0470",
+      "SYN-0490"
+    ],
+    "expected_machine": "Conveyor",
+    "relevant_root_cause": "Damaged encoder cable",
+    "filters": {
+      "machine": "Conveyor"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 9,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-020",
+    "query": "Investigate this reported fault: conveyor loses speed feedback through a damaged encoder cable",
+    "expected_incident_ids": [
+      "SYN-0030",
+      "SYN-0150",
+      "SYN-0210",
+      "SYN-0230",
+      "SYN-0250",
+      "SYN-0270",
+      "SYN-0390",
+      "SYN-0490"
+    ],
+    "expected_machine": "Conveyor",
+    "relevant_root_cause": "Damaged encoder cable",
+    "filters": {
+      "machine": "Conveyor",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 9,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-021",
+    "query": "Press ram is slow and hydraulic pressure fluctuates from seal leakage",
+    "expected_incident_ids": [
+      "SYN-0011",
+      "SYN-0031",
+      "SYN-0051",
+      "SYN-0071",
+      "SYN-0091",
+      "SYN-0111",
+      "SYN-0131",
+      "SYN-0151",
+      "SYN-0171",
+      "SYN-0191",
+      "SYN-0211",
+      "SYN-0231",
+      "SYN-0251",
+      "SYN-0271",
+      "SYN-0291",
+      "SYN-0311",
+      "SYN-0331",
+      "SYN-0351",
+      "SYN-0371",
+      "SYN-0391",
+      "SYN-0411",
+      "SYN-0431",
+      "SYN-0451",
+      "SYN-0471",
+      "SYN-0491"
+    ],
+    "expected_machine": "Press",
+    "relevant_root_cause": "Hydraulic seal leakage",
+    "filters": {
+      "machine": "Press"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 10,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-022",
+    "query": "Investigate this reported fault: press ram is slow and hydraulic pressure fluctuates from seal leakage",
+    "expected_incident_ids": [
+      "SYN-0071",
+      "SYN-0171",
+      "SYN-0231",
+      "SYN-0351",
+      "SYN-0371",
+      "SYN-0451"
+    ],
+    "expected_machine": "Press",
+    "relevant_root_cause": "Hydraulic seal leakage",
+    "filters": {
+      "machine": "Press",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 10,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-023",
+    "query": "Press cycle stops with a misaligned guard interlock switch",
+    "expected_incident_ids": [
+      "SYN-0012",
+      "SYN-0032",
+      "SYN-0052",
+      "SYN-0072",
+      "SYN-0092",
+      "SYN-0112",
+      "SYN-0132",
+      "SYN-0152",
+      "SYN-0172",
+      "SYN-0192",
+      "SYN-0212",
+      "SYN-0232",
+      "SYN-0252",
+      "SYN-0272",
+      "SYN-0292",
+      "SYN-0312",
+      "SYN-0332",
+      "SYN-0352",
+      "SYN-0372",
+      "SYN-0392",
+      "SYN-0412",
+      "SYN-0432",
+      "SYN-0452",
+      "SYN-0472",
+      "SYN-0492"
+    ],
+    "expected_machine": "Press",
+    "relevant_root_cause": "Guard interlock switch misalignment",
+    "filters": {
+      "machine": "Press"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 11,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-024",
+    "query": "Investigate this reported fault: press cycle stops with a misaligned guard interlock switch",
+    "expected_incident_ids": [
+      "SYN-0072",
+      "SYN-0192",
+      "SYN-0212",
+      "SYN-0292",
+      "SYN-0312",
+      "SYN-0372",
+      "SYN-0392",
+      "SYN-0432",
+      "SYN-0492"
+    ],
+    "expected_machine": "Press",
+    "relevant_root_cause": "Guard interlock switch misalignment",
+    "filters": {
+      "machine": "Press",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 11,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-025",
+    "query": "Press forming depth varies and tooling insert is worn",
+    "expected_incident_ids": [
+      "SYN-0013",
+      "SYN-0033",
+      "SYN-0053",
+      "SYN-0073",
+      "SYN-0093",
+      "SYN-0113",
+      "SYN-0133",
+      "SYN-0153",
+      "SYN-0173",
+      "SYN-0193",
+      "SYN-0213",
+      "SYN-0233",
+      "SYN-0253",
+      "SYN-0273",
+      "SYN-0293",
+      "SYN-0313",
+      "SYN-0333",
+      "SYN-0353",
+      "SYN-0373",
+      "SYN-0393",
+      "SYN-0413",
+      "SYN-0433",
+      "SYN-0453",
+      "SYN-0473",
+      "SYN-0493"
+    ],
+    "expected_machine": "Press",
+    "relevant_root_cause": "Worn press tooling insert",
+    "filters": {
+      "machine": "Press"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 12,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-026",
+    "query": "Investigate this reported fault: press forming depth varies and tooling insert is worn",
+    "expected_incident_ids": [
+      "SYN-0133",
+      "SYN-0233",
+      "SYN-0273",
+      "SYN-0433",
+      "SYN-0493"
+    ],
+    "expected_machine": "Press",
+    "relevant_root_cause": "Worn press tooling insert",
+    "filters": {
+      "machine": "Press",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 12,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-027",
+    "query": "Press hydraulic oil overheats with restricted cooler airflow",
+    "expected_incident_ids": [
+      "SYN-0014",
+      "SYN-0034",
+      "SYN-0054",
+      "SYN-0074",
+      "SYN-0094",
+      "SYN-0114",
+      "SYN-0134",
+      "SYN-0154",
+      "SYN-0174",
+      "SYN-0194",
+      "SYN-0214",
+      "SYN-0234",
+      "SYN-0254",
+      "SYN-0274",
+      "SYN-0294",
+      "SYN-0314",
+      "SYN-0334",
+      "SYN-0354",
+      "SYN-0374",
+      "SYN-0394",
+      "SYN-0414",
+      "SYN-0434",
+      "SYN-0454",
+      "SYN-0474",
+      "SYN-0494"
+    ],
+    "expected_machine": "Press",
+    "relevant_root_cause": "Restricted oil cooler airflow",
+    "filters": {
+      "machine": "Press"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 13,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-028",
+    "query": "Investigate this reported fault: press hydraulic oil overheats with restricted cooler airflow",
+    "expected_incident_ids": [
+      "SYN-0214",
+      "SYN-0274",
+      "SYN-0334",
+      "SYN-0354",
+      "SYN-0434",
+      "SYN-0474"
+    ],
+    "expected_machine": "Press",
+    "relevant_root_cause": "Restricted oil cooler airflow",
+    "filters": {
+      "machine": "Press",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 13,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-029",
+    "query": "Press clutch engagement delay with a pneumatic regulator fault",
+    "expected_incident_ids": [
+      "SYN-0015",
+      "SYN-0035",
+      "SYN-0055",
+      "SYN-0075",
+      "SYN-0095",
+      "SYN-0115",
+      "SYN-0135",
+      "SYN-0155",
+      "SYN-0175",
+      "SYN-0195",
+      "SYN-0215",
+      "SYN-0235",
+      "SYN-0255",
+      "SYN-0275",
+      "SYN-0295",
+      "SYN-0315",
+      "SYN-0335",
+      "SYN-0355",
+      "SYN-0375",
+      "SYN-0395",
+      "SYN-0415",
+      "SYN-0435",
+      "SYN-0455",
+      "SYN-0475",
+      "SYN-0495"
+    ],
+    "expected_machine": "Press",
+    "relevant_root_cause": "Pneumatic clutch regulator fault",
+    "filters": {
+      "machine": "Press"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 14,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-030",
+    "query": "Investigate this reported fault: press clutch engagement delay with a pneumatic regulator fault",
+    "expected_incident_ids": [
+      "SYN-0035",
+      "SYN-0115",
+      "SYN-0295",
+      "SYN-0475",
+      "SYN-0495"
+    ],
+    "expected_machine": "Press",
+    "relevant_root_cause": "Pneumatic clutch regulator fault",
+    "filters": {
+      "machine": "Press",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 14,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-031",
+    "query": "Compressor cannot reach discharge pressure with a restricted intake filter",
+    "expected_incident_ids": [
+      "SYN-0016",
+      "SYN-0036",
+      "SYN-0056",
+      "SYN-0076",
+      "SYN-0096",
+      "SYN-0116",
+      "SYN-0136",
+      "SYN-0156",
+      "SYN-0176",
+      "SYN-0196",
+      "SYN-0216",
+      "SYN-0236",
+      "SYN-0256",
+      "SYN-0276",
+      "SYN-0296",
+      "SYN-0316",
+      "SYN-0336",
+      "SYN-0356",
+      "SYN-0376",
+      "SYN-0396",
+      "SYN-0416",
+      "SYN-0436",
+      "SYN-0456",
+      "SYN-0476",
+      "SYN-0496"
+    ],
+    "expected_machine": "Compressor",
+    "relevant_root_cause": "Air intake filter restriction",
+    "filters": {
+      "machine": "Compressor"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 15,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-032",
+    "query": "Investigate this reported fault: compressor cannot reach discharge pressure with a restricted intake filter",
+    "expected_incident_ids": [
+      "SYN-0096",
+      "SYN-0276",
+      "SYN-0296",
+      "SYN-0396",
+      "SYN-0416",
+      "SYN-0436"
+    ],
+    "expected_machine": "Compressor",
+    "relevant_root_cause": "Air intake filter restriction",
+    "filters": {
+      "machine": "Compressor",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 15,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-033",
+    "query": "Compressor high discharge temperature shutdown and low lubricant level",
+    "expected_incident_ids": [
+      "SYN-0017",
+      "SYN-0037",
+      "SYN-0057",
+      "SYN-0077",
+      "SYN-0097",
+      "SYN-0117",
+      "SYN-0137",
+      "SYN-0157",
+      "SYN-0177",
+      "SYN-0197",
+      "SYN-0217",
+      "SYN-0237",
+      "SYN-0257",
+      "SYN-0277",
+      "SYN-0297",
+      "SYN-0317",
+      "SYN-0337",
+      "SYN-0357",
+      "SYN-0377",
+      "SYN-0397",
+      "SYN-0417",
+      "SYN-0437",
+      "SYN-0457",
+      "SYN-0477",
+      "SYN-0497"
+    ],
+    "expected_machine": "Compressor",
+    "relevant_root_cause": "Low compressor lubricant level",
+    "filters": {
+      "machine": "Compressor"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 16,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-034",
+    "query": "Investigate this reported fault: compressor high discharge temperature shutdown and low lubricant level",
+    "expected_incident_ids": [
+      "SYN-0037",
+      "SYN-0057",
+      "SYN-0137",
+      "SYN-0177",
+      "SYN-0197",
+      "SYN-0237",
+      "SYN-0297",
+      "SYN-0337",
+      "SYN-0377",
+      "SYN-0417",
+      "SYN-0437",
+      "SYN-0497"
+    ],
+    "expected_machine": "Compressor",
+    "relevant_root_cause": "Low compressor lubricant level",
+    "filters": {
+      "machine": "Compressor",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 16,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-035",
+    "query": "Compressor cycles loaded unloaded frequently with a receiver line leak",
+    "expected_incident_ids": [
+      "SYN-0018",
+      "SYN-0038",
+      "SYN-0058",
+      "SYN-0078",
+      "SYN-0098",
+      "SYN-0118",
+      "SYN-0138",
+      "SYN-0158",
+      "SYN-0178",
+      "SYN-0198",
+      "SYN-0218",
+      "SYN-0238",
+      "SYN-0258",
+      "SYN-0278",
+      "SYN-0298",
+      "SYN-0318",
+      "SYN-0338",
+      "SYN-0358",
+      "SYN-0378",
+      "SYN-0398",
+      "SYN-0418",
+      "SYN-0438",
+      "SYN-0458",
+      "SYN-0478",
+      "SYN-0498"
+    ],
+    "expected_machine": "Compressor",
+    "relevant_root_cause": "Receiver line air leak",
+    "filters": {
+      "machine": "Compressor"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 17,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-036",
+    "query": "Investigate this reported fault: compressor cycles loaded unloaded frequently with a receiver line leak",
+    "expected_incident_ids": [
+      "SYN-0078",
+      "SYN-0098",
+      "SYN-0158",
+      "SYN-0278",
+      "SYN-0398",
+      "SYN-0478"
+    ],
+    "expected_machine": "Compressor",
+    "relevant_root_cause": "Receiver line air leak",
+    "filters": {
+      "machine": "Compressor",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 17,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-037",
+    "query": "Compressor outlet air contains oil from a saturated separator",
+    "expected_incident_ids": [
+      "SYN-0019",
+      "SYN-0039",
+      "SYN-0059",
+      "SYN-0079",
+      "SYN-0099",
+      "SYN-0119",
+      "SYN-0139",
+      "SYN-0159",
+      "SYN-0179",
+      "SYN-0199",
+      "SYN-0219",
+      "SYN-0239",
+      "SYN-0259",
+      "SYN-0279",
+      "SYN-0299",
+      "SYN-0319",
+      "SYN-0339",
+      "SYN-0359",
+      "SYN-0379",
+      "SYN-0399",
+      "SYN-0419",
+      "SYN-0439",
+      "SYN-0459",
+      "SYN-0479",
+      "SYN-0499"
+    ],
+    "expected_machine": "Compressor",
+    "relevant_root_cause": "Saturated separator element",
+    "filters": {
+      "machine": "Compressor"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 18,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-038",
+    "query": "Investigate this reported fault: compressor outlet air contains oil from a saturated separator",
+    "expected_incident_ids": [
+      "SYN-0079",
+      "SYN-0139",
+      "SYN-0239",
+      "SYN-0259",
+      "SYN-0319",
+      "SYN-0499"
+    ],
+    "expected_machine": "Compressor",
+    "relevant_root_cause": "Saturated separator element",
+    "filters": {
+      "machine": "Compressor",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 18,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-039",
+    "query": "Compressor motor cannot restart because the unloader valve sticks",
+    "expected_incident_ids": [
+      "SYN-0020",
+      "SYN-0040",
+      "SYN-0060",
+      "SYN-0080",
+      "SYN-0100",
+      "SYN-0120",
+      "SYN-0140",
+      "SYN-0160",
+      "SYN-0180",
+      "SYN-0200",
+      "SYN-0220",
+      "SYN-0240",
+      "SYN-0260",
+      "SYN-0280",
+      "SYN-0300",
+      "SYN-0320",
+      "SYN-0340",
+      "SYN-0360",
+      "SYN-0380",
+      "SYN-0400",
+      "SYN-0420",
+      "SYN-0440",
+      "SYN-0460",
+      "SYN-0480",
+      "SYN-0500"
+    ],
+    "expected_machine": "Compressor",
+    "relevant_root_cause": "Unloader valve sticking",
+    "filters": {
+      "machine": "Compressor"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 19,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-040",
+    "query": "Investigate this reported fault: compressor motor cannot restart because the unloader valve sticks",
+    "expected_incident_ids": [
+      "SYN-0100",
+      "SYN-0140",
+      "SYN-0160",
+      "SYN-0380",
+      "SYN-0400"
+    ],
+    "expected_machine": "Compressor",
+    "relevant_root_cause": "Unloader valve sticking",
+    "filters": {
+      "machine": "Compressor",
+      "severity": "high"
+    },
+    "metadata": {
+      "kind": "positive",
+      "synthetic": true,
+      "scenario_index": 19,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-041",
+    "query": "What is the weather in Tokyo tomorrow?",
+    "expected_incident_ids": [],
+    "expected_machine": null,
+    "relevant_root_cause": null,
+    "filters": {},
+    "metadata": {
+      "kind": "no_match",
+      "synthetic": true,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-042",
+    "query": "Explain the history of medieval poetry",
+    "expected_incident_ids": [],
+    "expected_machine": null,
+    "relevant_root_cause": null,
+    "filters": {},
+    "metadata": {
+      "kind": "no_match",
+      "synthetic": true,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-043",
+    "query": "How do I bake a chocolate cake?",
+    "expected_incident_ids": [],
+    "expected_machine": null,
+    "relevant_root_cause": null,
+    "filters": {},
+    "metadata": {
+      "kind": "no_match",
+      "synthetic": true,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-044",
+    "query": "Recommend a science fiction novel",
+    "expected_incident_ids": [],
+    "expected_machine": null,
+    "relevant_root_cause": null,
+    "filters": {},
+    "metadata": {
+      "kind": "no_match",
+      "synthetic": true,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-045",
+    "query": "What is the capital of Argentina?",
+    "expected_incident_ids": [],
+    "expected_machine": null,
+    "relevant_root_cause": null,
+    "filters": {},
+    "metadata": {
+      "kind": "no_match",
+      "synthetic": true,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-046",
+    "query": "How do dolphins communicate underwater?",
+    "expected_incident_ids": [],
+    "expected_machine": null,
+    "relevant_root_cause": null,
+    "filters": {},
+    "metadata": {
+      "kind": "no_match",
+      "synthetic": true,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-047",
+    "query": "Summarize the rules of chess",
+    "expected_incident_ids": [],
+    "expected_machine": null,
+    "relevant_root_cause": null,
+    "filters": {},
+    "metadata": {
+      "kind": "no_match",
+      "synthetic": true,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-048",
+    "query": "Describe the orbit of Neptune",
+    "expected_incident_ids": [],
+    "expected_machine": null,
+    "relevant_root_cause": null,
+    "filters": {},
+    "metadata": {
+      "kind": "no_match",
+      "synthetic": true,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-049",
+    "query": "How do I renew a passport?",
+    "expected_incident_ids": [],
+    "expected_machine": null,
+    "relevant_root_cause": null,
+    "filters": {},
+    "metadata": {
+      "kind": "no_match",
+      "synthetic": true,
+      "split": "template-regression"
+    }
+  },
+  {
+    "id": "Q-050",
+    "query": "Translate hello into Japanese",
+    "expected_incident_ids": [],
+    "expected_machine": null,
+    "relevant_root_cause": null,
+    "filters": {},
+    "metadata": {
+      "kind": "no_match",
+      "synthetic": true,
+      "split": "template-regression"
+    }
+  }
+]
