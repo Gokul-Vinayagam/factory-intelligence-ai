@@ -4,10 +4,12 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Clear prior runtime evidence
+        run: rm -f tests/results/offline-runtime.json tests/results/docker-runtime.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
