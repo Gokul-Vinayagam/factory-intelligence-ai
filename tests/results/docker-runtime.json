@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "build": true,
+  "backend_api": true,
+  "dashboard_browser": true,
+  "container_restart": true,
+  "container_recreated": true,
+  "application_network_isolated": true,
+  "persisted_records": 501,
+  "browser_external_requests": []
+}

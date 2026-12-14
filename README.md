@@ -134,7 +134,9 @@ empty database and persists it in a named volume. The API and dashboard stay on
 an internal network. Only the gateway publishes localhost ports 8000 and 8501;
 it forwards TCP traffic to these two fixed internal services, including WebSockets. Compose forces SQLite, deterministic
 answers and offline mode. Prebuilt images can be transferred using `docker save`
-and `docker load`. Docker verification results are recorded in [PROJECT_STATUS.md](PROJECT_STATUS.md).
+and `docker load`. Docker build, localhost browser/API access and SQLite persistence through restart
+and container recreation passed on GitHub's Ubuntu 24.04 runner.
+See [PROJECT_STATUS.md](PROJECT_STATUS.md) for evidence and platform limits.
 
 ## Evaluation and tests
 
@@ -170,9 +172,11 @@ acceptance run exercised all six pages, UI incident logging, search, determinist
 answers, abstention and a separate backend process restart with persisted data.
 Python server egress and external browser requests were denied; zero external
 attempts were observed. [Machine-readable evidence](tests/results/offline-runtime.json).
-This validates local hash mode on this host. Local-only MiniLM loading and artifact
-integrity are unit-tested with a mocked model, not a downloaded real MiniLM run;
-Docker and platform-specific offline installation have not been exercised here.
+Hash mode passed locally and in [GitHub Actions](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49266366044).
+Docker build, API/browser access, app-network isolation and 501-record persistence
+after backend restart and recreation also passed. Local-only MiniLM loading and
+artifact integrity are unit-tested with a mocked model; real MiniLM inference and
+platform-specific disconnected installation remain unverified.
 
 ## Visuals
 

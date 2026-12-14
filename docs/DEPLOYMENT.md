@@ -146,9 +146,10 @@ docker compose up --no-build --pull never
 Docker itself must already be installed. An offline source build also needs its
 base image and wheels locally; source alone does not supply them. The default image
 omits semantic dependencies/weights. A semantic variant must prepare these and mount
-its model read-only. Docker is unavailable in the editing workspace. GitHub CI executes image build,
-networking, real browser/API checks and volume persistence after backend restart
-and recreation. See [PROJECT_STATUS.md](../PROJECT_STATUS.md) for the observed result.
+its model read-only. Docker is unavailable in the editing workspace. GitHub CI passed image build,
+localhost browser/API checks, app-network isolation and volume persistence after
+backend restart and recreation on Ubuntu 24.04. Docker Desktop on Windows/macOS
+remains unverified. See [PROJECT_STATUS.md](../PROJECT_STATUS.md) and the linked run.
 
 ## Verification
 

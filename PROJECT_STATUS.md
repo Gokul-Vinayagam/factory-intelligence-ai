@@ -31,10 +31,19 @@ reported no broken requirements. No system-site-packages were inherited.
 | 50-question hash evaluation | Rerun; Hit Rate@3 1.0, MRR@5 1.0, filter correctness 1.0, no-match accuracy 1.0 |
 | Local MiniLM loader and artifact integrity | Mock-tested; **real weights absent, inference unverified** |
 | Docker build | Passed on GitHub's Ubuntu 24.04 runner |
-| Docker host access, dashboard and volume persistence | Fix under verification; original internal-only port mappings were unreachable |
+| Docker localhost API/browser access | Passed through the fixed-destination gateway |
+| Docker volume persistence | Passed; 501 records retained after backend restart and recreation |
+| Docker application-network isolation | Passed; both app containers use only the internal network |
 | Docker configuration | Inspected; Compose YAML and internal-network, loopback-port and volume assertions passed |
 | Target-platform disconnected installation | Documented; no Windows/macOS or clean air-gapped installation claimed |
 | Optional cloud adapters | Mock-tested only; disabled for standalone acceptance |
+
+The complete [GitHub quality run](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49266366044) passed on
+Ubuntu 24.04 at commit `946d2134e12688a688b0ca1fd1bb221c87102e74`: 65 tests,
+95.53% coverage, fresh dependency installation, lint/format/data checks, all six
+local dashboard pages, offline acceptance, benchmark, Docker build and runtime.
+The final documentation/evidence commit does not change executable code and skips
+an otherwise identical CI rerun.
 
 Coverage is scoped to `backend`, `core`, `database`, `embeddings` and `rag`;
 it is not whole-repository or branch coverage. Dashboard behavior is checked
@@ -44,7 +53,9 @@ runtime verification. No paid API or model download was used.
 
 Evidence: [pytest output](tests/results/pytest.txt), [JUnit](tests/results/junit.xml),
 [offline acceptance](tests/results/offline-runtime.json),
-[publication checks](tests/results/publication-checks.json) and
+[publication checks](tests/results/publication-checks.json),
+[Docker acceptance](tests/results/docker-runtime.json),
+[CI verification](tests/results/ci-verification.json) and
 [measured evaluation](evaluation/results/hash/SUMMARY.md). The template-linked
 benchmark is a regression check, not independent industrial diagnostic accuracy.
 
@@ -64,19 +75,19 @@ benchmark is a regression check, not independent industrial diagnostic accuracy.
   forward commits; no history was rewritten or force-pushed.
 - The import workflow completed successfully: [run 49214257310](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49214257310).
   The original verified source commit is `4d396d54c1c938e625fcf07beacde4e1c1bb3f28`.
-- GitHub Actions: quality workflow includes tests, coverage, browser acceptance,
-  evaluation and Docker build/runtime/persistence checks. The quality run is
-  **pending at this publication commit**; no passing quality badge is claimed.
-  Runner compatibility was fixed by pinning Ubuntu 24.04. On that runner, all 65
-  tests and six-page offline acceptance passed. Container port publication exposed
-  an internal-network limitation; a fixed-destination gateway now preserves app
-  isolation while making localhost access available.
+- GitHub Actions: the full quality workflow **passed**, including Docker. The
+  runner is pinned to Ubuntu 24.04 for compatibility with the prepared Chromium.
+  A fixed-destination gateway fixes Docker's internal-network port-publication
+  limitation while keeping the backend and dashboard isolated. Docker acceptance
+  exercised the overview and copilot in Chromium, API search/answers/abstention,
+  insertion, backend restart and container recreation.
 
 ## Remaining limitations
 
 Real MiniLM inference needs prepared local weights and semantic dependencies.
-Docker acceptance is running on GitHub after correcting host port publication.
-The previous run built healthy containers but could not reach their host ports.
+Docker passed on GitHub's Linux runner; Docker Desktop on Windows/macOS has not
+been exercised. The editing workspace became unavailable during publication;
+final changes and their verification are preserved on GitHub.
 The app provides historical evidence, not validated failure forecasts or automatic
 machine control. Default single-user local operation is the supported acceptance scope.
 Preserve `runtime/` during upgrades; it contains user-added records.

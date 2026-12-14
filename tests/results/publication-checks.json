@@ -27,16 +27,28 @@
     "mock_loader_tests": "passed"
   },
   "docker": {
-    "cli_available": false,
-    "build": "unverified",
-    "runtime": "unverified",
-    "volume_restart": "unverified",
-    "compose_yaml_assertions": "passed"
+    "local_cli_available": false,
+    "ci_platform": "Ubuntu 24.04",
+    "build": "passed",
+    "runtime": "passed",
+    "volume_restart": "passed",
+    "volume_recreation": "passed",
+    "app_network_isolation": "passed",
+    "persisted_records": 501,
+    "run_url": "https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49266366044",
+    "verified_commit": "946d2134e12688a688b0ca1fd1bb221c87102e74"
   },
   "security_review": {
     "history_pattern_matches": 0,
     "tracked_local_only_candidates": 0,
     "identical_nonempty_tracked_files": 0,
     "scope": "common credential signatures and private home paths; tracked-file inventory; synthetic capture review; not an exhaustive secret audit"
+  },
+  "github": {
+    "repository": "https://github.com/Gokul-Vinayagam/factory-intelligence-ai",
+    "branch": "main",
+    "history_preserved": true,
+    "quality_run": "https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49266366044",
+    "quality_status": "success"
   }
 }
