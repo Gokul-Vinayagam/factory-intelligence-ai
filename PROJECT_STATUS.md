@@ -30,7 +30,8 @@ reported no broken requirements. No system-site-packages were inherited.
 | External networking during acceptance | Server non-loopback DNS/connect and external browser requests denied; **zero attempts observed** |
 | 50-question hash evaluation | Rerun; Hit Rate@3 1.0, MRR@5 1.0, filter correctness 1.0, no-match accuracy 1.0 |
 | Local MiniLM loader and artifact integrity | Mock-tested; **real weights absent, inference unverified** |
-| Docker build, container functionality and volume restart | **Unverified: neither Docker nor Podman installed** |
+| Docker build | Passed on GitHub's Ubuntu 24.04 runner |
+| Docker host access, dashboard and volume persistence | Fix under verification; original internal-only port mappings were unreachable |
 | Docker configuration | Inspected; Compose YAML and internal-network, loopback-port and volume assertions passed |
 | Target-platform disconnected installation | Documented; no Windows/macOS or clean air-gapped installation claimed |
 | Optional cloud adapters | Mock-tested only; disabled for standalone acceptance |
@@ -66,11 +67,16 @@ benchmark is a regression check, not independent industrial diagnostic accuracy.
 - GitHub Actions: quality workflow includes tests, coverage, browser acceptance,
   evaluation and Docker build/runtime/persistence checks. The quality run is
   **pending at this publication commit**; no passing quality badge is claimed.
+  Runner compatibility was fixed by pinning Ubuntu 24.04. On that runner, all 65
+  tests and six-page offline acceptance passed. Container port publication exposed
+  an internal-network limitation; a fixed-destination gateway now preserves app
+  isolation while making localhost access available.
 
 ## Remaining limitations
 
 Real MiniLM inference needs prepared local weights and semantic dependencies.
-Docker build/runtime/network/volume behavior needs a Docker-equipped host.
+Docker acceptance is running on GitHub after correcting host port publication.
+The previous run built healthy containers but could not reach their host ports.
 The app provides historical evidence, not validated failure forecasts or automatic
 machine control. Default single-user local operation is the supported acceptance scope.
 Preserve `runtime/` during upgrades; it contains user-added records.

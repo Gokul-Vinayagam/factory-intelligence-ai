@@ -18,6 +18,14 @@ records the assembled release; it does not invent dates for recovered milestones
 - Automated tests, offline browser acceptance, coverage and GitHub Actions configuration.
 - Reproducible installation instructions, contribution guide and MIT license.
 
+### Publication fixes
+
+- Pin CI to Ubuntu 24.04 for the bundled Playwright version.
+- Publish local Docker ports through a fixed-destination gateway while keeping
+  backend and dashboard isolated on their internal network.
+- Add container browser/API acceptance and persistent-volume checks across backend
+  restart and recreation; clear prior reports before each CI run.
+
 ### Verification boundaries
 
 See [PROJECT_STATUS.md](PROJECT_STATUS.md) for executed checks and current publication

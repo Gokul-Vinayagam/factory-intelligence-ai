@@ -24,6 +24,16 @@ def main():
 
     try:
         run("up", "--build", "--detach", "--wait", "--wait-timeout", "180")
+        network = json.loads(
+            subprocess.check_output(["docker", "network", "inspect", project + "_local"])
+        )[0]
+        assert network["Internal"]
+        for service in ("backend", "dashboard"):
+            identifier = subprocess.check_output(
+                [*compose, "ps", "--quiet", service], cwd=ROOT, text=True
+            ).strip()
+            container = json.loads(subprocess.check_output(["docker", "inspect", identifier]))[0]
+            assert set(container["NetworkSettings"]["Networks"]) == {project + "_local"}
         with httpx.Client(base_url="http://127.0.0.1:8000", trust_env=False, timeout=30) as api:
             health = api.get("/health").raise_for_status().json()
             assert health["offline_mode"] and health["database"]["count"] == 500
@@ -54,6 +64,16 @@ def main():
             assert api.post("/incidents", json=row).status_code == 201
             run("restart", "backend")
             run("up", "--detach", "--wait", "--wait-timeout", "180")
+            run(
+                "up",
+                "--detach",
+                "--force-recreate",
+                "--no-deps",
+                "--wait",
+                "--wait-timeout",
+                "180",
+                "backend",
+            )
             assert (
                 api.get("/incidents/DOCKER-RESTART").raise_for_status().json()["symptom"]
                 == row["symptom"]
@@ -91,6 +111,8 @@ def main():
                     "backend_api": True,
                     "dashboard_browser": True,
                     "container_restart": True,
+                    "container_recreated": True,
+                    "application_network_isolated": True,
                     "persisted_records": 501,
                     "browser_external_requests": external,
                 },
@@ -99,6 +121,10 @@ def main():
             + "\n"
         )
         print(result.read_text())
+    except Exception:
+        subprocess.run([*compose, "ps"], cwd=ROOT, check=False)
+        subprocess.run([*compose, "logs", "--no-color", "--tail", "50"], cwd=ROOT, check=False)
+        raise
     finally:
         # Only this invocation's uniquely named disposable project is removed.
         subprocess.run([*compose, "down", "--volumes"], cwd=ROOT, check=False)

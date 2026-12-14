@@ -12,8 +12,6 @@ services:
       FACTORY_BIND_HOST: 0.0.0.0
       SQLITE_PATH: /app/runtime/incidents.db
       EMBEDDING_CACHE: /app/runtime/embeddings.db
-    ports:
-      - "127.0.0.1:8000:8000"
     volumes:
       - runtime:/app/runtime
     networks: [local]
@@ -32,8 +30,6 @@ services:
       FACTORY_CONTAINER_NETWORK: "1"
       BACKEND_URL: http://backend:8000
       API_WRITE_KEY: ${API_WRITE_KEY:-}
-    ports:
-      - "127.0.0.1:8501:8501"
     networks: [local]
     depends_on:
       backend:
@@ -43,8 +39,31 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
+  gateway:
+    image: factory-intelligence-ai:standalone
+    build: .
+    command: ["python", "-m", "scripts.local_gateway"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:8501:8501"
+    networks: [local, ingress]
+    depends_on:
+      backend:
+        condition: service_healthy
+      dashboard:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5); urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=5)"]
+      interval: 10s
+      timeout: 15s
+      retries: 5
 volumes:
   runtime:
 networks:
   local:
     internal: true
+  ingress:
+    driver: bridge

@@ -129,11 +129,12 @@ See the optional-integration section of [deployment documentation](docs/DEPLOYME
 docker compose up --build
 ```
 
-Docker Compose v2.24+ starts both services, seeds an empty local database and
-persists it in a named volume. Default host ports are bound to localhost, and
-the containers share an internal network. Compose forces SQLite, deterministic
+Docker Compose v2.24+ starts the API, dashboard and a small local gateway, seeds an
+empty database and persists it in a named volume. The API and dashboard stay on
+an internal network. Only the gateway publishes localhost ports 8000 and 8501;
+it forwards TCP traffic to these two fixed internal services, including WebSockets. Compose forces SQLite, deterministic
 answers and offline mode. Prebuilt images can be transferred using `docker save`
-and `docker load`. Docker runtime remains unverified here because Docker is unavailable.
+and `docker load`. Docker verification results are recorded in [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Evaluation and tests
 

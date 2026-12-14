@@ -123,10 +123,15 @@ docker compose build
 docker compose up
 ```
 
-Both services use `factory-intelligence-ai:standalone`. The image includes hash
+All three containers use `factory-intelligence-ai:standalone`. The image includes hash
 mode and no mandatory cloud SDK. Compose forces SQLite/deterministic/offline mode,
-uses a persistent named volume and internal network, and publishes only localhost
-ports. Containers run as a non-root user. SQLite is seeded only when empty.
+uses a persistent named volume and an internal network for the API/dashboard.
+Docker does not publish ports for internal-only networks, so a small gateway joins
+that network and a separate ingress bridge. It publishes only localhost ports and
+forwards to the fixed `backend:8000` and `dashboard:8501` destinations. It is not an
+open proxy and does not accept arbitrary upstream URLs. No extra image or package
+is required. Containers run as a non-root user; the gateway has a read-only
+filesystem and no Linux capabilities. SQLite is seeded only when empty.
 
 Prepare an offline target by transferring a prebuilt image:
 
@@ -141,8 +146,9 @@ docker compose up --no-build --pull never
 Docker itself must already be installed. An offline source build also needs its
 base image and wheels locally; source alone does not supply them. The default image
 omits semantic dependencies/weights. A semantic variant must prepare these and mount
-its model read-only. Docker is unavailable here: configuration was parsed, but
-image build, networking and volume behavior remain unverified on an actual host.
+its model read-only. Docker is unavailable in the editing workspace. GitHub CI executes image build,
+networking, real browser/API checks and volume persistence after backend restart
+and recreation. See [PROJECT_STATUS.md](../PROJECT_STATUS.md) for the observed result.
 
 ## Verification
 
@@ -165,8 +171,8 @@ For Docker acceptance on a Docker-equipped development machine or CI runner, run
 `python -m scripts.verify_docker` from a clean checkout with no custom `.env` and
 ports 8000/8501 free. It requires dev dependencies and prepared Chromium. It builds
 the image, starts a uniquely named disposable Compose project, checks API search,
-answers and fallback, inserts an incident, restarts the backend container and checks
-501 retained records. It also exercises the container dashboard in Chromium. The
+answers and fallback, inserts an incident, restarts and recreates the backend container and checks
+501 retained records. It also verifies both app containers use only the internal network. It also exercises the container dashboard in Chromium. The
 temporary project and its own volume are removed afterwards. Results are written
 to `tests/results/docker-runtime.json` only on success. This check is included in CI;
 see PROJECT_STATUS.md and the linked workflow runs for observed results.
