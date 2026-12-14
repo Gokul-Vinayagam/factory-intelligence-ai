@@ -1,5 +1,7 @@
 .venv/
 .env
+.env.*
+!.env.example
 runtime/
 __pycache__/
 *.pyc
@@ -12,3 +14,10 @@ coverage.xml
 history.bundle
 models/
 wheelhouse/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.DS_Store
+Thumbs.db

@@ -1,64 +1,79 @@
-# FACTORY INTELLIGENCE AI — standalone handoff
+# Factory Intelligence AI — verification and publication status
 
 Updated: 14 December 2026 (Asia/Kolkata).
 
 ## Permanent architecture
 
-SQLite is the primary persistent database. Default operation must require no
-internet, cloud account/database, API key, external authentication or external LLM.
-All six pages use local FastAPI, local embeddings and deterministic evidence.
-Preserve this permanent requirement in future work.
+SQLite is the primary persistent database. Normal local operation requires no
+internet, external authentication, API keys, cloud database or external LLM.
+All six Streamlit pages use local FastAPI, hash embeddings and deterministic
+answers from retrieved evidence. MiniLM and cloud adapters remain optional;
+cloud adapters are rejected by the default offline mode.
 
-## Completed changes
+## Executed verification
 
-Existing SQLite, dataset, RAG and dashboard features were preserved. Added default
-OFFLINE_MODE=true, cloud-provider rejection, local-only verified MiniLM loading,
-explicit online model preparation, local backend validation, localhost startup,
-local API docs, optional-only Astra dependency and offline Docker configuration.
-Documented platform-matched wheel preparation, offline installation, model transfer,
-image transfer, data backups and explicit vector migration. No dataset regeneration.
+Verification used a fresh, isolated Python 3.12.16 virtual environment on Linux.
+Installed `requirements.lock` and `requirements-dev.txt` with pip; `pip check`
+reported no broken requirements. No system-site-packages were inherited.
 
-## Actual verification
-
-**65 tests passed; 96% core coverage.** Existing tests and new offline tests ran.
-Real acceptance passed all six pages, UI logging, search, deterministic answers,
-no-match handling and separate backend-process restart. The temporary SQLite store
-retained 501 records. Server non-loopback DNS/socket operations and external
-browser page requests were denied; zero external attempts were observed.
-Evidence: tests/results/pytest.txt, junit.xml and offline-runtime.json.
-
-| Scope | Status |
+| Check | Observed result |
 |---|---|
-| Local hash runtime without API keys/accounts | Passed with external requests denied |
-| SQLite persistence after process restart | Passed, including UI-added incident |
-| Existing search, filters, citations, downtime and dashboard | Tests passed |
-| Local MiniLM loading options and artifact integrity | Mock-tested; real weights not exercised this turn |
-| Disconnected Python/wheel installation | Documented; not tested on clean target OS |
-| Docker runtime/network/volume behavior | Unverified: Docker unavailable |
-| Optional cloud integrations | Retained, disabled; not acceptance gates |
-| GitHub/hosted deployment | Not required for standalone use; not performed |
+| Complete automated suite | **65 passed**, one upstream Starlette/httpx deprecation warning |
+| Core statement coverage | **491 / 514 statements = 95.53%**, displayed as 96% by pytest |
+| Ruff lint and formatting | Passed |
+| Bundled dataset validation | Passed, 500 synthetic incidents |
+| API endpoints, validation, filtering, errors and citations | Passed automated tests |
+| All six local dashboard pages | Passed AppTest and real Chromium acceptance |
+| Hash search and deterministic answers with external services disabled | Passed without API keys or accounts |
+| UI incident entry and separate backend-process restart | Passed; **501** records retained, including the new incident |
+| No-close-match fallback | Passed automated and browser/API acceptance |
+| External networking during acceptance | Server non-loopback DNS/connect and external browser requests denied; **zero attempts observed** |
+| 50-question hash evaluation | Rerun; Hit Rate@3 1.0, MRR@5 1.0, filter correctness 1.0, no-match accuracy 1.0 |
+| Local MiniLM loader and artifact integrity | Mock-tested; **real weights absent, inference unverified** |
+| Docker build, container functionality and volume restart | **Unverified: neither Docker nor Podman installed** |
+| Docker configuration | Inspected; Compose YAML and internal-network, loopback-port and volume assertions passed |
+| Target-platform disconnected installation | Documented; no Windows/macOS or clean air-gapped installation claimed |
+| Optional cloud adapters | Mock-tested only; disabled for standalone acceptance |
 
-The prior 50-question hash benchmark remains in evaluation/results/hash. Retrieval
-logic and dataset did not change, so it was not rerun. These template-linked
-metrics are not independent industrial accuracy or failure-forecasting claims.
+Coverage is scoped to `backend`, `core`, `database`, `embeddings` and `rag`;
+it is not whole-repository or branch coverage. Dashboard behavior is checked
+separately. Offline acceptance uses Python server audit hooks and browser routing,
+not an OS-wide firewall. Browser dependencies were prepared while connected before
+runtime verification. No paid API or model download was used.
 
-## Recovery note
+Evidence: [pytest output](tests/results/pytest.txt), [JUnit](tests/results/junit.xml),
+[offline acceptance](tests/results/offline-runtime.json),
+[publication checks](tests/results/publication-checks.json) and
+[measured evaluation](evaluation/results/hash/SUMMARY.md). The template-linked
+benchmark is a regression check, not independent industrial diagnostic accuracy.
 
-A workspace reset removed the original unsaved working tree. Source was recovered
-from the conversation and saved in checkpoints. Original transient results
-(56 passing tests and a MiniLM benchmark) are **not substituted** for recovered
-build verification. Current tests have been rerun and their evidence is shipped.
-MiniLM's recovered code has not been rerun against downloaded weights, to respect
-the request to use fewer credits. The original Git objects were lost; the supplied
-bundle contains new, meaningful recovery milestones, not invented old history.
+## Repository readiness and publishing
 
-## Cost and next steps
+- Preserved all five existing commits in a verified pre-publication Git bundle.
+- Added contribution and change-history documents; retained the MIT license,
+  screenshots, demo recording, dataset, application modules and existing tests.
+- Improved setup instructions and ignore rules; kept CI coverage and offline checks.
+- Scanned all historical tracked blobs for common credential patterns and private
+  home paths. No matches, tracked local databases/venvs/secrets or identical nonempty
+  tracked files were found. This is a bounded review, not a guarantee against every
+  possible secret format. Reviewed the synthetic-data presentation and capture source.
+- Public destination created: https://github.com/Gokul-Vinayagam/factory-intelligence-ai
+- Intended branch: `main`. Source push is **pending terminal GitHub authentication**.
+  Existing commits will be pushed without rewriting or force-pushing.
+- GitHub Actions: workflow configured for pushes and pull requests; **no completed
+  remote run observed**. No passing workflow badge is claimed.
 
-The current credit percentage was not supplied (latest prompt has a placeholder).
-Actual platform credit usage cannot be measured here. Changes were incremental;
-no model weights, paid APIs or cloud infrastructure were used for this change.
+## Remaining limitations
 
-The standalone hash-mode acceptance criterion is verified on this host. Optional
-next checks are a clean offline install on the target platform, Docker execution
-on a Docker-equipped machine, and real MiniLM inference with prepared weights.
-None requires Astra or an external LLM. Preserve runtime/ when upgrading.
+Real MiniLM inference needs prepared local weights and semantic dependencies.
+Docker build/runtime/network/volume behavior needs a Docker-equipped host.
+The app provides historical evidence, not validated failure forecasts or automatic
+machine control. Default single-user local operation is the supported acceptance scope.
+Preserve `runtime/` during upgrades; it contains user-added records.
+
+## History provenance
+
+An earlier workspace reset removed the original unsaved tree and Git objects.
+The supplied five-commit history records meaningful recovery milestones, not
+fabricated original commits. Historical transient test or MiniLM results are not
+substituted for the executed verification above. Publication preserves this history.

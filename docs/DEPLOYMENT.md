@@ -91,9 +91,10 @@ old identity did not include artifact hashes. `python -m scripts.seed` reembeds 
 bundled data; user-added records must also be exported and reinserted explicitly.
 Keep the old database until migration is verified. No automatic migration/deletion.
 
-The local loader and integrity checks are unit-tested with mocks. Real MiniLM
-offline inference was not repeated for this change; verify it on the target host
-before claiming semantic-mode acceptance there.
+The local loader and integrity checks are unit-tested with mocks. No real MiniLM
+weights were found in the project model directory or the local Hugging Face cache
+during publication verification. No model was downloaded, and real inference remains
+unverified. Verify it on the target host before claiming semantic-mode acceptance.
 
 Official loader reference: https://sbert.net/docs/package_reference/sentence_transformer/model.html
 
@@ -149,8 +150,11 @@ image build, networking and volume behavior remain unverified on an actual host.
 network-denied deterministic answers and abstention, six-page rendering, remote-URL
 rejection, model artifact/loader checks and fresh-interpreter persistence.
 
-For browser acceptance, prepare dev dependencies and Playwright Chromium, then
-run `python -m scripts.verify_offline`. It uses temporary data, denies server
+For browser acceptance, install `requirements.lock` and `requirements-dev.txt`, then
+prepare Chromium with `python -m playwright install chromium --only-shell` on a
+connected machine. Linux hosts missing browser OS libraries may need the additional
+`--with-deps` option. Keep ports 8000 and 8501 free and run
+`python -m scripts.verify_offline`. It uses temporary data, denies server
 non-loopback DNS/socket attempts, blocks external browser page requests, logs an
 incident through the UI, restarts FastAPI and verifies 501 persisted records.
 Evidence is in `tests/results/offline-runtime.json`. This passed in hash mode with
@@ -173,5 +177,6 @@ question and selected evidence to the configured endpoint, outside the standalon
 privacy guarantee. Invalid output still falls back to evidence composition.
 Default deterministic answers do not use an external LLM.
 
-No GitHub account or hosting service is needed to run locally. The bundled Git
-history supports optional publication; no remote push/deployment was performed.
+No GitHub account or hosting service is needed to run locally. Source publication
+status is recorded in [PROJECT_STATUS.md](../PROJECT_STATUS.md); publishing a Git
+repository does not deploy a running application.

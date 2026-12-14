@@ -2,6 +2,7 @@
 .venv
 runtime
 .env
+.env.*
 __pycache__
 .pytest_cache
 .ruff_cache
@@ -14,3 +15,8 @@ assets/screenshots
 history.bundle
 models
 wheelhouse
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3

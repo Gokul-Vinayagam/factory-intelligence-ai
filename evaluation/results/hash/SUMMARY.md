@@ -12,8 +12,8 @@ Provider: `hash:word12-v1:384`. 500 SYNTHETIC records; 40 positive questions and
 | filter_correctness | 1.0000 |
 | no_match_accuracy | 1.0000 |
 | positive_match_rate | 1.0000 |
-| latency_mean_ms | 12.1193 |
-| latency_p95_ms | 32.8960 |
+| latency_mean_ms | 24.3364 |
+| latency_p95_ms | 66.3100 |
 
 Recall divides retrieved relevant IDs by ALL labeled relevant IDs; Hit Rate does not. MRR is truncated at five.
 Filtered variants share scenario templates. This is not an independent industrial benchmark or a subjective answer-quality evaluation.

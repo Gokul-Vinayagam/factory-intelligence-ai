@@ -1,0 +1,42 @@
+{
+  "verification_date": "2026-12-14",
+  "python": "3.12.16",
+  "platform": "Linux",
+  "dependency_install": "fresh venv; pip install -r requirements.lock -r requirements-dev.txt; pip check passed",
+  "tests_passed": 65,
+  "warnings": 1,
+  "coverage": {
+    "scope": [
+      "backend",
+      "core",
+      "database",
+      "embeddings",
+      "rag"
+    ],
+    "covered_statements": 491,
+    "statements": 514,
+    "percent": 95.52529182879377
+  },
+  "lint": "passed",
+  "format": "passed",
+  "dataset_records": 500,
+  "offline_acceptance": "tests/results/offline-runtime.json",
+  "minilm": {
+    "local_weights_found": false,
+    "real_inference": "unverified",
+    "mock_loader_tests": "passed"
+  },
+  "docker": {
+    "cli_available": false,
+    "build": "unverified",
+    "runtime": "unverified",
+    "volume_restart": "unverified",
+    "compose_yaml_assertions": "passed"
+  },
+  "security_review": {
+    "history_pattern_matches": 0,
+    "tracked_local_only_candidates": 0,
+    "identical_nonempty_tracked_files": 0,
+    "scope": "common credential signatures and private home paths; tracked-file inventory; synthetic capture review; not an exhaustive secret audit"
+  }
+}

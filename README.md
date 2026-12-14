@@ -2,7 +2,7 @@
 
 # FACTORY INTELLIGENCE AI
 
-**AI-Powered Industrial Breakdown Intelligence & Predictive Maintenance Assistant.**
+**Standalone maintenance intelligence with local search and cited evidence.**
 
 A standalone, evidence-first maintenance application for CNC machines, conveyors,
 industrial presses and air compressors. A technician describes symptoms; the app
@@ -67,6 +67,8 @@ historical actions and numerical estimates are composed from validated records.
 Requires Python 3.12 (recommended). Run commands from the project root.
 
 ```bash
+git clone https://github.com/Gokul-Vinayagam/factory-intelligence-ai.git
+cd factory-intelligence-ai
 python -m venv .venv
 # Linux/macOS:
 source .venv/bin/activate
@@ -101,6 +103,16 @@ Use a **new SQLite path** and reingest when changing embedding identities. Exist
 hash stores remain compatible; legacy MiniLM stores require explicit reembedding
 because local artifact hashes are now part of their identity.
 
+## Use the dashboard
+
+1. Open **AI Breakdown Copilot** and search for `CNC spindle bearing vibration`.
+2. Inspect cited incidents and historical actions; use machine and severity filters
+   to narrow the evidence. An unrelated question receives the no-close-match response.
+3. Open **Log New Incident**, enter documented observations and save. The record
+   becomes searchable in **Incident Explorer** and survives backend restarts.
+4. Use **Executive Overview**, **Analytics** and **System Health** to inspect local
+   records, downtime summaries and configuration.
+
 ## Optional legacy integrations
 
 Existing Astra and compatible-LLM adapters are retained for explicit optional use,
@@ -126,10 +138,13 @@ and `docker load`. Docker runtime remains unverified here because Docker is unav
 ## Evaluation and tests
 
 ```bash
-pip install -r requirements-dev.txt
+pip install -r requirements.lock -r requirements-dev.txt
 ruff check .
 ruff format --check .
 pytest --cov --cov-report=term
+# One-time connected setup for browser acceptance (not application runtime):
+python -m playwright install chromium --only-shell
+# On Linux, missing browser OS libraries may require playwright install --with-deps.
 python -m scripts.verify_offline
 python -m evaluation.run
 # Optional after installing semantic dependencies:
@@ -147,7 +162,9 @@ regression set, not an independent industrial benchmark. Subjective answer quali
 hard in-domain abstention, live Astra performance and production reliability are
 not established by these numbers. All results refer to the recorded run and provider.
 
-**Current verification:** 65 tests passed; 96% core coverage. The real offline
+**Current verification:** 65 tests passed; 95.53% core statement coverage (rounded to
+96% in the terminal report). A clean Python 3.12 dependency installation and
+`pip check` also passed. The real offline
 acceptance run exercised all six pages, UI incident logging, search, deterministic
 answers, abstention and a separate backend process restart with persisted data.
 Python server egress and external browser requests were denied; zero external
@@ -183,11 +200,18 @@ Playwright Chromium; it starts and stops its own local servers.
 Maintenance decisions must be validated by qualified personnel and applicable
 machine safety procedures. The software never controls equipment.
 
-## Repository layout
+## Technology and repository layout
 
-`app/` dashboard components · `backend/` API and schemas · `core/` configuration
-and logging · `database/` adapters · `embeddings/` cache and providers · `rag/`
-retrieval and evidence composition · `data/` synthetic fixtures · `evaluation/`
-questions and measured reports · `tests/` offline verification · `docs/` deployment.
+| Area | Technology | Source |
+|---|---|---|
+| Dashboard | Streamlit, pandas, Altair | `streamlit_app.py`, `app/` |
+| API and validation | FastAPI, Pydantic, Uvicorn | `backend/`, `core/` |
+| Persistent storage | SQLite with WAL; optional legacy Astra adapter | `database/` |
+| Local retrieval | scikit-learn hash vectors; optional local MiniLM | `embeddings/`, `rag/` |
+| Demonstration and evaluation | 500 synthetic records, 50 questions | `data/`, `evaluation/` |
+| Verification | pytest, coverage.py, Streamlit AppTest, Playwright | `tests/`, `scripts/verify_offline.py` |
+| Deployment | Docker Compose, GitHub Actions | `Dockerfile`, `docker-compose.yml`, `.github/`, `docs/` |
 
-MIT licensed. No GitHub publication or hosted deployment is required or claimed.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development checks and
+[CHANGELOG.md](CHANGELOG.md) for recorded changes. Licensed under the [MIT License](LICENSE).
+Publishing source on GitHub does not host the application or make runtime depend on GitHub.

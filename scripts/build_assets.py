@@ -36,7 +36,7 @@ def main():
     body += text(
         56,
         279,
-        "AI-powered industrial breakdown intelligence & predictive maintenance assistant",
+        "Offline incident search and evidence-grounded maintenance assistance",
         20,
         "#9bb0c6",
     )
@@ -57,7 +57,7 @@ def main():
         (400, 100, "Validated API", "FastAPI · Pydantic"),
         (760, 100, "Evidence engine", "Filters · rank · abstain"),
         (400, 310, "Local embeddings", "Hash / MiniLM + cache"),
-        (760, 310, "Incident repository", "SQLite / Astra vector collection"),
+        (760, 310, "Incident repository", "SQLite · persistent local storage"),
     ]:
         body += (
             box(x, y, 310, 116)
