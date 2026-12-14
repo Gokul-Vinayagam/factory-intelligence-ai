@@ -1,0 +1,41 @@
+name: Quality checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.lock -r requirements-dev.txt
+      - name: Lint, format, dataset validation
+        run: |
+          ruff check .
+          ruff format --check .
+          python -m scripts.validate_data
+      - name: Tests and coverage
+        run: pytest --cov --cov-report=xml --cov-report=term --cov-fail-under=80
+      - name: Local runtime acceptance with external networking denied
+        run: |
+          playwright install --with-deps chromium --only-shell
+          python -m scripts.verify_offline
+      - name: Reproduce benchmark
+        run: python -m evaluation.run --output evaluation/results/ci
+      - name: Build containers and verify application persistence
+        run: |
+          docker compose config --quiet
+          python -m scripts.verify_docker
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-evidence
+          path: |
+            coverage.xml
+            tests/results/offline-runtime.json
+            tests/results/docker-runtime.json
+            evaluation/results/ci/

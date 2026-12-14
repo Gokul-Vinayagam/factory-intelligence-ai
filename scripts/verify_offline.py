@@ -1,0 +1,212 @@
+"""Real localhost acceptance check with server egress and browser external requests denied.
+
+Requires dev dependencies and a previously installed Playwright Chromium.
+Uses temporary SQLite files; never modifies user incident data.
+"""
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import httpx
+from playwright.sync_api import sync_playwright
+
+from core.config import ROOT
+
+GUARD = """
+import ipaddress, os, sys
+def local(host):
+    if host == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
+def guard(event, args):
+    host = None
+    if event == "socket.getaddrinfo":
+        host = args[0]
+    elif event == "socket.connect" and isinstance(args[1], tuple):
+        host = args[1][0]
+    if host is not None and not local(host):
+        with open(os.environ["FACTORY_EGRESS_LOG"], "a") as f:
+            f.write(event + " " + str(host) + "\\n")
+        raise OSError("External networking disabled by acceptance test")
+sys.addaudithook(guard)
+"""
+
+
+def ready(url):
+    for _ in range(120):
+        try:
+            response = httpx.get(url, trust_env=False, timeout=2)
+            response.raise_for_status()
+            return response
+        except httpx.HTTPError:
+            time.sleep(0.2)
+    raise RuntimeError("Local service did not become ready")
+
+
+def main():
+    with tempfile.TemporaryDirectory() as temporary:
+        folder = Path(temporary)
+        (folder / "sitecustomize.py").write_text(GUARD)
+        egress = folder / "egress.log"
+        env = {
+            **os.environ,
+            "PYTHONPATH": str(folder) + os.pathsep + str(ROOT),
+            "FACTORY_EGRESS_LOG": str(egress),
+            "OFFLINE_MODE": "true",
+            "DATABASE_PROVIDER": "sqlite",
+            "LLM_PROVIDER": "deterministic",
+            "EMBEDDING_PROVIDER": "hash",
+            "SQLITE_PATH": str(folder / "incidents.db"),
+            "EMBEDDING_CACHE": str(folder / "vectors.db"),
+            "BACKEND_URL": "http://127.0.0.1:8000",
+            "FACTORY_BIND_HOST": "127.0.0.1",
+            "API_WRITE_KEY": "",
+            "ASTRA_DB_APPLICATION_TOKEN": "",
+            "ASTRA_DB_API_ENDPOINT": "",
+            "LLM_API_KEY": "",
+        }
+        processes = []
+        external = []
+        with (folder / "servers.log").open("w") as log:
+
+            def start(command):
+                process = subprocess.Popen(
+                    [sys.executable, *command], env=env, cwd=ROOT, stdout=log, stderr=log
+                )
+                processes.append(process)
+                return process
+
+            try:
+                backend = start(["-m", "scripts.run_backend"])
+                start(["-m", "streamlit", "run", "streamlit_app.py"])
+                initial = ready("http://127.0.0.1:8000/health").json()
+                ready("http://127.0.0.1:8501/_stcore/health")
+                assert initial["offline_mode"] and initial["database"]["count"] == 500
+                with sync_playwright() as playwright:
+                    browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"])
+                    context = browser.new_context(service_workers="block")
+
+                    def route(request):
+                        if urlsplit(request.request.url).hostname in {
+                            "127.0.0.1",
+                            "localhost",
+                            "::1",
+                        }:
+                            request.continue_()
+                        else:
+                            external.append(request.request.url)
+                            request.abort()
+
+                    context.route("**/*", route)
+                    page = context.new_page()
+                    page.goto("http://127.0.0.1:8501")
+                    page.get_by_text("Latest incident records", exact=True).wait_for(timeout=30000)
+                    page.get_by_text("AI Breakdown Copilot", exact=True).click()
+                    page.get_by_role("button", name="Find supporting evidence").click()
+                    page.get_by_text("Source records & historical actions", exact=True).wait_for(
+                        timeout=30000
+                    )
+                    page.get_by_text("Log New Incident", exact=True).click()
+                    page.get_by_label("Machine model", exact=True).fill("OFFLINE-ACCEPTANCE")
+                    page.get_by_label("Observed symptom", exact=True).fill(
+                        "Spindle vibration increases at high speed"
+                    )
+                    page.get_by_label("Documented root cause", exact=True).fill(
+                        "Spindle bearing wear"
+                    )
+                    page.get_by_label("Historical actions (one per line)", exact=True).fill(
+                        "Qualified personnel documented an isolated synthetic inspection."
+                    )
+                    page.get_by_label("Components (comma separated)", exact=True).fill(
+                        "spindle bearing"
+                    )
+                    page.get_by_label("Keywords (comma separated)", exact=True).fill(
+                        "spindle,vibration,bearing"
+                    )
+                    page.get_by_role("button", name="Save incident", exact=True).click()
+                    page.get_by_text("This record is now searchable.", exact=False).wait_for(
+                        timeout=30000
+                    )
+                    with httpx.Client(base_url="http://127.0.0.1:8000", trust_env=False) as client:
+                        records = client.get("/incidents", params={"limit": 1000}).json()[
+                            "incidents"
+                        ]
+                        saved = next(
+                            r for r in records if r["machine_model"] == "OFFLINE-ACCEPTANCE"
+                        )
+                        answer = client.post(
+                            "/ask", json={"query": "CNC spindle bearing vibration"}
+                        ).json()
+                        assert answer["matched"] and answer["answer_provider"] == "deterministic"
+                        assert not client.post(
+                            "/ask", json={"query": "Explain medieval poetry"}
+                        ).json()["matched"]
+                    backend.terminate()
+                    backend.wait(timeout=10)
+                    start(["-m", "scripts.run_backend"])
+                    health = ready("http://127.0.0.1:8000/health").json()
+                    assert health["database"]["count"] == 501
+                    assert (
+                        httpx.get(
+                            "http://127.0.0.1:8000/incidents/" + saved["incident_id"],
+                            trust_env=False,
+                        ).json()["machine_model"]
+                        == "OFFLINE-ACCEPTANCE"
+                    )
+                    page.get_by_text("Incident Explorer", exact=True).click()
+                    page.get_by_label(
+                        "Search symptoms, causes, components or incident IDs", exact=True
+                    ).fill(saved["incident_id"])
+                    page.get_by_label(
+                        "Search symptoms, causes, components or incident IDs", exact=True
+                    ).press("Enter")
+                    page.get_by_text("1 shown", exact=False).wait_for(timeout=30000)
+                    page.get_by_text("Analytics", exact=True).click()
+                    page.get_by_text("Historical downtime trend", exact=True).wait_for(
+                        timeout=30000
+                    )
+                    page.get_by_text("System Health", exact=True).click()
+                    page.get_by_text("Offline SQLite mode.", exact=False).wait_for(timeout=30000)
+                    browser.close()
+                attempts = egress.read_text().splitlines() if egress.exists() else []
+                assert not attempts, attempts
+                assert not external, external
+                result = {
+                    "passed": True,
+                    "embedding_provider": "hash",
+                    "llm_provider": "deterministic",
+                    "database": "sqlite",
+                    "dashboard_pages": 6,
+                    "ui_insert": True,
+                    "backend_process_restart": True,
+                    "persisted_records": 501,
+                    "no_match_fallback": True,
+                    "server_external_attempts": attempts,
+                    "browser_external_requests": external,
+                    "scope": "Python server socket audit denies non-loopback DNS/connect; browser routes deny external page requests. Real MiniLM weights and Docker not exercised.",
+                }
+                target = ROOT / "tests/results/offline-runtime.json"
+                target.write_text(json.dumps(result, indent=2) + "\n")
+                print(json.dumps(result, indent=2))
+            except Exception:
+                log.flush()
+                print((folder / "servers.log").read_text()[-3000:])
+                raise
+            finally:
+                for process in processes:
+                    if process.poll() is None:
+                        process.terminate()
+                        process.wait(timeout=10)
+
+
+if __name__ == "__main__":
+    main()

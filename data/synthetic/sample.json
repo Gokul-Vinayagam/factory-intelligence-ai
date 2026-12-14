@@ -1,0 +1,117 @@
+[
+  {
+    "incident_id": "SYN-0001",
+    "machine": "CNC",
+    "machine_model": "DEMO-CNC-100",
+    "symptom": "Spindle vibration increases at high speed; observed on night shift under normal load.",
+    "root_cause": "Spindle bearing wear",
+    "fix_steps": [
+      "Qualified personnel isolated the equipment according to site and manufacturer procedures.",
+      "Qualified personnel replaced the worn spindle bearing and verified vibration against OEM limits.",
+      "The maintenance team documented inspection and authorized return to service."
+    ],
+    "downtime_hours": 7.15,
+    "severity": "low",
+    "date": "2024-01-01",
+    "components": [
+      "spindle bearing"
+    ],
+    "keywords": [
+      "spindle",
+      "bearing",
+      "spindle",
+      "bearing",
+      "wear"
+    ],
+    "synthetic_data": true,
+    "embedding": [],
+    "embedding_model": "unembedded",
+    "created_at": "2025-06-01T00:00:00Z"
+  },
+  {
+    "incident_id": "SYN-0002",
+    "machine": "CNC",
+    "machine_model": "DEMO-CNC-100",
+    "symptom": "Tool changer stalls between pockets; observed on night shift under reduced load.",
+    "root_cause": "Tool carousel proximity sensor misalignment",
+    "fix_steps": [
+      "Qualified personnel isolated the equipment according to site and manufacturer procedures.",
+      "Technician realigned the tool carousel sensor using the OEM setup procedure.",
+      "The maintenance team documented inspection and authorized return to service."
+    ],
+    "downtime_hours": 2.67,
+    "severity": "low",
+    "date": "2024-01-02",
+    "components": [
+      "proximity sensor"
+    ],
+    "keywords": [
+      "proximity",
+      "sensor",
+      "tool",
+      "carousel",
+      "proximity"
+    ],
+    "synthetic_data": true,
+    "embedding": [],
+    "embedding_model": "unembedded",
+    "created_at": "2025-06-01T00:00:00Z"
+  },
+  {
+    "incident_id": "SYN-0003",
+    "machine": "CNC",
+    "machine_model": "DEMO-CNC-100",
+    "symptom": "Axis following error during rapid traverse; observed on afternoon shift under reduced load.",
+    "root_cause": "Ballscrew lubrication restriction",
+    "fix_steps": [
+      "Qualified personnel isolated the equipment according to site and manufacturer procedures.",
+      "Maintenance cleared the lubrication restriction and verified axis travel per OEM procedure.",
+      "The maintenance team documented inspection and authorized return to service."
+    ],
+    "downtime_hours": 2.24,
+    "severity": "low",
+    "date": "2024-01-03",
+    "components": [
+      "ballscrew"
+    ],
+    "keywords": [
+      "ballscrew",
+      "ballscrew",
+      "lubrication",
+      "restriction"
+    ],
+    "synthetic_data": true,
+    "embedding": [],
+    "embedding_model": "unembedded",
+    "created_at": "2025-06-01T00:00:00Z"
+  },
+  {
+    "incident_id": "SYN-0004",
+    "machine": "CNC",
+    "machine_model": "DEMO-CNC-100",
+    "symptom": "Coolant flow drops and tool temperature rises; observed on morning shift under peak load.",
+    "root_cause": "Clogged coolant filter",
+    "fix_steps": [
+      "Qualified personnel isolated the equipment according to site and manufacturer procedures.",
+      "Maintenance replaced the clogged coolant filter and checked specified coolant flow.",
+      "The maintenance team documented inspection and authorized return to service."
+    ],
+    "downtime_hours": 2.23,
+    "severity": "medium",
+    "date": "2024-01-04",
+    "components": [
+      "coolant filter"
+    ],
+    "keywords": [
+      "coolant",
+      "filter",
+      "clogged",
+      "coolant",
+      "filter"
+    ],
+    "synthetic_data": true,
+    "embedding": [],
+    "embedding_model": "unembedded",
+    "created_at": "2025-06-01T00:00:00Z"
+  }
+]

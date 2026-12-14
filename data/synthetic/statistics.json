@@ -1,0 +1,19 @@
+{
+  "synthetic_data": true,
+  "seed": 42,
+  "count": 500,
+  "machine_counts": {
+    "CNC": 125,
+    "Conveyor": 125,
+    "Press": 125,
+    "Compressor": 125
+  },
+  "severity_counts": {
+    "low": 71,
+    "medium": 232,
+    "high": 139,
+    "critical": 58
+  },
+  "root_cause_templates": 20,
+  "average_downtime_hours": 3.37
+}
