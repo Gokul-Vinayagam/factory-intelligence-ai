@@ -122,10 +122,17 @@ and embedding identities are preserved; no reindexing or model download is neede
 
 ## Windows executable
 
-A single-file Windows build is being verified by the Windows workflow. It bundles
-Python and the offline hash-mode app, stores records in your Windows user folder,
-and opens the local dashboard in your browser. See [Windows instructions](docs/WINDOWS_EXE.md)
-and [verification status](PROJECT_STATUS.md) before treating a build as ready.
+[Download Factory-Intelligence-AI.exe](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/releases/download/v0.4.0-windows.2/Factory-Intelligence-AI.exe)
+— Windows x64, 130.2 MiB, unsigned preview. Double-click and keep the console open;
+the local dashboard opens in your browser. Python and offline hash-mode dependencies
+are bundled. No Python install, API key or runtime internet connection is required.
+Records persist in `%LOCALAPPDATA%\FactoryIntelligenceAI`.
+
+The actual executable passed all six pages, logging/import, backup and restart checks
+on Windows Server 2022, retaining 502 records with external requests blocked.
+Physical Windows 10/11 machines remain unverified. See [Windows instructions](docs/WINDOWS_EXE.md),
+[checksums and release evidence](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/releases/tag/v0.4.0-windows.2)
+and [verification status](PROJECT_STATUS.md).
 
 ## Start locally
 
@@ -230,7 +237,7 @@ regression set, not an independent industrial benchmark. Subjective answer quali
 hard in-domain abstention, live Astra performance and production reliability are
 not established by these numbers. All results refer to the recorded run and provider.
 
-**Current verification (v0.4):** 118 tests passed; 95.57% core statement coverage (rounded to
+**Current verification (Windows preview):** 120 tests passed; 95.58% core statement coverage (rounded to
 96% in the terminal report; scope now includes `ingestion`). A clean Python 3.12 dependency installation and
 `pip check` also passed. The real offline
 acceptance run exercised all six pages, UI incident logging, search, deterministic
@@ -240,7 +247,7 @@ attempts were observed. [Machine-readable evidence](tests/results/offline-runtim
 The v0.4 browser run also verified CSV preview/confirmation/import and retention of
 502 records after backup restoration and backend restart. Batched scoring passed
 both retrieval regressions and a short concurrent synthetic workload.
-[The v0.4 CI run](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49814602811) passed all checks, including Docker build, bulk import, restart/recreation persistence and backup/restore with 502 records retained. Verified code: `0777e15`; the final documentation/evidence-only update skips redundant CI. Local-only MiniLM loading and
+[The latest CI run](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49881079520) passed all checks, including Docker build, bulk import, restart/recreation persistence and backup/restore with 502 records retained. Verified code: `15541b8`; the final documentation/evidence-only update skips redundant CI. Local-only MiniLM loading and
 artifact integrity are unit-tested with a mocked model; real MiniLM inference and
 platform-specific disconnected installation remain unverified.
 

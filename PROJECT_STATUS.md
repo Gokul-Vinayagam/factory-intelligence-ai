@@ -10,17 +10,42 @@ All six Streamlit pages use local FastAPI, hash embeddings and deterministic
 answers from retrieved evidence. MiniLM and cloud adapters remain optional;
 cloud adapters are rejected by the default offline mode.
 
-## Windows executable packaging — in progress
+## Windows executable preview — current verification
 
-A one-file Windows x64 build workflow now packages the existing v0.4 application.
-Its launcher keeps SQLite/cache files under `%LOCALAPPDATA%\FactoryIntelligenceAI`,
-forces offline hash/deterministic mode, binds only to loopback and blocks external
-socket connections. A disposable self-test checks search, no-match, import and
-backup/restore. Source-mode checks do not establish that the frozen executable works.
-The Windows workflow must build and test the packaged executable before publishing
-a downloadable release. No signing certificate or physical-PC verification is claimed.
+- Published [Factory-Intelligence-AI.exe](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/releases/download/v0.4.0-windows.2/Factory-Intelligence-AI.exe)
+  in [Windows preview 2](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/releases/tag/v0.4.0-windows.2):
+  **136,544,286 bytes (130.2 MiB)**, Windows x64, unsigned.
+- Built and tested source commit: `15541b82a8773a5c083a820d429736a4157734d3` on `main`.
+  [Windows build and packaged acceptance passed](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49881079608).
+  [Full Linux/coverage/offline/Docker CI passed](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49881079520).
+- **120 tests passed; 692/724 core statements covered = 95.58%.** Ruff lint/format,
+  dataset validation, retrieval regressions and the concurrent smoke workload passed.
+- The actual frozen executable ran on Windows Server 2022 x64 from an unrelated
+  working directory with developer Python removed from its PATH. All six browser
+  pages, UI incident logging, CSV import, hash search, deterministic citations,
+  no-match response, backup command and process restart passed. **502 records retained.**
+- External Python socket and browser requests were blocked during acceptance;
+  zero external requests were observed. Source-mode launcher checks also passed.
+  Docker build, import, restart/recreation and backup/restore passed again with 502 records.
+- The first Windows run exposed SQLite handles remaining open until garbage
+  collection, which prevented temporary database cleanup. Connections now close
+  immediately; two regression tests cover success and error paths. The rebuilt
+  executable passed. The failed first build was not published as a release.
+- SQLite/cache files live under `%LOCALAPPDATA%\FactoryIntelligenceAI`. The launcher
+  forces offline hash/deterministic mode and loopback services. Python is bundled;
+  no mandatory API keys, accounts or model download. The disposable self-test leaves
+  user records untouched; the backup command refuses existing destinations.
+- SHA-256: `97874ac3cfcba4eb70fbab5a2144ab8449444349bffa81b2bc169d3ad9206dfd`.
+  Release assets include machine-readable build/acceptance results and checksums.
+  Copies: [build](tests/results/windows-build.json), [acceptance](tests/results/windows-verification.json).
+  The public download was retrieved independently; its size, SHA-256 and Windows x64 PE headers matched.
+- Limitations: unsigned preview; no physical Windows 10/11 or ARM64 test, signing
+  certificate, independent factory dataset or production qualification. Real MiniLM
+  remains unverified and is excluded from this offline hash-mode distribution.
+  The final documentation-only commit skips redundant CI; the binary targets the
+  tested source commit above. Existing source/Docker functionality and history remain intact.
 
-## v0.4 local import and capacity — current verification
+## v0.4 local import and capacity — previous verification
 
 - Added dashboard/CLI/API import with preview by default, explicit provenance,
   250-record limits, 2 MiB file limits, strict file validation and atomic commits.
@@ -47,7 +72,7 @@ a downloadable release. No signing certificate or physical-PC verification is cl
   browser import, retrieval regressions, a smaller concurrent workload, Docker
   build/import/restart/recreation and backup/restore checks. Docker retained **502**
   records. Docker remains unavailable in the editing workspace.
-- Verified executable commit: `0777e156e9cfce04421d318699232a66bcc2143c` on `main`.
+- Verified source commit: `0777e156e9cfce04421d318699232a66bcc2143c` on `main`.
   [Full successful run](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49814602811).
   The final documentation/evidence-only commit skips a redundant CI rerun.
 - No new dependency, model download, dataset regeneration or database migration.

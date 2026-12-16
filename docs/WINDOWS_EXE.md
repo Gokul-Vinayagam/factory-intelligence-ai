@@ -7,7 +7,8 @@ It is a local browser application launched by one executable, not an installer.
 
 ## Run and verify
 
-1. Download the executable from a **verified Windows release** in this repository.
+1. Download [Factory-Intelligence-AI.exe](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/releases/download/v0.4.0-windows.2/Factory-Intelligence-AI.exe)
+   from [verified Windows preview 2](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/releases/tag/v0.4.0-windows.2).
 2. Double-click it and allow time for the bundled runtime to unpack. Keep the console
    window open. The dashboard opens in your normal browser at a localhost address.
 3. Ask `CNC spindle bearing vibration` in the copilot and inspect the cited records.
@@ -57,6 +58,12 @@ executable, from an unrelated working directory and with Python removed from its
 It checks all six dashboard pages, UI logging/import, search/fallback, and data after
 terminating and restarting the executable. This is not a physical Windows 10/11 PC
 or ARM64 test. Check the release evidence and PROJECT_STATUS.md for observed results.
+
+Observed on 17 December 2026 (Asia/Kolkata): the Windows build and packaged acceptance
+passed for source `15541b82a8773a5c083a820d429736a4157734d3`. All checks above passed,
+including the backup command, 502 persisted records and zero external request attempts.
+The executable is 136,544,286 bytes (130.2 MiB); SHA-256:
+`97874ac3cfcba4eb70fbab5a2144ab8449444349bffa81b2bc169d3ad9206dfd`.
 
 ## Reproduce the build
 

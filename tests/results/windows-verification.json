@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "packaged_executable": true,
+  "platform": "win32",
+  "all_six_pages": true,
+  "ui_logging": true,
+  "ui_import": true,
+  "hash_search": true,
+  "no_match": true,
+  "process_restart": true,
+  "backup_command": true,
+  "persisted_records": 502,
+  "external_network_attempts": [],
+  "python_removed_from_child_path": true,
+  "self_test": {
+    "passed": true,
+    "frozen": true,
+    "hash_search": true,
+    "deterministic_answers": true,
+    "no_match": true,
+    "import": true,
+    "backup_restore": true,
+    "persisted_records": 502
+  }
+}

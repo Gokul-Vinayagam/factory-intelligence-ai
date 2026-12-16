@@ -276,3 +276,9 @@ check as factory workload qualification. Docker retains the same persistent volu
 See [Windows executable instructions](WINDOWS_EXE.md) for the build, user-folder
 persistence, bundled hash mode, verification and code-signing limitations. This
 packaging path does not alter the source/Docker database paths or providers.
+
+[Windows preview 2](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/releases/tag/v0.4.0-windows.2)
+contains the verified single executable, SHA-256 checksum and machine-readable results.
+Actual packaged acceptance passed on Windows Server 2022 x64: all six pages,
+logging/import, offline search/answers, backup and restart with 502 records retained.
+It is unsigned; physical Windows 10/11 and ARM64 remain unverified.
