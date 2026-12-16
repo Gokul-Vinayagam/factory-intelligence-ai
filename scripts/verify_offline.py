@@ -115,6 +115,11 @@ def main():
                     page.get_by_text("Source records & historical actions", exact=True).wait_for(
                         timeout=30000
                     )
+                    page.get_by_label("What is happening?", exact=True).fill("spindel vibratoin")
+                    page.get_by_role("button", name="Find supporting evidence").click()
+                    page.get_by_text("Additional wording searched:", exact=False).wait_for(
+                        timeout=30000
+                    )
                     page.get_by_text("Log New Incident", exact=True).click()
                     page.get_by_label("Machine model", exact=True).fill("OFFLINE-ACCEPTANCE")
                     page.get_by_label("Observed symptom", exact=True).fill(
@@ -147,8 +152,18 @@ def main():
                             "/ask", json={"query": "CNC spindle bearing vibration"}
                         ).json()
                         assert answer["matched"] and answer["answer_provider"] == "deterministic"
+                        for question in [
+                            "Explain medieval poetry",
+                            "Compressor blockchain timestamp mismatch",
+                        ]:
+                            assert not client.post("/ask", json={"query": question}).json()[
+                                "matched"
+                            ]
+                        assisted = client.post("/ask", json={"query": "spindel vibratoin"}).json()
+                        assert assisted["matched"] and assisted["evidence_status"] == "consistent"
+                        assert assisted["query_adjustments"] and assisted["evidence_groups"]
                         assert not client.post(
-                            "/ask", json={"query": "Explain medieval poetry"}
+                            "/ask", json={"query": "spindel vibratoin", "query_assistance": False}
                         ).json()["matched"]
                     backend.terminate()
                     backend.wait(timeout=10)
@@ -162,6 +177,13 @@ def main():
                         ).json()["machine_model"]
                         == "OFFLINE-ACCEPTANCE"
                     )
+                    lookup = httpx.post(
+                        "http://127.0.0.1:8000/ask",
+                        json={"query": saved["incident_id"]},
+                        trust_env=False,
+                    ).json()
+                    assert lookup["citations"] == [saved["incident_id"]]
+                    assert lookup["historical_incidents"][0]["match_method"] == "incident_id"
                     page.get_by_text("Incident Explorer", exact=True).click()
                     page.get_by_label(
                         "Search symptoms, causes, components or incident IDs", exact=True
@@ -190,6 +212,9 @@ def main():
                     "backend_process_restart": True,
                     "persisted_records": 501,
                     "no_match_fallback": True,
+                    "assisted_query_and_raw_mode": True,
+                    "evidence_groups": True,
+                    "incident_id_lookup_after_restart": True,
                     "server_external_attempts": attempts,
                     "browser_external_requests": external,
                     "scope": "Python server socket audit denies non-loopback DNS/connect; browser routes deny external page requests. Real MiniLM weights and Docker not exercised.",

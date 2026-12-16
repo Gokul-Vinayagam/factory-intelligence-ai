@@ -1,0 +1,125 @@
+{
+  "source_commit": "5a0ff2bfe8a00b4ca3453e2e7f33422bdc76cde3",
+  "rows": [
+    {
+      "query": "spindel vibratoin",
+      "expected_root_cause": "Spindle bearing wear",
+      "retrieved_causes": [],
+      "correct": false
+    },
+    {
+      "query": "CNC spindel vibrates",
+      "expected_root_cause": "Spindle bearing wear",
+      "retrieved_causes": [],
+      "correct": false
+    },
+    {
+      "query": "conveyer belt slipping",
+      "expected_root_cause": "Insufficient conveyor belt tension",
+      "retrieved_causes": [],
+      "correct": false
+    },
+    {
+      "query": "ATC stalls between pockets",
+      "expected_root_cause": "Tool carousel proximity sensor misalignment",
+      "retrieved_causes": [],
+      "correct": false
+    },
+    {
+      "query": "photoeye blocked products accumulate",
+      "expected_root_cause": "Blocked photoelectric sensor lens",
+      "retrieved_causes": [],
+      "correct": false
+    },
+    {
+      "query": "hydralic presure ram slow",
+      "expected_root_cause": "Hydraulic seal leakage",
+      "retrieved_causes": [],
+      "correct": false
+    },
+    {
+      "query": "compresor intake filter restriction",
+      "expected_root_cause": "Air intake filter restriction",
+      "retrieved_causes": [
+        "Air intake filter restriction",
+        "Air intake filter restriction",
+        "Air intake filter restriction",
+        "Air intake filter restriction",
+        "Air intake filter restriction"
+      ],
+      "correct": true
+    },
+    {
+      "query": "coolant filter clogged",
+      "expected_root_cause": "Clogged coolant filter",
+      "retrieved_causes": [
+        "Clogged coolant filter",
+        "Clogged coolant filter",
+        "Clogged coolant filter",
+        "Clogged coolant filter",
+        "Clogged coolant filter"
+      ],
+      "correct": true
+    },
+    {
+      "query": "SYN-0001",
+      "expected_root_cause": "Spindle bearing wear",
+      "retrieved_causes": [],
+      "correct": false
+    },
+    {
+      "query": "syn-0001",
+      "expected_root_cause": "Spindle bearing wear",
+      "retrieved_causes": [],
+      "correct": false
+    },
+    {
+      "query": "SYN-999999",
+      "expected_root_cause": null,
+      "retrieved_causes": [],
+      "correct": true
+    },
+    {
+      "query": "Explain medieval poetry",
+      "expected_root_cause": null,
+      "retrieved_causes": [],
+      "correct": true
+    },
+    {
+      "query": "CNC quantum flux alarm QXZ999",
+      "expected_root_cause": null,
+      "retrieved_causes": [],
+      "correct": true
+    },
+    {
+      "query": "Press gamma detector scintillation",
+      "expected_root_cause": null,
+      "retrieved_causes": [],
+      "correct": true
+    },
+    {
+      "query": "Compressor blockchain timestamp mismatch",
+      "expected_root_cause": null,
+      "retrieved_causes": [
+        "Low compressor lubricant level",
+        "Low compressor lubricant level",
+        "Low compressor lubricant level",
+        "Low compressor lubricant level",
+        "Low compressor lubricant level"
+      ],
+      "correct": false
+    },
+    {
+      "query": "Conveyor neutron counter saturation",
+      "expected_root_cause": null,
+      "retrieved_causes": [],
+      "correct": true
+    }
+  ],
+  "scope": "16 hand-authored development cases; measured before engine changes; not an independent benchmark",
+  "provider": "hash:word12-v1:384",
+  "dataset_sha256": "834e6fba6ad324ca99ba1397268eb3c8d673b312d2faa1546e1b20175826c045",
+  "cases_sha256": "b219eb645149de94bccf10ea2356c5c8ed4aa490a8db8c200d31ef0e16d81c63",
+  "passed": 7,
+  "total": 16
+}

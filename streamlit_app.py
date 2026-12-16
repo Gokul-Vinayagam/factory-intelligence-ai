@@ -28,7 +28,7 @@ with st.sidebar:
     st.divider()
     page = st.radio("Workspace", list(pages), label_visibility="collapsed")
     st.divider()
-    st.caption("SYNTHETIC DATA DEMO · v0.1.0")
+    st.caption("SYNTHETIC DATA DEMO · v0.2.0")
     st.caption("Evidence first. Human judgment always.")
 st.markdown(
     '<div class="eyebrow">OPERATIONS INTELLIGENCE / DEMONSTRATION</div>', unsafe_allow_html=True

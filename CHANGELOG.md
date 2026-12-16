@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.0 — 2026-12-16
+
+- Add disclosed, optional local wording assistance for common typos and maintenance
+  abbreviations while retaining the existing embedding identity and similarity gate.
+- Add direct incident-ID lookup with hard filters and an explicit lookup match type.
+- Reject hash matches supported only by a machine name.
+- Group retrieved evidence by machine and cause, show source counts and observed
+  per-group downtime ranges, and warn against combining conflicting repair records.
+- Explain matching terms in the copilot and preserve existing answer API fields.
+- Add 12 offline regression/API/UI tests, a 16-case before/after development report,
+  and browser acceptance for assisted search and ID lookup after restart.
+- No new runtime dependencies, database migration, paid service or model download.
+
 ## 0.1.0 — 2026-12-14
 
 Initial portfolio publication of the existing standalone application. This entry

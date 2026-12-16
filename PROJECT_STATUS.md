@@ -1,6 +1,6 @@
 # Factory Intelligence AI — verification and publication status
 
-Updated: 14 December 2026 (Asia/Kolkata).
+Updated: 16 December 2026 (Asia/Kolkata).
 
 ## Permanent architecture
 
@@ -10,7 +10,41 @@ All six Streamlit pages use local FastAPI, hash embeddings and deterministic
 answers from retrieved evidence. MiniLM and cloud adapters remain optional;
 cloud adapters are rejected by the default offline mode.
 
-## Executed verification
+## v0.2 search and evidence upgrade — current verification
+
+- Added explicit local typo/wording assistance and a raw-query toggle, direct
+  incident-ID lookup, matching-term explanations and evidence grouped by cause.
+- Prevented hash matches supported only by a machine name. Preserved the similarity
+  threshold, embedding identity, dataset, existing API fields and SQLite records.
+- Fresh isolated Python 3.12.16 install from the lock and development requirements;
+  `pip check` passed. No added dependencies or model downloads.
+- **77 tests passed**, including 12 new tests with socket networking denied.
+  One upstream Starlette/httpx deprecation warning remains.
+- Core statement coverage: **549/573 = 95.81%** (terminal rounds to 96%).
+- Ruff lint/format and 500-record dataset validation passed.
+- All six dashboard pages, real browser incident entry, deterministic answers,
+  assisted/raw query modes, no-match fallback and exact ID lookup after backend
+  restart passed with external server/browser requests blocked. **501 records
+  retained; zero external requests observed.**
+- The fixed 16-case development regression improved from **7/16 to 16/16**.
+  Existing 50-question Hit@3, MRR@5, filter correctness and no-match accuracy remain
+  1.0. These synthetic, development-linked cases do not establish industrial accuracy.
+- Real MiniLM weights are absent (configured model directory and Hugging Face cache
+  checked); real inference remains unverified. Mocked local-only/integrity tests pass.
+- Docker is unavailable in this editing workspace. Prior release Docker evidence is
+  retained below; the new v0.2 GitHub Actions/container run is pending publication.
+- Existing history is preserved; a Git bundle and local upgrade branch checkpoint
+  protect the pre-upgrade state. No force-push or database migration is required.
+
+Evidence: [pytest](tests/results/pytest.txt), [JUnit](tests/results/junit.xml),
+[offline runtime](tests/results/offline-runtime.json),
+[upgrade measurements](tests/results/search-upgrade.json),
+[targeted before/after report](evaluation/results/query-assistance/SUMMARY.md).
+Coverage scope remains backend, core, database, embeddings and rag. External
+network denial uses Python socket audit hooks and browser routes, not an OS firewall.
+Browser dependencies were installed before offline runtime verification.
+
+## Prior v0.1 verification (historical)
 
 Verification used a fresh, isolated Python 3.12.16 virtual environment on Linux.
 Installed `requirements.lock` and `requirements-dev.txt` with pip; `pip check`
@@ -86,8 +120,8 @@ benchmark is a regression check, not independent industrial diagnostic accuracy.
 
 Real MiniLM inference needs prepared local weights and semantic dependencies.
 Docker passed on GitHub's Linux runner; Docker Desktop on Windows/macOS has not
-been exercised. The editing workspace became unavailable during publication;
-final changes and their verification are preserved on GitHub.
+been exercised. The prior publication recovered from a workspace interruption;
+its changes and verification are preserved on GitHub.
 The app provides historical evidence, not validated failure forecasts or automatic
 machine control. Default single-user local operation is the supported acceptance scope.
 Preserve `runtime/` during upgrades; it contains user-added records.

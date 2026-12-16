@@ -27,7 +27,9 @@ jobs:
           playwright install --with-deps chromium --only-shell
           python -m scripts.verify_offline
       - name: Reproduce benchmark
-        run: python -m evaluation.run --output evaluation/results/ci
+        run: |
+          python -m evaluation.run --output evaluation/results/ci
+          python -m evaluation.query_assistance --output evaluation/results/ci/query-assistance.json
       - name: Build containers and verify application persistence
         run: |
           docker compose config --quiet

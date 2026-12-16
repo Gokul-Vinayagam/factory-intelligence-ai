@@ -1,0 +1,34 @@
+{
+  "version": "0.2.0",
+  "verification_date": "2026-12-16",
+  "tests_passed": 77,
+  "coverage": {
+    "covered_lines": 549,
+    "num_statements": 573,
+    "percent_covered": 95.81151832460733,
+    "percent_covered_display": "96",
+    "missing_lines": 24,
+    "excluded_lines": 13,
+    "percent_statements_covered": 95.81151832460733,
+    "percent_statements_covered_display": "96"
+  },
+  "original_evaluation_summary": {
+    "recall_at_1": 0.09719336219336219,
+    "recall_at_3": 0.29158008658008655,
+    "recall_at_5": 0.485966810966811,
+    "hit_rate_at_3": 1,
+    "mrr_at_5": 1.0,
+    "filter_correctness": 1,
+    "no_match_accuracy": 1,
+    "positive_match_rate": 1,
+    "latency_mean_ms": 14.00704,
+    "latency_p95_ms": 38.79
+  },
+  "dataset_sha256": "834e6fba6ad324ca99ba1397268eb3c8d673b312d2faa1546e1b20175826c045",
+  "development_cases_before": 7,
+  "development_cases_after": 16,
+  "development_cases_total": 16,
+  "real_minilm": "unverified: local weights absent",
+  "local_docker": "unavailable",
+  "ci": "pending publication"
+}

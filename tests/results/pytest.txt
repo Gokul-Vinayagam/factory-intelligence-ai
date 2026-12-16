@@ -4,16 +4,17 @@ rootdir: /workspace/scratch/b4af2ae7f100/factory-intelligence-ai
 configfile: pyproject.toml
 testpaths: tests
 plugins: cov-7.1.0, anyio-4.16.0
-collected 65 items
+collected 77 items
 
-tests/test_core.py .................................                     [ 50%]
-tests/test_evaluation.py .                                               [ 52%]
-tests/test_integrations.py .................                             [ 78%]
-tests/test_offline.py ..............                                     [100%]
+tests/test_core.py .................................                     [ 42%]
+tests/test_evaluation.py .                                               [ 44%]
+tests/test_integrations.py .................                             [ 66%]
+tests/test_offline.py ..............                                     [ 84%]
+tests/test_query_assistance.py ............                              [100%]
 
 =============================== warnings summary ===============================
-../factory-verify-env/lib/python3.12/site-packages/fastapi/testclient.py:1
-  /workspace/scratch/b4af2ae7f100/factory-verify-env/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /workspace/scratch/b4af2ae7f100/factory-intelligence-ai/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
@@ -27,7 +28,7 @@ backend/__init__.py                 0      0   100%
 backend/api/__init__.py             0      0   100%
 backend/api/main.py                64      1    98%
 backend/schemas/__init__.py         0      0   100%
-backend/schemas/models.py          98      0   100%
+backend/schemas/models.py         112      0   100%
 backend/services/__init__.py        0      0   100%
 backend/services/container.py      20      2    90%
 core/__init__.py                    0      0   100%
@@ -40,10 +41,10 @@ embeddings/__init__.py              0      0   100%
 embeddings/local_model.py          30      2    93%
 embeddings/providers.py            55      2    96%
 rag/__init__.py                     0      0   100%
-rag/engine.py                      52      0   100%
+rag/engine.py                      85      1    99%
 rag/llm.py                         31      1    97%
+rag/query.py                       12      0   100%
 ---------------------------------------------------
-TOTAL                             514     23    96%
-Coverage XML written to file coverage.xml
-Coverage JSON written to file ../checkpoints/coverage.json
-======================== 65 passed, 1 warning in 15.56s ========================
+TOTAL                             573     24    96%
+Coverage JSON written to file ../upgrade-coverage.json
+======================== 77 passed, 1 warning in 15.52s ========================

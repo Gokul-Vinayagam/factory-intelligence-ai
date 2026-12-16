@@ -1,0 +1,66 @@
+[
+  {
+    "query": "spindel vibratoin",
+    "expected_root_cause": "Spindle bearing wear"
+  },
+  {
+    "query": "CNC spindel vibrates",
+    "expected_root_cause": "Spindle bearing wear"
+  },
+  {
+    "query": "conveyer belt slipping",
+    "expected_root_cause": "Insufficient conveyor belt tension"
+  },
+  {
+    "query": "ATC stalls between pockets",
+    "expected_root_cause": "Tool carousel proximity sensor misalignment"
+  },
+  {
+    "query": "photoeye blocked products accumulate",
+    "expected_root_cause": "Blocked photoelectric sensor lens"
+  },
+  {
+    "query": "hydralic presure ram slow",
+    "expected_root_cause": "Hydraulic seal leakage"
+  },
+  {
+    "query": "compresor intake filter restriction",
+    "expected_root_cause": "Air intake filter restriction"
+  },
+  {
+    "query": "coolant filter clogged",
+    "expected_root_cause": "Clogged coolant filter"
+  },
+  {
+    "query": "SYN-0001",
+    "expected_root_cause": "Spindle bearing wear"
+  },
+  {
+    "query": "syn-0001",
+    "expected_root_cause": "Spindle bearing wear"
+  },
+  {
+    "query": "SYN-999999",
+    "expected_root_cause": null
+  },
+  {
+    "query": "Explain medieval poetry",
+    "expected_root_cause": null
+  },
+  {
+    "query": "CNC quantum flux alarm QXZ999",
+    "expected_root_cause": null
+  },
+  {
+    "query": "Press gamma detector scintillation",
+    "expected_root_cause": null
+  },
+  {
+    "query": "Compressor blockchain timestamp mismatch",
+    "expected_root_cause": null
+  },
+  {
+    "query": "Conveyor neutron counter saturation",
+    "expected_root_cause": null
+  }
+]

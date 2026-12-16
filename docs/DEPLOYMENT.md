@@ -197,3 +197,17 @@ Default deterministic answers do not use an external LLM.
 No GitHub account or hosting service is needed to run locally. Source publication
 status is recorded in [PROJECT_STATUS.md](../PROJECT_STATUS.md); publishing a Git
 repository does not deploy a running application.
+
+## Upgrading to v0.2
+
+Stop the local processes, back up `runtime/`, update the source, and restart using
+the same paths (or the existing named Docker volume). Query assistance changes
+only incoming search wording. It introduces no dependency, database migration,
+embedding-identity change or model download. Existing vectors and logged records
+remain usable. Docker users rebuild while connected, then reuse their volume;
+do not run `docker compose down -v` against data you want to retain.
+
+The copilot provides a wording-assistance checkbox; API clients can pass
+`query_assistance: false` to `/search` or `/ask`. Direct ID lookup respects filters.
+Responses retain existing fields and add match explanations and cause groups.
+Reproduce the new targeted regression with `python -m evaluation.query_assistance`.

@@ -46,6 +46,9 @@ See [the offline installation procedure](docs/DEPLOYMENT.md).
 - Persistent local SQLite primary database; legacy Astra adapter is optional and disabled.
 - Cached local embeddings: zero-download lexical hash baseline or pinned MiniLM semantic model.
 - Machine, severity, downtime and date filters; vector candidates plus application-level reranking.
+- Local wording assistance for common typos and abbreviations (ATC, photoeye), with a raw-query toggle.
+- Direct incident-ID lookup, hard filters, matching-term explanations and disclosed query substitutions.
+- Evidence grouped by machine/cause, with source counts and warnings when retrieved causes differ.
 - Retrieved incident citations, constrained optional LLM selection, deterministic fallback and no-match responses.
 - 500 seeded synthetic incidents, 50 evaluation questions, measured JSON/CSV/Markdown/SVG reports.
 - Offline pytest coverage, UI rendering tests, GitHub Actions, non-root Docker image and Compose.
@@ -56,11 +59,34 @@ See [the offline installation procedure](docs/DEPLOYMENT.md).
 
 Streamlit calls FastAPI. The service selects a repository, embedder and evidence
 selector. Retrieval applies metadata filters before cosine search. The rank score
-is 85% raw cosine and 15% query-token overlap. A configurable similarity gate
-controls abstention. An optional compatible LLM can select only retrieved IDs;
+is 85% cosine and 15% query-token overlap. With wording assistance enabled, the
+original and explicitly normalized query each use the existing embedding model;
+results merge by best score without duplicate records. Machine-name overlap alone
+cannot qualify a hash match. Exact incident-ID queries use a direct, filtered lookup
+whose score is labeled separately from cosine. A configurable similarity gate
+controls symptom-search abstention. An optional compatible LLM can select only retrieved IDs;
 historical actions and numerical estimates are composed from validated records.
 
 ![RAG pipeline](assets/rag-pipeline.svg)
+
+## Smarter offline search (v0.2)
+
+Try `spindel vibratoin`, `ATC stalls between pockets`, or `SYN-0001` in the copilot.
+The local vocabulary corrects a bounded set of word forms, typos and abbreviations;
+it does not infer missing causes or perform general language understanding. The UI
+discloses substitutions and matching record terms. Uncheck **Assist with common
+wording and abbreviations** (API: `query_assistance: false`) to search the raw wording.
+Incident-ID lookup remains available and respects every filter.
+
+Cause groups summarize only the retrieved records, not the entire database. Each
+range needs at least three records from the same machine/cause group. Mixed groups
+never produce a combined downtime estimate. Counts are not independent validation
+or diagnosis probabilities, especially for the supplied synthetic scenarios.
+
+The [16-case development regression](evaluation/results/query-assistance/SUMMARY.md)
+improved from 7/16 to 16/16 on the unchanged dataset. This is a small targeted
+regression set, not measured industrial diagnostic accuracy. Existing SQLite stores
+and embedding identities are preserved; no reindexing or model download is needed.
 
 ## Start locally
 
@@ -165,16 +191,17 @@ regression set, not an independent industrial benchmark. Subjective answer quali
 hard in-domain abstention, live Astra performance and production reliability are
 not established by these numbers. All results refer to the recorded run and provider.
 
-**Current verification:** 65 tests passed; 95.53% core statement coverage (rounded to
+**Current verification (v0.2):** 77 tests passed; 95.81% core statement coverage (rounded to
 96% in the terminal report). A clean Python 3.12 dependency installation and
 `pip check` also passed. The real offline
 acceptance run exercised all six pages, UI incident logging, search, deterministic
 answers, abstention and a separate backend process restart with persisted data.
 Python server egress and external browser requests were denied; zero external
 attempts were observed. [Machine-readable evidence](tests/results/offline-runtime.json).
-Hash mode passed locally and in [GitHub Actions](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49266366044).
-Docker build, API/browser access, app-network isolation and 501-record persistence
-after backend restart and recreation also passed. Local-only MiniLM loading and
+The v0.2 upgrade passed local acceptance. The prior v0.1 release also passed [GitHub Actions](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49266366044).
+For that prior release, Docker build, API/browser access, app-network isolation and
+501-record persistence after backend restart and recreation passed. Docker is absent
+from the current editing workspace; the v0.2 CI/container run is pending publication. Local-only MiniLM loading and
 artifact integrity are unit-tested with a mocked model; real MiniLM inference and
 platform-specific disconnected installation remain unverified.
 

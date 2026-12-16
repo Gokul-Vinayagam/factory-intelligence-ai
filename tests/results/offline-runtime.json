@@ -8,6 +8,9 @@
   "backend_process_restart": true,
   "persisted_records": 501,
   "no_match_fallback": true,
+  "assisted_query_and_raw_mode": true,
+  "evidence_groups": true,
+  "incident_id_lookup_after_restart": true,
   "server_external_attempts": [],
   "browser_external_requests": [],
   "scope": "Python server socket audit denies non-loopback DNS/connect; browser routes deny external page requests. Real MiniLM weights and Docker not exercised."

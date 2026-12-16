@@ -108,6 +108,7 @@ class SearchRequest(StrictModel):
     query: str = Field(min_length=3, max_length=1000)
     filters: Filters = Field(default_factory=Filters)
     top_k: int = Field(5, ge=1, le=20)
+    query_assistance: bool = True
 
     @field_validator("query")
     @classmethod
@@ -122,11 +123,23 @@ class Hit(StrictModel):
     incident: Incident
     similarity: float
     score: float
+    match_method: Literal["vector", "assisted_query", "incident_id"] = "vector"
+    matched_terms: list[str] = Field(default_factory=list)
+    retrieval_query: str = ""
 
 
 class CitedFact(StrictModel):
     text: str
     incident_id: str
+
+
+class EvidenceGroup(StrictModel):
+    machine: str
+    root_cause: str
+    citations: list[str]
+    record_count: int
+    observed_downtime_range: tuple[float, float] | None
+    synthetic_data: bool
 
 
 class Answer(StrictModel):
@@ -143,3 +156,6 @@ class Answer(StrictModel):
     safety_warning: str
     answer_provider: str
     latency_ms: float
+    evidence_groups: list[EvidenceGroup] = Field(default_factory=list)
+    evidence_status: Literal["none", "sparse", "consistent", "mixed"] = "none"
+    query_adjustments: list[str] = Field(default_factory=list)

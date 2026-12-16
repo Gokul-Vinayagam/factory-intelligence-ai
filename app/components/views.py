@@ -130,11 +130,23 @@ def copilot():
         "CNC spindle vibrates at high speed and the bearing is noisy",
         max_chars=1000,
     )
+    assistance = st.checkbox(
+        "Assist with common wording and abbreviations",
+        value=True,
+        help="Local, explicit substitutions such as ATC → tool changer. No model downloads.",
+    )
     selected = filters("copilot")
     if st.button("Find supporting evidence", type="primary", use_container_width=True):
         with st.spinner("Retrieving and validating evidence…"):
             st.session_state.answer = call(
-                "POST", "/ask", json={"query": query, "filters": selected, "top_k": 5}
+                "POST",
+                "/ask",
+                json={
+                    "query": query,
+                    "filters": selected,
+                    "top_k": 5,
+                    "query_assistance": assistance,
+                },
             )
             st.session_state.answer_query = query
     if "answer" not in st.session_state:
@@ -142,6 +154,8 @@ def copilot():
     answer = st.session_state.answer
     st.caption("Results for: " + st.session_state.answer_query)
     st.subheader("Evidence brief")
+    if answer.get("query_adjustments"):
+        st.caption("Additional wording searched: " + "; ".join(answer["query_adjustments"]))
     if not answer["matched"]:
         st.warning(answer["interpretation"])
         st.caption(answer["safety_warning"])
@@ -157,8 +171,18 @@ def copilot():
     st.write(answer["interpretation"])
     st.caption(answer["uncertainty"])
     st.subheader("Possible documented causes")
-    for fact in answer["possible_root_causes"]:
-        st.write(f"• {fact['text']} [{fact['incident_id']}]")
+    if answer.get("evidence_status") == "mixed":
+        st.warning(
+            "Mixed evidence: the retrieved records describe different causes. Review each group separately."
+        )
+    for group in answer.get("evidence_groups", []):
+        st.write(f"**{group['machine']} · {group['root_cause']}**")
+        st.caption(f"{group['record_count']} retrieved records · " + ", ".join(group["citations"]))
+        observed = group["observed_downtime_range"]
+        if observed:
+            st.caption(
+                f"This group's observed downtime: {observed[0]:g}–{observed[1]:g} hours (not a prediction)"
+            )
     st.subheader("Source records & historical actions")
     for hit in answer["historical_incidents"]:
         r = hit["incident"]
@@ -168,6 +192,12 @@ def copilot():
             st.caption(
                 f"{'SYNTHETIC' if r['synthetic_data'] else 'USER-SUPPLIED / UNVERIFIED'} | {r['date']} | {r['severity']} | {r['downtime_hours']} hours"
             )
+            if hit.get("match_method") == "incident_id":
+                st.caption("Matched by exact incident ID; cosine is not the lookup score.")
+            else:
+                st.caption("Matching terms: " + ", ".join(hit.get("matched_terms", [])))
+                if hit.get("match_method") == "assisted_query":
+                    st.caption("Matched using additional wording: " + hit["retrieval_query"])
             st.write(r["symptom"])
             for step in r["fix_steps"]:
                 st.write("• " + step)
