@@ -1,0 +1,38 @@
+{
+  "scoring": "batched NumPy cosine",
+  "scope": "Synthetic service-level concurrent reads/writes; warm query cache; no HTTP/browser load; not a sustained or real-data production qualification",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "dataset": "Replicas of bundled synthetic records in temporary stores; original dataset unchanged",
+  "networking": "Socket connect/connect_ex and DNS blocked",
+  "results": [
+    {
+      "initial_records": 500,
+      "operations": 24,
+      "workers": 4,
+      "elapsed_seconds": 2.27,
+      "operations_per_second": 10.57,
+      "inserted": 4,
+      "persisted_after_restart": 504,
+      "errors": 0,
+      "answer_p50_ms": 408.36,
+      "answer_p95_ms": 708.07,
+      "insert_p50_ms": 3.76,
+      "insert_p95_ms": 38.75
+    },
+    {
+      "initial_records": 2500,
+      "operations": 24,
+      "workers": 4,
+      "elapsed_seconds": 10.165,
+      "operations_per_second": 2.36,
+      "inserted": 4,
+      "persisted_after_restart": 2504,
+      "errors": 0,
+      "answer_p50_ms": 1309.21,
+      "answer_p95_ms": 4334.39,
+      "insert_p50_ms": 1.98,
+      "insert_p95_ms": 5.75
+    }
+  ]
+}

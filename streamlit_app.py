@@ -39,7 +39,7 @@ with st.sidebar:
     st.divider()
     page = st.radio("Workspace", list(pages), label_visibility="collapsed", key="workspace")
     st.divider()
-    st.caption("Built for local operation · v0.3.0")
+    st.caption("Built for local operation · v0.4.0")
     st.caption("Your experience. Supported by evidence.")
 st.markdown('<div class="eyebrow">MAINTENANCE / LOCAL WORKSPACE</div>', unsafe_allow_html=True)
 st.caption("Bundled records are demonstrations. User-supplied records are labeled separately.")

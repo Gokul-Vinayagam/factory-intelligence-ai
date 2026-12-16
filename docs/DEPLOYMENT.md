@@ -258,3 +258,15 @@ Recovery acceptance starts a new backend process against the restored database
 and checks the logged incident and evidence lookup. Container acceptance separately
 checks backup, restoration and validation inside Docker. Windows/macOS recovery
 and filesystem-specific behavior still require testing on the target machine.
+
+## v0.4 import and workload checks
+
+Existing SQLite stores need no reindexing or schema migration. The model identity,
+local runtime defaults and provider restrictions are unchanged. Follow the
+[import guide](IMPORTING.md) to preview and commit CSV/JSON records, and retain a
+verified snapshot before a large import. For disconnected operation, import reads
+local files and uses the already-configured local embedding provider.
+
+Reproduce bounded service-level load checks with `python -m scripts.verify_capacity`.
+See [measured capacity and its limits](CAPACITY.md); do not treat this short synthetic
+check as factory workload qualification. Docker retains the same persistent volume.

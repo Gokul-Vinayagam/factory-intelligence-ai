@@ -10,7 +10,39 @@ All six Streamlit pages use local FastAPI, hash embeddings and deterministic
 answers from retrieved evidence. MiniLM and cloud adapters remain optional;
 cloud adapters are rejected by the default offline mode.
 
-## v0.3 professional workflow and recovery — current verification
+## v0.4 local import and capacity — current verification
+
+- Added dashboard/CLI/API import with preview by default, explicit provenance,
+  250-record limits, 2 MiB file limits, strict file validation and atomic commits.
+- Duplicate content/IDs, concurrent insert conflicts and malformed files leave
+  the rejected batch uncommitted. Optional write-key protection applies to commits.
+- Batched NumPy cosine scoring preserves vectors/model identity and metadata filters;
+  scalar-oracle regression checks scores and ranking, including zero-vector cases.
+- **118 tests passed; 691/723 statements covered = 95.57%**, terminal rounds to 96%.
+  Coverage now includes `ingestion` alongside backend/core/database/embeddings/rag.
+  One upstream Starlette/httpx warning remains; Streamlit also logs existing width
+  deprecation notices during browser acceptance.
+- Fresh dependency installation, `pip check`, Ruff lint/format and 500-record dataset
+  validation passed. Both retrieval evaluations passed (50 original questions and
+  16 targeted cases); the original Hit@3, MRR@5, filter/no-match metrics remain 1.0.
+- All six dashboard pages, real CSV preview/confirmation/import, ordinary incident
+  logging, evidence exports, backup/restore and backend restart passed with external
+  requests denied. **502 records retained; zero external requests observed.**
+- Short synthetic concurrent read/write checks at 500 and 2,500 records passed
+  with four workers, 24 operations per run, zero errors and all writes retained.
+  Throughput improved from 5.87 to 10.57 ops/sec and 1.40 to 2.36 ops/sec respectively.
+  [Measured timings and limitations](docs/CAPACITY.md) include slow tail latency;
+  this is not sustained, HTTP or factory workload qualification.
+- Docker remains unavailable locally. Updated container import/recovery checks
+  await the v0.4 CI run; earlier release results remain historical evidence below.
+- No new dependency, model download, dataset regeneration or database migration.
+  Real MiniLM and factory-specific/independent production acceptance remain unverified.
+
+Evidence: [pytest](tests/results/pytest.txt), [JUnit](tests/results/junit.xml),
+[offline acceptance](tests/results/offline-runtime.json), [capacity](tests/results/capacity.json),
+[scalar reference](tests/results/capacity-scalar.json), [import guide](docs/IMPORTING.md).
+
+## v0.3 professional workflow and recovery — historical verification
 
 - Refreshed all six pages with a consistent light interface, navigation shortcuts,
   readable record details, plain-language errors and form guidance.

@@ -18,6 +18,7 @@ import httpx
 from playwright.sync_api import sync_playwright
 
 from core.config import ROOT
+from ingestion.files import csv_template
 
 GUARD = """
 import ipaddress, os, sys
@@ -149,6 +150,36 @@ def main():
                         timeout=30000
                     )
                     page.get_by_text("Log New Incident", exact=True).click()
+                    page.get_by_text("Import existing records", exact=True).click()
+                    content = (
+                        csv_template()
+                        .replace("spindle", "fixture")
+                        .replace("vibration", "oscillation")
+                        .replace("bearing", "mount")
+                    )
+                    page.get_by_label("Choose a CSV or JSON file", exact=True).locator(
+                        "input[type=file]"
+                    ).set_input_files(
+                        {
+                            "name": "acceptance.csv",
+                            "mimeType": "text/csv",
+                            "buffer": content.encode(),
+                        }
+                    )
+                    page.get_by_role("button", name="Preview import", exact=True).click()
+                    page.get_by_text("Ready to import 1 record(s).", exact=True).wait_for(
+                        timeout=30000
+                    )
+                    assert page.get_by_role(
+                        "button", name="Import reviewed records", exact=True
+                    ).is_disabled()
+                    page.get_by_text(
+                        "I reviewed the records and their source labels", exact=True
+                    ).click()
+                    page.get_by_role("button", name="Import reviewed records", exact=True).click()
+                    page.get_by_text(
+                        "Imported 1 record(s). They are now searchable.", exact=True
+                    ).wait_for(timeout=30000)
                     page.get_by_label("Machine model", exact=True).fill("OFFLINE-ACCEPTANCE")
                     page.get_by_label("Observed symptom", exact=True).fill(
                         "Spindle vibration increases at high speed"
@@ -206,13 +237,13 @@ def main():
                             text=True,
                             check=True,
                         )
-                        assert json.loads(completed.stdout)["records"] == 501
+                        assert json.loads(completed.stdout)["records"] == 502
                     backend.terminate()
                     backend.wait(timeout=10)
                     env["SQLITE_PATH"] = str(folder / "recovered.db")
                     start(["-m", "scripts.run_backend"])
                     health = ready("http://127.0.0.1:8000/health").json()
-                    assert health["database"]["count"] == 501
+                    assert health["database"]["count"] == 502
                     assert (
                         httpx.get(
                             "http://127.0.0.1:8000/incidents/" + saved["incident_id"],
@@ -226,6 +257,12 @@ def main():
                         trust_env=False,
                     ).json()
                     assert lookup["citations"] == [saved["incident_id"]]
+                    imported = httpx.get(
+                        "http://127.0.0.1:8000/incidents/IMPORT-EXAMPLE", trust_env=False
+                    ).json()
+                    assert (
+                        imported["incident_id"] == "IMPORT-EXAMPLE" and imported["synthetic_data"]
+                    )
                     assert lookup["historical_incidents"][0]["match_method"] == "incident_id"
                     page.get_by_text("Incident Explorer", exact=True).click()
                     page.get_by_label(
@@ -274,12 +311,13 @@ def main():
                     "database": "sqlite",
                     "dashboard_pages": 6,
                     "ui_insert": True,
+                    "ui_import_preview_commit": True,
                     "evidence_download": True,
                     "incident_markdown_rendered_as_text": True,
                     "mobile_overflow_check": True,
                     "verified_backup_restore_restart": True,
                     "backend_process_restart": True,
-                    "persisted_records": 501,
+                    "persisted_records": 502,
                     "no_match_fallback": True,
                     "assisted_query_and_raw_mode": True,
                     "evidence_groups": True,

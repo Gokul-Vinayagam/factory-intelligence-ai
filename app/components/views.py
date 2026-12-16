@@ -7,6 +7,7 @@ import streamlit as st
 from pydantic import ValidationError
 
 from app.client import call
+from app.components.importing import import_records
 from app.components.presentation import (
     COLUMN_CONFIG,
     evidence_brief,
@@ -291,6 +292,7 @@ def log_incident():
     st.caption(
         "For completed observations. Record documented findings; leave diagnosis to qualified personnel."
     )
+    import_records()
     with st.form("incident"):
         a, b = st.columns(2)
         machine = a.selectbox("Machine", MACHINES)

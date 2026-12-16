@@ -1,6 +1,6 @@
 from backend.schemas.models import Incident
 from core.config import Settings
-from database.repositories import SQLiteRepository
+from database.repositories import DuplicateIncident, SQLiteRepository
 from embeddings.providers import Embedder
 from rag.engine import RAGEngine
 from rag.llm import DeterministicSelector, OpenAICompatibleSelector
@@ -33,3 +33,32 @@ class Service:
         )
         self.repository.insert(row)
         return row
+
+    def import_incidents(self, request):
+        if not self.settings.offline_mode or not isinstance(self.repository, SQLiteRepository):
+            raise ValueError("Bulk import requires offline SQLite mode")
+        conflicts = self.repository.import_conflicts(request.incidents)
+        if request.dry_run:
+            return {
+                "dry_run": True,
+                "records": len(request.incidents),
+                "conflicting_ids": conflicts,
+                "ready": not conflicts,
+                "inserted": 0,
+            }
+        if conflicts:
+            raise DuplicateIncident("Import has duplicate IDs or content; no records were added")
+        vectors = self.embedder.encode([i.search_text() for i in request.incidents])
+        rows = [
+            Incident(**i.model_dump(), embedding=vector, embedding_model=self.embedder.identity)
+            for i, vector in zip(request.incidents, vectors, strict=True)
+        ]
+        # A single transaction also handles a competing insert after the preview.
+        self.repository.insert_many(rows)
+        return {
+            "dry_run": False,
+            "records": len(rows),
+            "inserted": len(rows),
+            "ready": True,
+            "conflicting_ids": [],
+        }

@@ -4,7 +4,7 @@ from datetime import date as Date
 from datetime import datetime, timezone
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, model_validator
 
 Machine = Literal["CNC", "Conveyor", "Press", "Compressor"]
 Severity = Literal["low", "medium", "high", "critical"]
@@ -159,3 +159,13 @@ class Answer(StrictModel):
     evidence_groups: list[EvidenceGroup] = Field(default_factory=list)
     evidence_status: Literal["none", "sparse", "consistent", "mixed"] = "none"
     query_adjustments: list[str] = Field(default_factory=list)
+
+
+class ImportIncident(IncidentInput):
+    # Imports must explicitly declare provenance; never guess that records are real.
+    synthetic_data: StrictBool
+
+
+class ImportRequest(StrictModel):
+    incidents: list[ImportIncident] = Field(min_length=1, max_length=250)
+    dry_run: bool = True

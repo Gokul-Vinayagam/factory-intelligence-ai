@@ -30,6 +30,7 @@ jobs:
         run: |
           python -m evaluation.run --output evaluation/results/ci
           python -m evaluation.query_assistance --output evaluation/results/ci/query-assistance.json
+          python -m scripts.verify_capacity --sizes 500 --requests 12 --workers 2 --output evaluation/results/ci/capacity.json
       - name: Build containers and verify application persistence
         run: |
           docker compose config --quiet

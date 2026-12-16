@@ -40,6 +40,8 @@ See [the offline installation procedure](docs/DEPLOYMENT.md).
 
 ## Features
 
+- Preview-first CSV/JSON import with explicit source labels, duplicate checks and atomic SQLite commits.
+- Batched cosine scoring with measured concurrent workload results and documented capacity limits.
 - A clear, responsive maintenance workspace with quick navigation, readable source records and plain-language errors.
 - Verified SQLite backup and recovery to a new file; existing databases are never overwritten.
 - Downloadable, cited evidence briefs and CSV export with formula escaping.
@@ -71,6 +73,19 @@ controls symptom-search abstention. An optional compatible LLM can select only r
 historical actions and numerical estimates are composed from validated records.
 
 ![RAG pipeline](assets/rag-pipeline.svg)
+
+## Bring in local history (v0.4)
+
+Open **Log New Incident → Import existing records**, download the CSV template,
+and preview a file before confirming its import. Batches are limited to 250 records
+and dashboard/CLI files to 2 MiB. No partial incident batch is saved on conflict.
+Source labels are required; user-supplied records remain unverified. The CLI and
+API support the same local workflow. See [import format and safeguards](docs/IMPORTING.md).
+
+Batched cosine scoring improved throughput in a short four-worker synthetic check:
+5.87 → 10.57 operations/sec at 500 records, and 1.40 → 2.36 at 2,500 records.
+[Measured workload results and limits](docs/CAPACITY.md) include tail latency and
+reproduction commands. This is not a sustained production or HTTP load guarantee.
 
 ## Maintenance workflow (v0.3)
 
@@ -208,16 +223,17 @@ regression set, not an independent industrial benchmark. Subjective answer quali
 hard in-domain abstention, live Astra performance and production reliability are
 not established by these numbers. All results refer to the recorded run and provider.
 
-**Current verification (v0.3):** 92 tests passed; 95.34% core statement coverage (rounded to
-95% in the terminal report). A clean Python 3.12 dependency installation and
+**Current verification (v0.4):** 118 tests passed; 95.57% core statement coverage (rounded to
+96% in the terminal report; scope now includes `ingestion`). A clean Python 3.12 dependency installation and
 `pip check` also passed. The real offline
 acceptance run exercised all six pages, UI incident logging, search, deterministic
 answers, abstention and a separate backend process restart with persisted data.
 Python server egress and external browser requests were denied; zero external
 attempts were observed. [Machine-readable evidence](tests/results/offline-runtime.json).
-The v0.3 local run also verified recovery into a new SQLite file, backend startup
-against that restored store, evidence downloads, literal incident text and the mobile
-overview. [The v0.3 GitHub Actions run](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49703331118) passed all checks, including Docker build, browser/API access, restart/recreation persistence and container backup/restore. Verified code: `5299224`; the final documentation/evidence-only commit skips redundant CI. Local-only MiniLM loading and
+The v0.4 browser run also verified CSV preview/confirmation/import and retention of
+502 records after backup restoration and backend restart. Batched scoring passed
+both retrieval regressions and a short concurrent synthetic workload.
+The v0.4 container checks await CI; [the prior v0.3 CI run](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49703331118) passed Docker build, persistence and backup/restore. Follow [current status](PROJECT_STATUS.md) for final v0.4 publication evidence. Local-only MiniLM loading and
 artifact integrity are unit-tested with a mocked model; real MiniLM inference and
 platform-specific disconnected installation remain unverified.
 

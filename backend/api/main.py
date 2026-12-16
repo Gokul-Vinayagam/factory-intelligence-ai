@@ -10,7 +10,14 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import ValidationError
 
-from backend.schemas.models import Filters, IncidentInput, Machine, SearchRequest, Severity
+from backend.schemas.models import (
+    Filters,
+    ImportRequest,
+    IncidentInput,
+    Machine,
+    SearchRequest,
+    Severity,
+)
 from backend.services.container import Service
 from core.logging import configure_logging
 from database.repositories import DuplicateIncident
@@ -29,7 +36,7 @@ async def lifespan(app):
 
 app = FastAPI(
     title="Factory Intelligence AI",
-    version="0.3.0",
+    version="0.4.0",
     lifespan=lifespan,
     docs_url=None,
     redoc_url=None,
@@ -58,7 +65,7 @@ async def unavailable(request: Request, exc: Exception):
 
 @app.get("/health/live")
 def live():
-    return {"status": "ok", "version": "0.3.0"}
+    return {"status": "ok", "version": "0.4.0"}
 
 
 @app.get("/health")
@@ -141,3 +148,20 @@ def create_incident(body: IncidentInput, x_api_key: str = Header(""), service=De
         return service.insert(body).model_dump(mode="json", exclude={"embedding"})
     except DuplicateIncident as exc:
         raise HTTPException(409, str(exc)) from exc
+
+
+@app.post("/incidents/import")
+def import_incidents(
+    body: ImportRequest, x_api_key: str = Header(""), service=Depends(get_service)
+):
+    key = service.settings.api_write_key.get_secret_value()
+    if not body.dry_run and key and not secrets.compare_digest(key, x_api_key):
+        raise HTTPException(401, "Valid write API key required")
+    try:
+        return service.import_incidents(body)
+    except DuplicateIncident as exc:
+        raise HTTPException(409, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(
+            422, "Bulk import requires valid records and offline SQLite mode"
+        ) from exc

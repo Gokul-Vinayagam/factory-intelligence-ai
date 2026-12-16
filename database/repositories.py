@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import sqlite3
+from contextlib import closing
 from typing import Protocol
 
+import numpy as np
+
 from backend.schemas.models import Filters, Incident
-from embeddings.providers import cosine
 
 
 class DuplicateIncident(ValueError):
@@ -49,24 +51,51 @@ class SQLiteRepository:
         return sqlite3.connect(self.path, timeout=30)
 
     def insert(self, i):
-        if i.embedding_model != self.identity:
+        self.insert_many([i])
+
+    def insert_many(self, incidents):
+        rows = list(incidents)
+        if any(i.embedding_model != self.identity for i in rows):
             raise ValueError("Embedding identity mismatch")
         try:
-            with self.connect() as db:
-                db.execute(
+            with closing(self.connect()) as db, db:
+                db.executemany(
                     "INSERT INTO incidents VALUES (?,?,?,?,?,?,?)",
-                    (
-                        i.incident_id,
-                        i.fingerprint(),
-                        i.machine,
-                        i.severity,
-                        i.date.isoformat(),
-                        i.downtime_hours,
-                        i.model_dump_json(),
-                    ),
+                    [
+                        (
+                            i.incident_id,
+                            i.fingerprint(),
+                            i.machine,
+                            i.severity,
+                            i.date.isoformat(),
+                            i.downtime_hours,
+                            i.model_dump_json(),
+                        )
+                        for i in rows
+                    ],
                 )
         except sqlite3.IntegrityError as exc:
             raise DuplicateIncident("Incident ID or exact incident content already exists") from exc
+
+    def import_conflicts(self, incidents):
+        # Bound at the service/API boundary: at most 250 records / 500 SQL parameters.
+        ids = [i.incident_id for i in incidents]
+        fingerprints = [i.fingerprint() for i in incidents]
+        slots = ",".join("?" for _ in ids)
+        with closing(self.connect()) as db:
+            existing = db.execute(
+                f"SELECT id,fingerprint FROM incidents WHERE id IN ({slots}) OR fingerprint IN ({slots})",
+                [*ids, *fingerprints],
+            ).fetchall()
+        seen_ids = {row[0] for row in existing}
+        seen_fingerprints = {row[1] for row in existing}
+        conflicts = []
+        for incident in incidents:
+            if incident.incident_id in seen_ids or incident.fingerprint() in seen_fingerprints:
+                conflicts.append(incident.incident_id)
+            seen_ids.add(incident.incident_id)
+            seen_fingerprints.add(incident.fingerprint())
+        return conflicts
 
     def get(self, incident_id):
         with self.connect() as db:
@@ -105,9 +134,22 @@ class SQLiteRepository:
         with self.connect() as db:
             rows = db.execute("SELECT payload FROM incidents" + clause, values).fetchall()
         incidents = [Incident.model_validate_json(r[0]) for r in rows]
+        if not incidents:
+            return []
+        matrix = np.asarray([i.embedding for i in incidents], dtype=float)
+        query = np.asarray(vector, dtype=float)
+        denominator = np.sqrt(np.einsum("ij,ij->i", matrix, matrix)) * np.linalg.norm(query)
+        scores = np.divide(
+            np.einsum("ij,j->i", matrix, query),
+            denominator,
+            out=np.zeros(len(incidents)),
+            where=denominator != 0,
+        )
+        scores = np.clip(scores, -1, 1)
+        # Stabilize floating-point ties; stored vectors and model identity stay unchanged.
         return sorted(
-            [(i, cosine(vector, i.embedding)) for i in incidents],
-            key=lambda item: (-item[1], item[0].incident_id),
+            [(i, float(score)) for i, score in zip(incidents, scores, strict=True)],
+            key=lambda item: (-round(item[1], 12), item[0].incident_id),
         )[:limit]
 
     def health(self):

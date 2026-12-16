@@ -4,13 +4,14 @@ rootdir: /workspace/scratch/b4af2ae7f100/factory-intelligence-ai
 configfile: pyproject.toml
 testpaths: tests
 plugins: cov-7.1.0, anyio-4.16.0
-collected 92 items
+collected 118 items
 
-tests/test_core.py .................................                     [ 35%]
-tests/test_evaluation.py .                                               [ 36%]
-tests/test_integrations.py .................                             [ 55%]
-tests/test_offline.py ..............                                     [ 70%]
-tests/test_query_assistance.py ............                              [ 83%]
+tests/test_core.py .................................                     [ 27%]
+tests/test_evaluation.py .                                               [ 28%]
+tests/test_import.py ..........................                          [ 50%]
+tests/test_integrations.py .................                             [ 65%]
+tests/test_offline.py ..............                                     [ 77%]
+tests/test_query_assistance.py ............                              [ 87%]
 tests/test_recovery_workflow.py ...............                          [100%]
 
 =============================== warnings summary ===============================
@@ -27,26 +28,28 @@ Name                            Stmts   Miss  Cover
 ---------------------------------------------------
 backend/__init__.py                 0      0   100%
 backend/api/__init__.py             0      0   100%
-backend/api/main.py                64      1    98%
+backend/api/main.py                75      3    96%
 backend/schemas/__init__.py         0      0   100%
-backend/schemas/models.py         112      0   100%
+backend/schemas/models.py         117      0   100%
 backend/services/__init__.py        0      0   100%
-backend/services/container.py      20      2    90%
+backend/services/container.py      32      2    94%
 core/__init__.py                    0      0   100%
 core/config.py                     39      1    97%
 core/logging.py                    13      0   100%
 database/__init__.py                0      0   100%
 database/astra_client.py           55     14    75%
 database/backup.py                 49      5    90%
-database/repositories.py           57      0   100%
+database/repositories.py           83      0   100%
 embeddings/__init__.py              0      0   100%
 embeddings/local_model.py          30      2    93%
 embeddings/providers.py            55      2    96%
+ingestion/__init__.py               0      0   100%
+ingestion/files.py                 47      1    98%
 rag/__init__.py                     0      0   100%
 rag/engine.py                      85      1    99%
 rag/llm.py                         31      1    97%
 rag/query.py                       12      0   100%
 ---------------------------------------------------
-TOTAL                             622     29    95%
-Coverage JSON written to file ../v03-coverage.json
-======================== 92 passed, 1 warning in 16.40s ========================
+TOTAL                             723     32    96%
+Coverage JSON written to file ../v04-coverage.json
+======================= 118 passed, 1 warning in 34.97s ========================

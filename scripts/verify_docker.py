@@ -62,6 +62,23 @@ def main():
                 incident_id="DOCKER-RESTART", symptom="Synthetic container persistence verification"
             )
             assert api.post("/incidents", json=row).status_code == 201
+            imported = {
+                **row,
+                "incident_id": "DOCKER-IMPORT",
+                "symptom": "Synthetic container import verification",
+            }
+            preview = (
+                api.post("/incidents/import", json={"incidents": [imported]})
+                .raise_for_status()
+                .json()
+            )
+            assert preview["ready"] and preview["inserted"] == 0
+            assert (
+                api.post("/incidents/import", json={"incidents": [imported], "dry_run": False})
+                .raise_for_status()
+                .json()["inserted"]
+                == 1
+            )
             run("restart", "backend")
             run("up", "--detach", "--wait", "--wait-timeout", "180")
             run(
@@ -78,7 +95,7 @@ def main():
                 api.get("/incidents/DOCKER-RESTART").raise_for_status().json()["symptom"]
                 == row["symptom"]
             )
-            assert api.get("/health").raise_for_status().json()["database"]["count"] == 501
+            assert api.get("/health").raise_for_status().json()["database"]["count"] == 502
         for arguments in [
             ["create", "--output", "runtime/check-backup.db"],
             ["restore", "runtime/check-backup.db", "--output", "runtime/check-restored.db"],
@@ -91,7 +108,7 @@ def main():
                 capture_output=True,
                 text=True,
             )
-            assert json.loads(checked.stdout)["records"] == 501
+            assert json.loads(checked.stdout)["records"] == 502
         external = []
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"])
@@ -122,11 +139,12 @@ def main():
                     "passed": True,
                     "build": True,
                     "backend_api": True,
+                    "import_preview_commit": True,
                     "dashboard_browser": True,
                     "container_restart": True,
                     "container_recreated": True,
                     "application_network_isolated": True,
-                    "persisted_records": 501,
+                    "persisted_records": 502,
                     "backup_restore_verified": True,
                     "browser_external_requests": external,
                 },

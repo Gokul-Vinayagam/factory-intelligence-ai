@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.0 — 2026-12-16
+
+- Add preview-first local CSV/JSON import in the dashboard, CLI and API, with
+  explicit source labels, file/batch limits, duplicate checks and atomic commits.
+- Preserve optional write-key protection for import commits and reject external
+  provider configuration for bulk import.
+- Batch SQLite cosine calculations with NumPy without changing stored vectors or
+  embedding identity; stabilize floating-point ties and check a scalar oracle.
+- Add short concurrent read/write workload measurements and restart checks at
+  500 and 2,500 synthetic records. Publish actual timings and scalability limits.
+- Extend browser and Docker acceptance to import, backup and restore imported data.
+- Add import/rollback/race/provenance/CLI tests; include ingestion in core coverage.
+
 ## 0.3.0 — 2026-12-16
 
 - Refresh the six-page interface with a light workspace, clearer hierarchy,

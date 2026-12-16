@@ -18,10 +18,10 @@ Local snapshots refuse overwrites and validate record/vector consistency.
 
 | Gate | Required evidence before wider deployment | Current status |
 |---|---|---|
-| Real records | Authorized, anonymized records with technician-reviewed causes/actions | Not supplied; bundled corpus is synthetic |
+| Real records | Authorized, anonymized records with technician-reviewed causes/actions | Preview-first local import available; real records still not supplied |
 | Search reliability | Unseen positive, ambiguous and no-match questions; false-match and missed-match rates | Development regressions only |
 | Decision usefulness | Technician review of citations, conflicting evidence and recommended investigation | Not field-tested |
-| Capacity | Representative record volume, concurrent users and acceptable response times | No production workload qualification |
+| Capacity | Representative record volume, concurrent users and acceptable response times | Short synthetic 500/2,500-record concurrent service checks passed; no sustained, HTTP or factory workload qualification |
 | Recovery operations | Scheduled backups, separate protected copy, measured restore time and responsible owner | Recovery tooling tested; operational schedule/owner not established |
 | Security | Review on target machines, OS account permissions and backup protection | Bounded code/tests; no independent security audit |
 | Shared access | Authentication, authorization, audit requirements and deployment review | Single-user localhost scope; shared/network deployment not approved |

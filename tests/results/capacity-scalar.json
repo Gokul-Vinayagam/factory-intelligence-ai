@@ -1,0 +1,38 @@
+{
+  "scoring": "scalar reference",
+  "scope": "Synthetic service-level concurrent reads/writes; warm query cache; no HTTP/browser load; not a sustained or real-data production qualification",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "dataset": "Replicas of bundled synthetic records in temporary stores; original dataset unchanged",
+  "networking": "Socket connect/connect_ex and DNS blocked",
+  "results": [
+    {
+      "initial_records": 500,
+      "operations": 24,
+      "workers": 4,
+      "elapsed_seconds": 4.089,
+      "operations_per_second": 5.87,
+      "inserted": 4,
+      "persisted_after_restart": 504,
+      "errors": 0,
+      "answer_p50_ms": 709.57,
+      "answer_p95_ms": 1596.49,
+      "insert_p50_ms": 6.67,
+      "insert_p95_ms": 43.62
+    },
+    {
+      "initial_records": 2500,
+      "operations": 24,
+      "workers": 4,
+      "elapsed_seconds": 17.188,
+      "operations_per_second": 1.4,
+      "inserted": 4,
+      "persisted_after_restart": 2504,
+      "errors": 0,
+      "answer_p50_ms": 3249.85,
+      "answer_p95_ms": 5269.62,
+      "insert_p50_ms": 13.8,
+      "insert_p95_ms": 30.22
+    }
+  ]
+}
