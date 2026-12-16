@@ -4,6 +4,7 @@ Requires dev dependencies and a previously installed Playwright Chromium.
 Uses temporary SQLite files; never modifies user incident data.
 """
 
+import argparse
 import json
 import os
 import subprocess
@@ -53,6 +54,16 @@ def ready(url):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--capture-ui",
+        action="store_true",
+        help="Save screenshots from disposable synthetic acceptance data",
+    )
+    args = parser.parse_args()
+    captures = ROOT / "assets/screenshots/v03"
+    if args.capture_ui:
+        captures.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as temporary:
         folder = Path(temporary)
         (folder / "sitecustomize.py").write_text(GUARD)
@@ -93,7 +104,9 @@ def main():
                 assert initial["offline_mode"] and initial["database"]["count"] == 500
                 with sync_playwright() as playwright:
                     browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"])
-                    context = browser.new_context(service_workers="block")
+                    context = browser.new_context(
+                        service_workers="block", viewport={"width": 1440, "height": 1000}
+                    )
 
                     def route(request):
                         if urlsplit(request.request.url).hostname in {
@@ -110,11 +123,26 @@ def main():
                     page = context.new_page()
                     page.goto("http://127.0.0.1:8501")
                     page.get_by_text("Latest incident records", exact=True).wait_for(timeout=30000)
+                    page.get_by_test_id("stDataFrame").locator("canvas").first.wait_for(
+                        timeout=30000
+                    )
+                    if args.capture_ui:
+                        page.set_viewport_size({"width": 1440, "height": 1280})
+                        page.screenshot(path=str(captures / "overview.png"), full_page=True)
+                        page.set_viewport_size({"width": 1440, "height": 1000})
                     page.get_by_text("AI Breakdown Copilot", exact=True).click()
                     page.get_by_role("button", name="Find supporting evidence").click()
                     page.get_by_text("Source records & historical actions", exact=True).wait_for(
                         timeout=30000
                     )
+                    if args.capture_ui:
+                        page.set_viewport_size({"width": 1440, "height": 1900})
+                        page.screenshot(path=str(captures / "copilot.png"), full_page=True)
+                        page.set_viewport_size({"width": 1440, "height": 1000})
+                    with page.expect_download() as exported:
+                        page.get_by_role("button", name="Save evidence brief", exact=True).click()
+                    brief = Path(exported.value.path()).read_text()
+                    assert "SYN-" in brief and "Provider: deterministic" in brief
                     page.get_by_label("What is happening?", exact=True).fill("spindel vibratoin")
                     page.get_by_role("button", name="Find supporting evidence").click()
                     page.get_by_text("Additional wording searched:", exact=False).wait_for(
@@ -129,7 +157,7 @@ def main():
                         "Spindle bearing wear"
                     )
                     page.get_by_label("Historical actions (one per line)", exact=True).fill(
-                        "Qualified personnel documented an isolated synthetic inspection."
+                        "Qualified personnel documented an isolated synthetic inspection.\n![offline-text-check](https://example.invalid/must-not-load.png)"
                     )
                     page.get_by_label("Components (comma separated)", exact=True).fill(
                         "spindle bearing"
@@ -165,8 +193,23 @@ def main():
                         assert not client.post(
                             "/ask", json={"query": "spindel vibratoin", "query_assistance": False}
                         ).json()["matched"]
+                    backup = folder / "verified-backup.db"
+                    for command in [
+                        ["create", "--source", env["SQLITE_PATH"], "--output", str(backup)],
+                        ["restore", str(backup), "--output", str(folder / "recovered.db")],
+                    ]:
+                        completed = subprocess.run(
+                            [sys.executable, "-m", "scripts.backup", *command],
+                            env=env,
+                            cwd=ROOT,
+                            capture_output=True,
+                            text=True,
+                            check=True,
+                        )
+                        assert json.loads(completed.stdout)["records"] == 501
                     backend.terminate()
                     backend.wait(timeout=10)
+                    env["SQLITE_PATH"] = str(folder / "recovered.db")
                     start(["-m", "scripts.run_backend"])
                     health = ready("http://127.0.0.1:8000/health").json()
                     assert health["database"]["count"] == 501
@@ -198,6 +241,28 @@ def main():
                     )
                     page.get_by_text("System Health", exact=True).click()
                     page.get_by_text("Offline SQLite mode.", exact=False).wait_for(timeout=30000)
+                    if args.capture_ui:
+                        page.screenshot(path=str(captures / "health.png"), full_page=True)
+                    mobile = browser.new_context(
+                        viewport={"width": 390, "height": 844},
+                        is_mobile=True,
+                        service_workers="block",
+                    )
+                    mobile.route("**/*", route)
+                    mobile_page = mobile.new_page()
+                    mobile_page.goto("http://127.0.0.1:8501")
+                    mobile_page.get_by_text("Latest incident records", exact=True).wait_for(
+                        timeout=30000
+                    )
+                    mobile_page.get_by_test_id("stDataFrame").locator("canvas").first.wait_for(
+                        timeout=30000
+                    )
+                    assert not mobile_page.evaluate(
+                        "document.documentElement.scrollWidth > innerWidth + 1"
+                    ), "Mobile document overflow"
+                    if args.capture_ui:
+                        mobile_page.screenshot(path=str(captures / "mobile.png"), full_page=True)
+                    mobile.close()
                     browser.close()
                 attempts = egress.read_text().splitlines() if egress.exists() else []
                 assert not attempts, attempts
@@ -209,6 +274,10 @@ def main():
                     "database": "sqlite",
                     "dashboard_pages": 6,
                     "ui_insert": True,
+                    "evidence_download": True,
+                    "incident_markdown_rendered_as_text": True,
+                    "mobile_overflow_check": True,
+                    "verified_backup_restore_restart": True,
                     "backend_process_restart": True,
                     "persisted_records": 501,
                     "no_match_fallback": True,

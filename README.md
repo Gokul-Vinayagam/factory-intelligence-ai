@@ -40,6 +40,9 @@ See [the offline installation procedure](docs/DEPLOYMENT.md).
 
 ## Features
 
+- A clear, responsive maintenance workspace with quick navigation, readable source records and plain-language errors.
+- Verified SQLite backup and recovery to a new file; existing databases are never overwritten.
+- Downloadable, cited evidence briefs and CSV export with formula escaping.
 - Six Streamlit pages: Executive Overview, AI Breakdown Copilot, Incident Explorer,
   Log New Incident, Analytics and System Health.
 - FastAPI with Pydantic validation, structured logging, health checks and optional write-key authentication.
@@ -68,6 +71,20 @@ controls symptom-search abstention. An optional compatible LLM can select only r
 historical actions and numerical estimates are composed from validated records.
 
 ![RAG pipeline](assets/rag-pipeline.svg)
+
+## Maintenance workflow (v0.3)
+
+Use the overview shortcuts to investigate a fault, browse records or log an
+observation. The copilot explains source strength, warns when an edited question
+needs a fresh search, and exports a plain-text brief with citations and limitations.
+The explorer presents readable symptoms and historical actions; technical JSON
+stays in a separate expander. All incident text is displayed as text, not active
+Markdown. System Health includes local backup and recovery guidance.
+
+See [backup and recovery](docs/DEPLOYMENT.md#verified-backup-and-recovery-v03)
+and the [production readiness gates](docs/PRODUCTION_READINESS.md). The supported
+scope is a supervised single-user local pilot. Real industrial diagnostic accuracy,
+shared deployment and target-platform acceptance remain to be established.
 
 ## Smarter offline search (v0.2)
 
@@ -191,25 +208,26 @@ regression set, not an independent industrial benchmark. Subjective answer quali
 hard in-domain abstention, live Astra performance and production reliability are
 not established by these numbers. All results refer to the recorded run and provider.
 
-**Current verification (v0.2):** 77 tests passed; 95.81% core statement coverage (rounded to
-96% in the terminal report). A clean Python 3.12 dependency installation and
+**Current verification (v0.3):** 92 tests passed; 95.34% core statement coverage (rounded to
+95% in the terminal report). A clean Python 3.12 dependency installation and
 `pip check` also passed. The real offline
 acceptance run exercised all six pages, UI incident logging, search, deterministic
 answers, abstention and a separate backend process restart with persisted data.
 Python server egress and external browser requests were denied; zero external
 attempts were observed. [Machine-readable evidence](tests/results/offline-runtime.json).
-The v0.2 upgrade passed locally and in [GitHub Actions](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49699226422).
-Docker build, API/browser access, application-network isolation and 501-record
-persistence after backend restart and container recreation passed on Ubuntu 24.04.
-The verified code commit is `39d803f`; the final documentation-only update skips CI. Local-only MiniLM loading and
+The v0.3 local run also verified recovery into a new SQLite file, backend startup
+against that restored store, evidence downloads, literal incident text and the mobile
+overview. The new Docker/CI run is pending publication; [the prior v0.2 run](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49699226422) passed build, browser/API and restart persistence. Local-only MiniLM loading and
 artifact integrity are unit-tested with a mocked model; real MiniLM inference and
 platform-specific disconnected installation remain unverified.
 
 ## Visuals
 
-![Real dashboard screenshot](assets/screenshots/overview.png)
+![Current maintenance workspace](assets/screenshots/v03/overview.png)
 
-![Actual demo recording](assets/demo.gif)
+![Evidence review workspace](assets/screenshots/v03/copilot.png)
+
+The [earlier recorded demo](assets/demo.gif) shows v0.1 functionality; its appearance predates the v0.3 redesign.
 
 The original SVG identity and diagrams are reproducible with
 `python -m scripts.build_assets`. Real screenshots and recordings, when captured,

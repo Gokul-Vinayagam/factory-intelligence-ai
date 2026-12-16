@@ -29,7 +29,7 @@ async def lifespan(app):
 
 app = FastAPI(
     title="Factory Intelligence AI",
-    version="0.2.0",
+    version="0.3.0",
     lifespan=lifespan,
     docs_url=None,
     redoc_url=None,
@@ -58,7 +58,7 @@ async def unavailable(request: Request, exc: Exception):
 
 @app.get("/health/live")
 def live():
-    return {"status": "ok", "version": "0.2.0"}
+    return {"status": "ok", "version": "0.3.0"}
 
 
 @app.get("/health")

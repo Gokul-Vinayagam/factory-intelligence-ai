@@ -34,9 +34,20 @@ def call(method, path, **kwargs):
                 method, url + path, headers={"X-API-Key": os.getenv("API_WRITE_KEY", "")}, **kwargs
             )
         if response.is_error:
+            messages = {
+                401: "This workspace requires a valid write key before saving. Check the local configuration.",
+                404: "That record is no longer available. Refresh the list and choose another record.",
+                409: "This incident is already recorded. Check Incident Explorer before trying again.",
+                422: "Some details need attention. Check the required fields and filter ranges, then try again.",
+                503: "The local service could not complete this request. Check System Health and try again.",
+            }
             raise APIError(
-                f"HTTP {response.status_code}: {response.json().get('detail', 'Request failed')}"
+                messages.get(
+                    response.status_code, "The request could not be completed. Please try again."
+                )
             )
         return response.json()
     except (httpx.HTTPError, ValueError) as exc:
-        raise APIError("Backend unavailable. Start the API and verify BACKEND_URL.") from exc
+        raise APIError(
+            "We couldn’t reach the local service. Make sure the backend is running, then try again."
+        ) from exc

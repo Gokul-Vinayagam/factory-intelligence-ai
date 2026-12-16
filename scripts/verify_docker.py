@@ -79,6 +79,19 @@ def main():
                 == row["symptom"]
             )
             assert api.get("/health").raise_for_status().json()["database"]["count"] == 501
+        for arguments in [
+            ["create", "--output", "runtime/check-backup.db"],
+            ["restore", "runtime/check-backup.db", "--output", "runtime/check-restored.db"],
+            ["verify", "runtime/check-restored.db"],
+        ]:
+            checked = subprocess.run(
+                [*compose, "exec", "-T", "backend", "python", "-m", "scripts.backup", *arguments],
+                cwd=ROOT,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            assert json.loads(checked.stdout)["records"] == 501
         external = []
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"])
@@ -114,6 +127,7 @@ def main():
                     "container_recreated": True,
                     "application_network_isolated": True,
                     "persisted_records": 501,
+                    "backup_restore_verified": True,
                     "browser_external_requests": external,
                 },
                 indent=2,

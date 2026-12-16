@@ -4,13 +4,14 @@ rootdir: /workspace/scratch/b4af2ae7f100/factory-intelligence-ai
 configfile: pyproject.toml
 testpaths: tests
 plugins: cov-7.1.0, anyio-4.16.0
-collected 77 items
+collected 92 items
 
-tests/test_core.py .................................                     [ 42%]
-tests/test_evaluation.py .                                               [ 44%]
-tests/test_integrations.py .................                             [ 66%]
-tests/test_offline.py ..............                                     [ 84%]
-tests/test_query_assistance.py ............                              [100%]
+tests/test_core.py .................................                     [ 35%]
+tests/test_evaluation.py .                                               [ 36%]
+tests/test_integrations.py .................                             [ 55%]
+tests/test_offline.py ..............                                     [ 70%]
+tests/test_query_assistance.py ............                              [ 83%]
+tests/test_recovery_workflow.py ...............                          [100%]
 
 =============================== warnings summary ===============================
 .venv/lib/python3.12/site-packages/fastapi/testclient.py:1
@@ -36,6 +37,7 @@ core/config.py                     39      1    97%
 core/logging.py                    13      0   100%
 database/__init__.py                0      0   100%
 database/astra_client.py           55     14    75%
+database/backup.py                 49      5    90%
 database/repositories.py           57      0   100%
 embeddings/__init__.py              0      0   100%
 embeddings/local_model.py          30      2    93%
@@ -45,6 +47,6 @@ rag/engine.py                      85      1    99%
 rag/llm.py                         31      1    97%
 rag/query.py                       12      0   100%
 ---------------------------------------------------
-TOTAL                             573     24    96%
-Coverage JSON written to file ../upgrade-coverage.json
-======================== 77 passed, 1 warning in 15.52s ========================
+TOTAL                             622     29    95%
+Coverage JSON written to file ../v03-coverage.json
+======================== 92 passed, 1 warning in 16.40s ========================

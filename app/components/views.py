@@ -7,11 +7,19 @@ import streamlit as st
 from pydantic import ValidationError
 
 from app.client import call
+from app.components.presentation import (
+    COLUMN_CONFIG,
+    evidence_brief,
+    navigate,
+    record_details,
+    safe_csv,
+    source_caption,
+)
 from backend.schemas.models import IncidentInput
 
 MACHINES = ["CNC", "Conveyor", "Press", "Compressor"]
 SEVERITIES = ["low", "medium", "high", "critical"]
-COLORS = ["#34d3bd", "#69a7ff", "#a69cff", "#f5b969"]
+COLORS = ["#087e77", "#487da7", "#8273a5", "#bf7934"]
 
 
 def frame():
@@ -31,10 +39,10 @@ def bar(data, x, y, color=None):
 
 def metrics(df):
     values = [
-        ("INCIDENTS IN VIEW", len(df)),
-        ("MACHINE CATEGORIES", df.machine.nunique()),
-        ("AVG. HISTORICAL DOWNTIME", f"{df.downtime_hours.mean():.1f} h"),
-        ("HIGH + CRITICAL", int(df.severity.isin(["high", "critical"]).sum())),
+        ("Records in view", len(df)),
+        ("Machine types", df.machine.nunique()),
+        ("Average recorded downtime", f"{df.downtime_hours.mean():.1f} h"),
+        ("High or critical severity", int(df.severity.isin(["high", "critical"]).sum())),
     ]
     for col, (label, value) in zip(st.columns(4), values, strict=True):
         col.metric(label, value)
@@ -43,12 +51,35 @@ def metrics(df):
 def overview():
     st.title("Every breakdown has a history.")
     st.write(
-        "Explore maintenance patterns. Find supporting evidence. Make better-informed decisions."
+        "Start with what happened before. Find a relevant record, review the evidence, or capture a new observation."
+    )
+    a, b, c = st.columns(3)
+    a.button(
+        "Investigate a fault",
+        on_click=navigate,
+        args=("AI Breakdown Copilot",),
+        type="primary",
+        use_container_width=True,
+    )
+    b.button(
+        "Browse incident records",
+        on_click=navigate,
+        args=("Incident Explorer",),
+        use_container_width=True,
+    )
+    c.button(
+        "Log an observation",
+        on_click=navigate,
+        args=("Log New Incident",),
+        use_container_width=True,
     )
     df = frame()
     if df.empty:
-        st.info("No incidents. Run python -m scripts.seed or log a new incident.")
+        st.info(
+            "No incidents yet. Choose Log an observation to start building your maintenance history."
+        )
         return
+    source_caption(df)
     metrics(df)
     a, b = st.columns([1.4, 1])
     with a:
@@ -91,6 +122,7 @@ def overview():
                 "synthetic_data",
             ]
         ].head(8),
+        column_config=COLUMN_CONFIG,
         hide_index=True,
         use_container_width=True,
     )
@@ -124,11 +156,14 @@ def filters(prefix):
 
 def copilot():
     st.title("AI Breakdown Copilot")
-    st.write("Describe the symptom. Inspect the evidence before deciding what to investigate.")
+    st.write(
+        "Tell us what you observed. We’ll look for similar records and show the evidence behind each result."
+    )
     query = st.text_area(
         "What is happening?",
         "CNC spindle vibrates at high speed and the bearing is noisy",
         max_chars=1000,
+        help="Include the machine, exact alarm or symptom, and when it occurs. You can also enter a record ID.",
     )
     assistance = st.checkbox(
         "Assist with common wording and abbreviations",
@@ -136,36 +171,44 @@ def copilot():
         help="Local, explicit substitutions such as ATC → tool changer. No model downloads.",
     )
     selected = filters("copilot")
+    request = {"query": query, "filters": selected, "top_k": 5, "query_assistance": assistance}
     if st.button("Find supporting evidence", type="primary", use_container_width=True):
         with st.spinner("Retrieving and validating evidence…"):
             st.session_state.answer = call(
                 "POST",
                 "/ask",
-                json={
-                    "query": query,
-                    "filters": selected,
-                    "top_k": 5,
-                    "query_assistance": assistance,
-                },
+                json=request,
             )
             st.session_state.answer_query = query
+            st.session_state.answer_request = request
     if "answer" not in st.session_state:
         return
     answer = st.session_state.answer
-    st.caption("Results for: " + st.session_state.answer_query)
+    if st.session_state.get("answer_request") != request:
+        st.info("You changed the question or filters. Search again to update the results below.")
+    st.text("Results for: " + st.session_state.answer_query)
     st.subheader("Evidence brief")
+    st.download_button(
+        "Save evidence brief",
+        evidence_brief(st.session_state.answer_query, answer),
+        "maintenance-evidence.txt",
+        "text/plain",
+    )
     if answer.get("query_adjustments"):
         st.caption("Additional wording searched: " + "; ".join(answer["query_adjustments"]))
     if not answer["matched"]:
         st.warning(answer["interpretation"])
+        st.info(
+            "Try the exact alarm, component name and operating condition. Check whether the machine and date filters are too narrow. If there is no relevant history, record the investigation after it is completed."
+        )
         st.caption(answer["safety_warning"])
         return
     a, b, c = st.columns(3)
-    a.metric("EVIDENCE CONFIDENCE", answer["confidence"].title())
-    b.metric("CITED INCIDENTS", len(answer["citations"]))
+    a.metric("Evidence strength", answer["confidence"].title())
+    b.metric("Supporting records", len(answer["citations"]))
     estimate = answer["estimated_downtime_range"]
     c.metric(
-        "OBSERVED RANGE",
+        "Recorded downtime range",
         f"{estimate[0]:g}–{estimate[1]:g} h" if estimate else "Insufficient evidence",
     )
     st.write(answer["interpretation"])
@@ -176,7 +219,7 @@ def copilot():
             "Mixed evidence: the retrieved records describe different causes. Review each group separately."
         )
     for group in answer.get("evidence_groups", []):
-        st.write(f"**{group['machine']} · {group['root_cause']}**")
+        st.text(f"{group['machine']} · {group['root_cause']}")
         st.caption(f"{group['record_count']} retrieved records · " + ", ".join(group["citations"]))
         observed = group["observed_downtime_range"]
         if observed:
@@ -186,9 +229,7 @@ def copilot():
     st.subheader("Source records & historical actions")
     for hit in answer["historical_incidents"]:
         r = hit["incident"]
-        with st.expander(
-            f"{r['incident_id']} · {r['machine']} · {r['root_cause']} · cosine {hit['similarity']:.2f}"
-        ):
+        with st.expander(f"{r['incident_id']} · {r['machine']} · {r['date']}"):
             st.caption(
                 f"{'SYNTHETIC' if r['synthetic_data'] else 'USER-SUPPLIED / UNVERIFIED'} | {r['date']} | {r['severity']} | {r['downtime_hours']} hours"
             )
@@ -196,17 +237,22 @@ def copilot():
                 st.caption("Matched by exact incident ID; cosine is not the lookup score.")
             else:
                 st.caption("Matching terms: " + ", ".join(hit.get("matched_terms", [])))
+                st.caption(
+                    f"Search similarity: {hit['similarity']:.2f} · not a diagnosis probability"
+                )
                 if hit.get("match_method") == "assisted_query":
-                    st.caption("Matched using additional wording: " + hit["retrieval_query"])
-            st.write(r["symptom"])
+                    st.text("Matched using additional wording: " + hit["retrieval_query"])
+            st.text("Documented cause: " + r["root_cause"])
+            st.text(r["symptom"])
             for step in r["fix_steps"]:
-                st.write("• " + step)
+                st.text("• " + step)
     st.warning(answer["safety_warning"])
     st.caption(f"Provider: {answer['answer_provider']} · {answer['latency_ms']:.0f} ms")
 
 
 def explorer():
     st.title("Incident Explorer")
+    st.write("Find a record, read what happened, and review the actions that were documented.")
     rows = call("GET", "/incidents", params={**filters("explorer"), "limit": 1000})["incidents"]
     df = pd.DataFrame(rows)
     text = st.text_input("Search symptoms, causes, components or incident IDs")
@@ -226,26 +272,39 @@ def explorer():
     st.dataframe(
         df.drop(columns=["fix_steps", "keywords", "components", "embedding_model", "created_at"]),
         hide_index=True,
+        column_config=COLUMN_CONFIG,
         use_container_width=True,
     )
     st.download_button(
-        "Download current view as CSV", df.to_csv(index=False), "incident-view.csv", "text/csv"
+        "Download current view as CSV", safe_csv(df), "incident-view.csv", "text/csv"
     )
     if not df.empty:
         selected = st.selectbox("Inspect a source record", df.incident_id.tolist())
-        st.json(next(r for r in rows if r["incident_id"] == selected))
+        record_details(next(r for r in rows if r["incident_id"] == selected))
 
 
 def log_incident():
     st.title("Log New Incident")
-    st.write("Record a completed maintenance observation. Saving also generates its embedding.")
+    st.write(
+        "Capture what happened and what was done, so the next person has a useful starting point."
+    )
+    st.caption(
+        "For completed observations. Record documented findings; leave diagnosis to qualified personnel."
+    )
     with st.form("incident"):
         a, b = st.columns(2)
         machine = a.selectbox("Machine", MACHINES)
-        model = b.text_input("Machine model", max_chars=120)
-        symptom = st.text_area("Observed symptom", max_chars=2000)
+        model = b.text_input("Machine model", max_chars=120, placeholder="e.g. CNC-200 / Line 2")
+        symptom = st.text_area(
+            "Observed symptom",
+            max_chars=2000,
+            placeholder="What did you see or hear? Include any alarm and operating condition.",
+        )
         cause = st.text_input("Documented root cause", max_chars=2000)
-        steps = st.text_area("Historical actions (one per line)")
+        steps = st.text_area(
+            "Historical actions (one per line)",
+            help="Record actions actually taken, in order. Do not add unverified repair instructions.",
+        )
         a, b, c = st.columns(3)
         downtime = a.number_input("Downtime (hours)", 0.0, 8760.0, 1.0)
         severity = b.selectbox("Severity", SEVERITIES)
@@ -273,9 +332,20 @@ def log_incident():
             IncidentInput.model_validate(row)
         except ValidationError as exc:
             for error in exc.errors():
-                st.error(f"{'.'.join(map(str, error['loc']))}: {error['msg']}")
+                labels = {
+                    "machine_model": "Machine model",
+                    "symptom": "Observed symptom",
+                    "root_cause": "Documented root cause",
+                    "fix_steps": "Historical actions",
+                    "components": "Components",
+                    "keywords": "Keywords",
+                }
+                field = labels.get(
+                    str(error["loc"][0]), str(error["loc"][0]).replace("_", " ").title()
+                )
+                st.error(f"{field}: {error['msg']}")
             return
-        with st.spinner("Embedding and saving…"):
+        with st.spinner("Saving your record…"):
             saved = call("POST", "/incidents", json=row)
         st.success(f"Saved {saved['incident_id']}. This record is now searchable.")
 
@@ -343,10 +413,23 @@ def health():
         "RECORDS" if data["database"]["count_exact"] else "RECORDS (AT LEAST)",
         data["database"]["count"],
     )
-    st.json(data)
+    st.caption("Check local services and find data recovery instructions.")
+    with st.expander("Technical details"):
+        st.json(data)
     if data["database"]["provider"] == "sqlite":
-        st.info("Offline SQLite mode. This check does not verify a live Astra connection.")
+        st.info("Offline SQLite mode. Incident records are stored in the local database.")
+        with st.expander("Back up and recover your records"):
+            st.write(
+                "Create a verified local snapshot before an upgrade. Restore into a new file so the current database remains intact."
+            )
+            st.code(
+                "python -m scripts.backup create --output backups/maintenance.db\npython -m scripts.backup verify backups/maintenance.db\npython -m scripts.backup restore backups/maintenance.db --output runtime/recovered.db",
+                language="bash",
+            )
+            st.caption(
+                "Stop the app before switching SQLITE_PATH to the recovered file. Protect backups as carefully as the original records. See docs/DEPLOYMENT.md for Docker and recovery steps."
+            )
     if data["embedding_provider"] == "hash":
-        st.warning(
-            "Hash embeddings are a lexical demo baseline. Select sentence-transformers and reingest into a new store for semantic search."
+        st.caption(
+            "Search uses local word similarity and explicit wording assistance. No model download is needed. Semantic search requires separately prepared local MiniLM weights."
         )

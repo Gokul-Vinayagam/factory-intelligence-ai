@@ -10,7 +10,35 @@ All six Streamlit pages use local FastAPI, hash embeddings and deterministic
 answers from retrieved evidence. MiniLM and cloud adapters remain optional;
 cloud adapters are rejected by the default offline mode.
 
-## v0.2 search and evidence upgrade — current verification
+## v0.3 professional workflow and recovery — current verification
+
+- Refreshed all six pages with a consistent light interface, navigation shortcuts,
+  readable record details, plain-language errors and form guidance.
+- Added cited text evidence downloads, stale-search notices, literal rendering of
+  incident text, and escaping of common CSV spreadsheet-formula prefixes.
+- Added verified SQLite backup/restore commands: committed WAL snapshots, record
+  and vector checks, private output permissions on Linux, no overwriting existing files.
+- **92 tests passed**, including 15 new recovery, export and workflow tests.
+  **593/622 core statements covered = 95.34%**; one upstream deprecation warning.
+- Ruff lint/format and dataset validation passed; no dataset regeneration, embedding
+  identity change, new dependency or external runtime service was introduced.
+- All six pages, evidence download, literal incident text, assisted search, no-match,
+  UI insertion and startup against a restored database passed under external request
+  denial. **501 records retained; zero external requests observed.**
+- Mobile overview at 390 × 844 passed the horizontal overflow check. Real desktop
+  and mobile screenshots are saved in `assets/screenshots/v03/`.
+- Docker is absent locally; the new container backup checks await the v0.3 CI run.
+  Prior v0.2 Docker evidence is retained below.
+- Real MiniLM inference remains unverified; no local weights were downloaded.
+- Production qualification remains open: real records, held-out evaluation,
+  sustained workload, security review and target-machine acceptance are required.
+  See [production gates](docs/PRODUCTION_READINESS.md). No 10/10 certification is claimed.
+
+Current evidence: [pytest](tests/results/pytest.txt), [JUnit](tests/results/junit.xml),
+[offline runtime](tests/results/offline-runtime.json), [visual verification](assets/README.md).
+All backup tests use disposable stores. Existing user data and Git history are preserved.
+
+## v0.2 search and evidence upgrade — historical verification
 
 - Added explicit local typo/wording assistance and a raw-query toggle, direct
   incident-ID lookup, matching-term explanations and evidence grouped by cause.

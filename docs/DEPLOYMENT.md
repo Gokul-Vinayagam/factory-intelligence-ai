@@ -211,3 +211,50 @@ The copilot provides a wording-assistance checkbox; API clients can pass
 `query_assistance: false` to `/search` or `/ask`. Direct ID lookup respects filters.
 Responses retain existing fields and add match explanations and cause groups.
 Reproduce the new targeted regression with `python -m evaluation.query_assistance`.
+
+## Verified backup and recovery (v0.3)
+
+Use Python's SQLite backup API to capture a consistent snapshot, including committed
+WAL data. The backend can remain running while a snapshot is made:
+
+```bash
+python -m scripts.backup create --output backups/maintenance-2026-12-16.db
+python -m scripts.backup verify backups/maintenance-2026-12-16.db
+python -m scripts.backup restore backups/maintenance-2026-12-16.db --output runtime/recovered.db
+```
+
+Choose a new filename each time. Create and restore refuse existing destinations,
+including the active database. Validation checks SQLite integrity, every incident,
+searchable metadata and embedding identity/dimensions before publishing a snapshot.
+The create/restore command prints the snapshot SHA-256 and record count. Backups
+contain incident data and vectors, not API keys, configuration or MiniLM weights.
+They are not encrypted; protect their location and keep a separate secure copy.
+Restore only snapshots from a trusted source; validation does not authenticate their origin.
+Snapshot files use owner-only permissions on the tested Linux filesystem.
+
+To recover: stop the backend and dashboard, retain the old database, set
+`SQLITE_PATH=runtime/recovered.db` in the local `.env`, and restart normally. Keep
+the same embedding provider/model configuration. Check System Health, retrieve a
+known incident ID and search a familiar symptom before resuming work. The embedding
+cache can be rebuilt; prepared MiniLM weights must be retained separately. A different
+embedding identity remains blocked at startup. Do not replace a live SQLite file.
+
+For Docker, run the same commands inside the backend container:
+
+```bash
+docker compose exec -T backend python -m scripts.backup create --output runtime/maintenance-backup.db
+docker compose exec -T backend python -m scripts.backup verify runtime/maintenance-backup.db
+docker compose cp backend:/app/runtime/maintenance-backup.db ./maintenance-backup.db
+```
+
+To restore a saved host copy, use `docker compose cp` to copy it into the backend's
+`/app/runtime/` directory, then run `scripts.backup restore` with a new output path
+there. Stop the application before changing Compose's backend `SQLITE_PATH` to that
+restored file, then recreate the services with the same named volume. Compose sets
+`SQLITE_PATH` explicitly, so editing `.env` alone does not override that setting.
+A backup kept only in the same Docker volume does not protect against volume loss.
+
+Recovery acceptance starts a new backend process against the restored database
+and checks the logged incident and evidence lookup. Container acceptance separately
+checks backup, restoration and validation inside Docker. Windows/macOS recovery
+and filesystem-specific behavior still require testing on the target machine.

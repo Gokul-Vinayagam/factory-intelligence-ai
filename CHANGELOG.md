@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0 — 2026-12-16
+
+- Refresh the six-page interface with a light workspace, clearer hierarchy,
+  accessible focus styling, overview shortcuts and readable source-record details.
+- Add cited text evidence downloads, stale-result notices, helpful empty/error
+  states, clearer field guidance and local backup instructions.
+- Render incident descriptions/actions as plain text and neutralize common
+  spreadsheet-formula prefixes in CSV exports.
+- Add consistent SQLite snapshots, structural/record/vector validation and recovery
+  to a new path; never overwrite an existing database or backup.
+- Add recovery/workflow tests, restored-database process acceptance, mobile overflow
+  checks and container backup verification. No new dependencies or cloud services.
+- Document real-data, capacity, security and target-platform production gates.
+
 ## 0.2.0 — 2026-12-16
 
 - Add disclosed, optional local wording assistance for common typos and maintenance

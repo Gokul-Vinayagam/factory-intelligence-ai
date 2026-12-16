@@ -20,3 +20,18 @@ viewport check passed with no horizontal document overflow.
 
 These captures use synthetic data and hash embeddings. They do not demonstrate
 a live Astra connection. All six pages also passed Streamlit rendering tests.
+
+## v0.3 interface verification
+
+`assets/screenshots/v03/` contains real screenshots captured by
+`python -m scripts.verify_offline --capture-ui` using a temporary synthetic database.
+The overview capture uses a 1440 × 1280 viewport; the evidence view uses
+1440 × 1900 to show its source section. System Health uses 1440 × 1000.
+The mobile overview is checked at 390 × 844 with no horizontal document overflow.
+The restored acceptance record brings its visible count to 501; it is synthetic.
+
+The run exercises all six pages, an evidence download, live backup and recovery,
+a new backend process reading the restored file, and incident text containing a
+Markdown image URL. That text remains literal; no external browser request occurs.
+These checks are not a full accessibility audit or physical-device acceptance.
+Earlier screenshots and the GIF/WebM demo are retained as historical v0.1 assets.
