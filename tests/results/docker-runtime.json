@@ -2,11 +2,12 @@
   "passed": true,
   "build": true,
   "backend_api": true,
+  "import_preview_commit": true,
   "dashboard_browser": true,
   "container_restart": true,
   "container_recreated": true,
   "application_network_isolated": true,
-  "persisted_records": 501,
+  "persisted_records": 502,
   "backup_restore_verified": true,
   "browser_external_requests": []
 }

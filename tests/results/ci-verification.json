@@ -1,12 +1,20 @@
 {
-  "verified_commit": "52992249ccaf3eaa7432d4579b1436580803934c",
-  "run_url": "https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49703331118",
+  "verified_commit": "0777e156e9cfce04421d318699232a66bcc2143c",
+  "run_url": "https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49814602811",
   "conclusion": "success",
-  "tests_passed": 92,
+  "tests_passed": 118,
   "test_warnings": 1,
-  "core_statement_coverage_percent": 95.34,
-  "covered_statements": 593,
-  "total_statements": 622,
+  "core_statement_coverage_percent": 95.57,
+  "covered_statements": 691,
+  "total_statements": 723,
+  "coverage_scope": [
+    "backend",
+    "core",
+    "database",
+    "embeddings",
+    "ingestion",
+    "rag"
+  ],
   "offline": {
     "passed": true,
     "embedding_provider": "hash",
@@ -14,12 +22,13 @@
     "database": "sqlite",
     "dashboard_pages": 6,
     "ui_insert": true,
+    "ui_import_preview_commit": true,
     "evidence_download": true,
     "incident_markdown_rendered_as_text": true,
     "mobile_overflow_check": true,
     "verified_backup_restore_restart": true,
     "backend_process_restart": true,
-    "persisted_records": 501,
+    "persisted_records": 502,
     "no_match_fallback": true,
     "assisted_query_and_raw_mode": true,
     "evidence_groups": true,
@@ -32,14 +41,39 @@
     "passed": true,
     "build": true,
     "backend_api": true,
+    "import_preview_commit": true,
     "dashboard_browser": true,
     "container_restart": true,
     "container_recreated": true,
     "application_network_isolated": true,
-    "persisted_records": 501,
+    "persisted_records": 502,
     "backup_restore_verified": true,
     "browser_external_requests": []
   },
-  "real_minilm_inference": "unverified; local weights absent; no weights downloaded",
-  "target_platform_offline_installation": "unverified outside tested Linux environment"
+  "capacity_ci": {
+    "scoring": "batched NumPy cosine",
+    "scope": "Synthetic service-level concurrent reads/writes; warm query cache; no HTTP/browser load; not a sustained or real-data production qualification",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "dataset": "Replicas of bundled synthetic records in temporary stores; original dataset unchanged",
+    "networking": "Socket connect/connect_ex and DNS blocked",
+    "results": [
+      {
+        "initial_records": 500,
+        "operations": 12,
+        "workers": 2,
+        "elapsed_seconds": 0.228,
+        "operations_per_second": 52.6,
+        "inserted": 2,
+        "persisted_after_restart": 502,
+        "errors": 0,
+        "answer_p50_ms": 33.49,
+        "answer_p95_ms": 70.74,
+        "insert_p50_ms": 0.72,
+        "insert_p95_ms": 12.39
+      }
+    ]
+  },
+  "real_minilm_inference": "unverified; no local weights downloaded",
+  "production_qualification": "Real-data, sustained workload, independent security and target-platform acceptance remain open"
 }

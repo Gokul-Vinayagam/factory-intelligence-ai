@@ -33,8 +33,13 @@ cloud adapters are rejected by the default offline mode.
   Throughput improved from 5.87 to 10.57 ops/sec and 1.40 to 2.36 ops/sec respectively.
   [Measured timings and limitations](docs/CAPACITY.md) include slow tail latency;
   this is not sustained, HTTP or factory workload qualification.
-- Docker remains unavailable locally. Updated container import/recovery checks
-  await the v0.4 CI run; earlier release results remain historical evidence below.
+- **v0.4 GitHub Actions passed on Ubuntu 24.04**, including all 118 tests, offline
+  browser import, retrieval regressions, a smaller concurrent workload, Docker
+  build/import/restart/recreation and backup/restore checks. Docker retained **502**
+  records. Docker remains unavailable in the editing workspace.
+- Verified executable commit: `0777e156e9cfce04421d318699232a66bcc2143c` on `main`.
+  [Full successful run](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49814602811).
+  The final documentation/evidence-only commit skips a redundant CI rerun.
 - No new dependency, model download, dataset regeneration or database migration.
   Real MiniLM and factory-specific/independent production acceptance remain unverified.
 

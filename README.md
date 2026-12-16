@@ -233,7 +233,7 @@ attempts were observed. [Machine-readable evidence](tests/results/offline-runtim
 The v0.4 browser run also verified CSV preview/confirmation/import and retention of
 502 records after backup restoration and backend restart. Batched scoring passed
 both retrieval regressions and a short concurrent synthetic workload.
-The v0.4 container checks await CI; [the prior v0.3 CI run](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49703331118) passed Docker build, persistence and backup/restore. Follow [current status](PROJECT_STATUS.md) for final v0.4 publication evidence. Local-only MiniLM loading and
+[The v0.4 CI run](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49814602811) passed all checks, including Docker build, bulk import, restart/recreation persistence and backup/restore with 502 records retained. Verified code: `0777e15`; the final documentation/evidence-only update skips redundant CI. Local-only MiniLM loading and
 artifact integrity are unit-tested with a mocked model; real MiniLM inference and
 platform-specific disconnected installation remain unverified.
 
