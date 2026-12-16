@@ -1,13 +1,12 @@
 {
-  "verified_commit": "946d2134e12688a688b0ca1fd1bb221c87102e74",
-  "run_url": "https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49266366044",
-  "artifact_url": "https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49266366044/artifacts/16740402807",
+  "verified_commit": "39d803f98ea4aa3e5b736e6c3ef938f4c973342c",
+  "run_url": "https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49699226422",
   "conclusion": "success",
-  "tests_passed": 65,
+  "tests_passed": 77,
   "test_warnings": 1,
-  "core_statement_coverage_percent": 95.53,
-  "covered_statements": 491,
-  "total_statements": 514,
+  "core_statement_coverage_percent": 95.81,
+  "covered_statements": 549,
+  "total_statements": 573,
   "offline": {
     "passed": true,
     "embedding_provider": "hash",
@@ -18,6 +17,9 @@
     "backend_process_restart": true,
     "persisted_records": 501,
     "no_match_fallback": true,
+    "assisted_query_and_raw_mode": true,
+    "evidence_groups": true,
+    "incident_id_lookup_after_restart": true,
     "server_external_attempts": [],
     "browser_external_requests": [],
     "scope": "Python server socket audit denies non-loopback DNS/connect; browser routes deny external page requests. Real MiniLM weights and Docker not exercised."
@@ -33,6 +35,6 @@
     "persisted_records": 501,
     "browser_external_requests": []
   },
-  "real_minilm_inference": "unverified; no weights downloaded",
+  "real_minilm_inference": "unverified; local weights absent; no weights downloaded",
   "target_platform_offline_installation": "unverified outside tested Linux environment"
 }

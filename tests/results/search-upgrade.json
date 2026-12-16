@@ -30,5 +30,8 @@
   "development_cases_total": 16,
   "real_minilm": "unverified: local weights absent",
   "local_docker": "unavailable",
-  "ci": "pending publication"
+  "ci": "success",
+  "verified_commit": "39d803f98ea4aa3e5b736e6c3ef938f4c973342c",
+  "ci_url": "https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49699226422",
+  "docker_ci": "build, browser/API, isolated network, restart and recreation persistence passed"
 }

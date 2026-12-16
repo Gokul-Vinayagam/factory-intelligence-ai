@@ -198,10 +198,10 @@ acceptance run exercised all six pages, UI incident logging, search, determinist
 answers, abstention and a separate backend process restart with persisted data.
 Python server egress and external browser requests were denied; zero external
 attempts were observed. [Machine-readable evidence](tests/results/offline-runtime.json).
-The v0.2 upgrade passed local acceptance. The prior v0.1 release also passed [GitHub Actions](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49266366044).
-For that prior release, Docker build, API/browser access, app-network isolation and
-501-record persistence after backend restart and recreation passed. Docker is absent
-from the current editing workspace; the v0.2 CI/container run is pending publication. Local-only MiniLM loading and
+The v0.2 upgrade passed locally and in [GitHub Actions](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49699226422).
+Docker build, API/browser access, application-network isolation and 501-record
+persistence after backend restart and container recreation passed on Ubuntu 24.04.
+The verified code commit is `39d803f`; the final documentation-only update skips CI. Local-only MiniLM loading and
 artifact integrity are unit-tested with a mocked model; real MiniLM inference and
 platform-specific disconnected installation remain unverified.
 

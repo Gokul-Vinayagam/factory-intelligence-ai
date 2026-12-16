@@ -31,8 +31,13 @@ cloud adapters are rejected by the default offline mode.
   1.0. These synthetic, development-linked cases do not establish industrial accuracy.
 - Real MiniLM weights are absent (configured model directory and Hugging Face cache
   checked); real inference remains unverified. Mocked local-only/integrity tests pass.
-- Docker is unavailable in this editing workspace. Prior release Docker evidence is
-  retained below; the new v0.2 GitHub Actions/container run is pending publication.
+- Docker is unavailable in this editing workspace, but the **v0.2 GitHub Actions
+  run passed** on Ubuntu 24.04: image build, API/browser access, isolated application
+  network, backend restart and container recreation, with **501 records retained**.
+- Published branch: `main`. Verified code commit:
+  `39d803f98ea4aa3e5b736e6c3ef938f4c973342c`.
+  [Full successful CI run](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49699226422).
+  The final documentation/evidence-only commit skips a redundant CI rerun.
 - Existing history is preserved; a Git bundle and local upgrade branch checkpoint
   protect the pre-upgrade state. No force-push or database migration is required.
 
