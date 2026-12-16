@@ -120,6 +120,13 @@ improved from 7/16 to 16/16 on the unchanged dataset. This is a small targeted
 regression set, not measured industrial diagnostic accuracy. Existing SQLite stores
 and embedding identities are preserved; no reindexing or model download is needed.
 
+## Windows executable
+
+A single-file Windows build is being verified by the Windows workflow. It bundles
+Python and the offline hash-mode app, stores records in your Windows user folder,
+and opens the local dashboard in your browser. See [Windows instructions](docs/WINDOWS_EXE.md)
+and [verification status](PROJECT_STATUS.md) before treating a build as ready.
+
 ## Start locally
 
 Requires Python 3.12 (recommended). Run commands from the project root.

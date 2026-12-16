@@ -1,0 +1,57 @@
+name: Windows executable
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'desktop/**'
+      - 'packaging/**'
+      - 'scripts/verify_windows.py'
+      - '.github/workflows/windows.yml'
+      - 'requirements.lock'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-and-verify:
+    runs-on: windows-2022
+    timeout-minutes: 35
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install build dependencies
+        run: python -m pip install -r requirements.lock -r packaging/requirements-build.txt
+      - name: Build single executable
+        run: python -m PyInstaller --clean --noconfirm packaging/windows.spec
+      - name: Verify packaged runtime on Windows
+        run: |
+          python -m playwright install chromium --only-shell
+          python -m scripts.verify_windows --exe dist/Factory-Intelligence-AI.exe
+      - name: Record executable checksum
+        shell: pwsh
+        run: |
+          $file = Get-Item dist/Factory-Intelligence-AI.exe
+          $hash = (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLower()
+          "$hash  Factory-Intelligence-AI.exe" | Set-Content dist/SHA256SUMS.txt -Encoding ascii
+          @{file=$file.Name; bytes=$file.Length; sha256=$hash; commit=$env:GITHUB_SHA; platform='Windows x64'; signed=$false} | ConvertTo-Json | Set-Content dist/windows-build.json -Encoding utf8
+          Copy-Item tests/results/windows/windows-verification.json dist/windows-verification.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-executable-evidence
+          path: |
+            dist/
+            tests/results/windows/
+            build/Factory-Intelligence-AI/warn-Factory-Intelligence-AI.txt
+      - name: Publish verified download
+        if: success()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v0.4.0-windows.$env:GITHUB_RUN_NUMBER"
+          gh release create $tag dist/Factory-Intelligence-AI.exe dist/SHA256SUMS.txt dist/windows-build.json dist/windows-verification.json --target $env:GITHUB_SHA --title "Factory Intelligence AI — Windows offline build" --notes-file packaging/WINDOWS_RELEASE.md --prerelease

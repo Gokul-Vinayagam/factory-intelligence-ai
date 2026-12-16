@@ -21,3 +21,6 @@ wheelhouse/
 *.sqlite3
 .DS_Store
 Thumbs.db
+build/
+dist/
+*.exe

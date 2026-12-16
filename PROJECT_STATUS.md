@@ -1,6 +1,6 @@
 # Factory Intelligence AI — verification and publication status
 
-Updated: 16 December 2026 (Asia/Kolkata).
+Updated: 17 December 2026 (Asia/Kolkata).
 
 ## Permanent architecture
 
@@ -9,6 +9,16 @@ internet, external authentication, API keys, cloud database or external LLM.
 All six Streamlit pages use local FastAPI, hash embeddings and deterministic
 answers from retrieved evidence. MiniLM and cloud adapters remain optional;
 cloud adapters are rejected by the default offline mode.
+
+## Windows executable packaging — in progress
+
+A one-file Windows x64 build workflow now packages the existing v0.4 application.
+Its launcher keeps SQLite/cache files under `%LOCALAPPDATA%\FactoryIntelligenceAI`,
+forces offline hash/deterministic mode, binds only to loopback and blocks external
+socket connections. A disposable self-test checks search, no-match, import and
+backup/restore. Source-mode checks do not establish that the frozen executable works.
+The Windows workflow must build and test the packaged executable before publishing
+a downloadable release. No signing certificate or physical-PC verification is claimed.
 
 ## v0.4 local import and capacity — current verification
 

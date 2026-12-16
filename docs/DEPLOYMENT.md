@@ -270,3 +270,9 @@ local files and uses the already-configured local embedding provider.
 Reproduce bounded service-level load checks with `python -m scripts.verify_capacity`.
 See [measured capacity and its limits](CAPACITY.md); do not treat this short synthetic
 check as factory workload qualification. Docker retains the same persistent volume.
+
+## Windows single executable
+
+See [Windows executable instructions](WINDOWS_EXE.md) for the build, user-folder
+persistence, bundled hash mode, verification and code-signing limitations. This
+packaging path does not alter the source/Docker database paths or providers.
