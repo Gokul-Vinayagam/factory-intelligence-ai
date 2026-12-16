@@ -27,8 +27,13 @@ cloud adapters are rejected by the default offline mode.
   denial. **501 records retained; zero external requests observed.**
 - Mobile overview at 390 × 844 passed the horizontal overflow check. Real desktop
   and mobile screenshots are saved in `assets/screenshots/v03/`.
-- Docker is absent locally; the new container backup checks await the v0.3 CI run.
-  Prior v0.2 Docker evidence is retained below.
+- **v0.3 GitHub Actions passed on Ubuntu 24.04**, including Docker image build,
+  browser/API access, internal app networking, restart/recreation persistence and
+  backup/restore verification inside the container. Docker remains absent locally.
+- Published branch: `main`; verified executable commit:
+  `52992249ccaf3eaa7432d4579b1436580803934c`.
+  [Successful CI run](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49703331118).
+  The final documentation/evidence-only commit skips a redundant CI run.
 - Real MiniLM inference remains unverified; no local weights were downloaded.
 - Production qualification remains open: real records, held-out evaluation,
   sustained workload, security review and target-machine acceptance are required.

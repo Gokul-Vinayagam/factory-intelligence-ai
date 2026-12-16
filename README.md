@@ -217,7 +217,7 @@ Python server egress and external browser requests were denied; zero external
 attempts were observed. [Machine-readable evidence](tests/results/offline-runtime.json).
 The v0.3 local run also verified recovery into a new SQLite file, backend startup
 against that restored store, evidence downloads, literal incident text and the mobile
-overview. The new Docker/CI run is pending publication; [the prior v0.2 run](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49699226422) passed build, browser/API and restart persistence. Local-only MiniLM loading and
+overview. [The v0.3 GitHub Actions run](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49703331118) passed all checks, including Docker build, browser/API access, restart/recreation persistence and container backup/restore. Verified code: `5299224`; the final documentation/evidence-only commit skips redundant CI. Local-only MiniLM loading and
 artifact integrity are unit-tested with a mocked model; real MiniLM inference and
 platform-specific disconnected installation remain unverified.
 

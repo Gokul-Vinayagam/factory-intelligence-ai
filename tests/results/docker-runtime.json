@@ -7,5 +7,6 @@
   "container_recreated": true,
   "application_network_isolated": true,
   "persisted_records": 501,
+  "backup_restore_verified": true,
   "browser_external_requests": []
 }
