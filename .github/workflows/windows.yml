@@ -8,6 +8,18 @@ on:
       - 'scripts/verify_windows.py'
       - '.github/workflows/windows.yml'
       - 'requirements.lock'
+      - 'database/**'
+      - 'embeddings/**'
+      - 'app/**'
+      - 'backend/**'
+      - 'core/**'
+      - 'ingestion/**'
+      - 'rag/**'
+      - 'scripts/seed.py'
+      - 'scripts/validate_data.py'
+      - 'streamlit_app.py'
+      - '.streamlit/**'
+      - 'data/synthetic/**'
   workflow_dispatch:
 permissions:
   contents: write
@@ -39,6 +51,10 @@ jobs:
           "$hash  Factory-Intelligence-AI.exe" | Set-Content dist/SHA256SUMS.txt -Encoding ascii
           @{file=$file.Name; bytes=$file.Length; sha256=$hash; commit=$env:GITHUB_SHA; platform='Windows x64'; signed=$false} | ConvertTo-Json | Set-Content dist/windows-build.json -Encoding utf8
           Copy-Item tests/results/windows/windows-verification.json dist/windows-verification.json
+      - name: Show runtime diagnostics
+        if: failure()
+        shell: pwsh
+        run: Get-ChildItem tests/results/windows/*.log | ForEach-Object { Write-Output $_.Name; Get-Content $_ }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

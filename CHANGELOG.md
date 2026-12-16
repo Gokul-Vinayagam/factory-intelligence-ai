@@ -1,5 +1,15 @@
 # Changelog
 
+## Windows preview — 2026-12-17
+
+- Package the existing app into one Windows x64 executable with a bundled Python
+  runtime, loopback services, offline hash mode and persistent user-folder storage.
+- Add disposable self-test and verified backup commands, plus real packaged browser
+  acceptance and restart checks before publishing a downloadable release.
+- Close SQLite connections immediately after transactions and reads. Windows
+  verification exposed file handles retained until garbage collection; regression
+  tests cover successful operations and rejected writes/model changes.
+
 ## 0.4.0 — 2026-12-16
 
 - Add preview-first local CSV/JSON import in the dashboard, CLI and API, with

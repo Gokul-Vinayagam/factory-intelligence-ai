@@ -2,6 +2,7 @@ import hashlib
 import json
 import os
 import sqlite3
+from contextlib import closing
 from threading import Lock
 
 import numpy as np
@@ -17,7 +18,7 @@ class Embedder:
         self.lock = Lock()
         self.path = settings.embedding_cache
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute(
                 "CREATE TABLE IF NOT EXISTS vectors (key TEXT PRIMARY KEY, value TEXT NOT NULL)"
             )
@@ -57,7 +58,7 @@ class Embedder:
             return []
         texts = [" ".join(t.lower().split()) for t in texts]
         keys = [hashlib.sha256((self.identity + "\0" + t).encode()).hexdigest() for t in texts]
-        with self.lock, sqlite3.connect(self.path, timeout=30) as db:
+        with self.lock, closing(sqlite3.connect(self.path, timeout=30)) as db, db:
             cached = {
                 k: json.loads(row[0])
                 for k in set(keys)

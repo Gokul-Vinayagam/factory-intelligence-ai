@@ -27,7 +27,7 @@ class SQLiteRepository:
     def __init__(self, path, identity):
         self.path, self.identity = path, identity
         path.parent.mkdir(parents=True, exist_ok=True)
-        with self.connect() as db:
+        with closing(self.connect()) as db, db:
             db.execute("PRAGMA journal_mode=WAL")
             db.execute("CREATE TABLE IF NOT EXISTS metadata (key TEXT PRIMARY KEY, value TEXT)")
             db.execute(
@@ -98,7 +98,7 @@ class SQLiteRepository:
         return conflicts
 
     def get(self, incident_id):
-        with self.connect() as db:
+        with closing(self.connect()) as db:
             row = db.execute("SELECT payload FROM incidents WHERE id=?", (incident_id,)).fetchone()
         return Incident.model_validate_json(row[0]) if row else None
 
@@ -120,7 +120,7 @@ class SQLiteRepository:
 
     def list(self, filters, limit=1000, offset=0):
         clause, values = self.clause(filters)
-        with self.connect() as db:
+        with closing(self.connect()) as db:
             rows = db.execute(
                 "SELECT payload FROM incidents"
                 + clause
@@ -131,7 +131,7 @@ class SQLiteRepository:
 
     def search(self, vector, filters, limit):
         clause, values = self.clause(filters)
-        with self.connect() as db:
+        with closing(self.connect()) as db:
             rows = db.execute("SELECT payload FROM incidents" + clause, values).fetchall()
         incidents = [Incident.model_validate_json(r[0]) for r in rows]
         if not incidents:
@@ -153,6 +153,6 @@ class SQLiteRepository:
         )[:limit]
 
     def health(self):
-        with self.connect() as db:
+        with closing(self.connect()) as db:
             count = db.execute("SELECT COUNT(*) FROM incidents").fetchone()[0]
         return {"provider": "sqlite", "connected": True, "count": count, "count_exact": True}
