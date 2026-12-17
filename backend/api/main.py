@@ -5,6 +5,7 @@ import secrets
 from contextlib import asynccontextmanager
 from datetime import date
 from functools import lru_cache
+from typing import Literal
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse
@@ -20,7 +21,7 @@ from backend.schemas.models import (
 )
 from backend.services.container import Service
 from core.logging import configure_logging
-from database.repositories import DuplicateIncident
+from database.repositories import DuplicateIncident, SQLiteRepository
 
 
 @lru_cache
@@ -108,7 +109,15 @@ def incidents(
     date_from: date | None = None,
     date_to: date | None = None,
     limit: int = Query(100, ge=1, le=1000),
-    offset: int = Query(0, ge=0, le=10000),
+    offset: int = Query(0, ge=0, le=2147483647),
+    q: str = Query(
+        "",
+        max_length=200,
+        description="Literal search across SQLite records; legacy adapters do not apply it.",
+    ),
+    sort: Literal["date", "downtime_hours", "machine", "incident_id"] = Query(
+        "date", description="SQLite ordering; legacy adapters retain their native ordering."
+    ),
     service=Depends(get_service),
 ):
     try:
@@ -122,13 +131,26 @@ def incidents(
         )
     except ValidationError as exc:
         raise HTTPException(422, "Invalid filter range") from exc
-    rows = service.repository.list(filters, limit, offset)
+    total = None
+    if isinstance(service.repository, SQLiteRepository):
+        rows, total = service.repository.page(filters, limit, offset, q.strip(), sort)
+    else:
+        rows = service.repository.list(filters, limit, offset)
     return {
         "incidents": [i.model_dump(mode="json", exclude={"embedding"}) for i in rows],
         "limit": limit,
         "offset": offset,
         "returned": len(rows),
+        "total": total,
+        "total_exact": total is not None,
     }
+
+
+@app.get("/analytics")
+def analytics(machine: Machine | None = None, service=Depends(get_service)):
+    if not isinstance(service.repository, SQLiteRepository):
+        return {"available": False, "count_exact": False}
+    return {"available": True, **service.repository.summary(Filters(machine=machine))}
 
 
 @app.get("/incidents/{incident_id}")

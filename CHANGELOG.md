@@ -1,5 +1,16 @@
 # Changelog
 
+## Full-history reporting — unreleased
+
+- Replace SQLite's bounded dashboard snapshot with full matching-history aggregates
+  from one read transaction; show exact source counts and top-20 cause scope.
+- Search and sort all local records in Incident Explorer with 100-record pages,
+  exact counts, stable ID tie-breaking and page reset after filters change.
+- Preserve the legacy adapter's explicitly bounded display and existing vectors,
+  records, import, backup and offline provider settings. No migration or dependency added.
+- Add 1,205-record API/UI tests, Unicode/literal queries, pagination, empty results,
+  sort validation and a summary concurrent-write consistency regression.
+
 ## Windows trust checks — 2026-12-17
 
 - Record the user's Smart App Control block without treating functional tests as

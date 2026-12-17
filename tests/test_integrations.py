@@ -154,8 +154,13 @@ def test_valid_llm_selection(service, settings):
         )
 
 
-def test_six_dashboard_pages(service):
+@pytest.mark.parametrize("legacy_snapshot", [False, True])
+def test_six_dashboard_pages(service, legacy_snapshot):
     def call(method, path, **kwargs):
+        if path == "/analytics":
+            if legacy_snapshot:
+                return {"available": False, "count_exact": False}
+            return {"available": True, **service.repository.summary(Filters())}
         if path == "/incidents":
             return {
                 "incidents": [

@@ -165,6 +165,8 @@ def main():
                         timeout=30000
                     )
                     page.get_by_text("Incident Explorer", exact=True).click()
+                    page.get_by_role("button", name="Next page", exact=True).click()
+                    page.get_by_text("Page 2 of 6", exact=False).wait_for(timeout=30000)
                     page.get_by_label(
                         "Search symptoms, causes, components or incident IDs", exact=True
                     ).fill("IMPORT-EXAMPLE")
@@ -172,6 +174,7 @@ def main():
                         "Search symptoms, causes, components or incident IDs", exact=True
                     ).press("Enter")
                     page.get_by_text("1 shown", exact=False).wait_for(timeout=30000)
+                    page.get_by_text("Page 1 of 1", exact=False).wait_for(timeout=30000)
                     page.get_by_text("Analytics", exact=True).click()
                     page.get_by_text("Historical downtime trend", exact=True).wait_for(
                         timeout=30000
@@ -183,6 +186,7 @@ def main():
                     browser.close()
                 with httpx.Client(base_url=state["api_url"], trust_env=False, timeout=30) as api:
                     assert api.get("/health").json()["database"]["count"] == 502
+                    assert api.get("/analytics").json()["count"] == 502
                     assert api.post("/search", json={"query": "spindel vibratoin"}).json()["hits"]
                     assert not api.post("/ask", json={"query": "Explain medieval poetry"}).json()[
                         "matched"
@@ -207,6 +211,7 @@ def main():
                 process, state = start()
                 with httpx.Client(base_url=state["api_url"], trust_env=False, timeout=30) as api:
                     assert api.get("/health").json()["database"]["count"] == 502
+                    assert api.get("/analytics").json()["count"] == 502
                     assert api.get("/incidents/IMPORT-EXAMPLE").json()["synthetic_data"]
                     records = api.get("/incidents", params={"limit": 1000}).json()["incidents"]
                     assert any(row["machine_model"] == "WINDOWS-ACCEPTANCE" for row in records)
@@ -225,6 +230,7 @@ def main():
                     "process_restart": True,
                     "backup_command": True,
                     "persisted_records": 502,
+                    "browser_pagination_and_filter_reset": True,
                     "external_network_attempts": [],
                     "python_removed_from_child_path": bool(args.exe and os.name == "nt"),
                     "self_test": self_test,

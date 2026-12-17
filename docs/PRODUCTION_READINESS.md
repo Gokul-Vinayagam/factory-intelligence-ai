@@ -25,7 +25,7 @@ Local snapshots refuse overwrites and validate record/vector consistency.
 | Recovery operations | Scheduled backups, separate protected copy, measured restore time and responsible owner | Recovery tooling tested; operational schedule/owner not established |
 | Security | Review on target machines, OS account permissions and backup protection | Bounded code/tests; no independent security audit |
 | Shared access | Authentication, authorization, audit requirements and deployment review | Single-user localhost scope; shared/network deployment not approved |
-| Platform acceptance | Installation, offline startup and recovery on actual target OS/hardware | Linux exercised; Windows/macOS unverified |
+| Platform acceptance | Installation, offline startup and recovery on actual target OS/hardware | Linux and Windows Server runner checks passed; user's Windows Smart App Control blocks the unsigned preview; Windows 11 enforcement/macOS remain unverified |
 
 ## Suggested supervised pilot
 
@@ -38,3 +38,12 @@ Local snapshots refuse overwrites and validate record/vector consistency.
    templates or three matching records as independent proof of a diagnosis.
 
 Never upload private incident data to GitHub or enable external providers automatically.
+
+## Full-history correctness
+
+SQLite reports now aggregate the full matching history with a consistent read
+snapshot. Explorer performs database-wide literal search and deterministic sorting,
+returns exact matching counts and paginates 100 records at a time. Tests use 1,205
+records, verify older entries beyond the former 1,000-record limit, and check a
+concurrent write cannot produce mixed totals within one summary. These are bounded
+correctness tests; they do not close the capacity or field-validation gates above.

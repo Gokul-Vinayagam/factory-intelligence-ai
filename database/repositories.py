@@ -152,6 +152,70 @@ class SQLiteRepository:
             key=lambda item: (-round(item[1], 12), item[0].incident_id),
         )[:limit]
 
+    def page(self, filters, limit=100, offset=0, query="", sort="date"):
+        ordering = {
+            "date": "date DESC,id",
+            "downtime_hours": "downtime DESC,id",
+            "machine": "machine,id",
+            "incident_id": "id",
+        }[sort]
+        clause, values = self.clause(filters)
+        if query:
+            clause += " AND " if clause else " WHERE "
+            clause += "instr(casefold(id || ' ' || json_extract(payload,'$.symptom') || ' ' || json_extract(payload,'$.root_cause') || ' ' || json_extract(payload,'$.components')),?) > 0"
+            values.append(query.casefold())
+        with closing(self.connect()) as db:
+            db.create_function("casefold", 1, str.casefold, deterministic=True)
+            db.execute("BEGIN")  # Count and page describe the same read snapshot.
+            total = db.execute("SELECT COUNT(*) FROM incidents" + clause, values).fetchone()[0]
+            rows = db.execute(
+                "SELECT payload FROM incidents"
+                + clause
+                + " ORDER BY "
+                + ordering
+                + " LIMIT ? OFFSET ?",
+                [*values, limit, offset],
+            ).fetchall()
+        return [Incident.model_validate_json(row[0]) for row in rows], total
+
+    def summary(self, filters):
+        clause, values = self.clause(filters)
+        with closing(self.connect()) as db:
+            db.row_factory = sqlite3.Row
+            db.execute("BEGIN")
+
+            def query(columns, suffix=""):
+                return [
+                    dict(row)
+                    for row in db.execute(
+                        "SELECT " + columns + " FROM incidents" + clause + suffix, values
+                    )
+                ]
+
+            totals = query(
+                "COUNT(*) AS count, COUNT(DISTINCT machine) AS machine_types, COALESCE(AVG(downtime),0) AS average_downtime, COALESCE(SUM(severity IN ('high','critical')),0) AS high_critical, COALESCE(SUM(json_extract(payload,'$.synthetic_data')=1),0) AS synthetic, COUNT(DISTINCT json_extract(payload,'$.root_cause')) AS cause_count"
+            )[0]
+            return {
+                **totals,
+                "count_exact": True,
+                "machines": query(
+                    "machine, COUNT(*) AS incidents, SUM(downtime) AS downtime_hours",
+                    " GROUP BY machine ORDER BY machine",
+                ),
+                "severities": query(
+                    "severity, COUNT(*) AS incidents, AVG(downtime) AS downtime_hours",
+                    " GROUP BY severity ORDER BY severity",
+                ),
+                "trend": query(
+                    "substr(date,1,7) AS month, SUM(downtime) AS downtime_hours",
+                    " GROUP BY month ORDER BY month",
+                ),
+                "causes": query(
+                    "json_extract(payload,'$.root_cause') AS root_cause, COUNT(*) AS incidents, AVG(downtime) AS average_downtime",
+                    " GROUP BY root_cause ORDER BY incidents DESC,root_cause LIMIT 20",
+                ),
+            }
+
     def health(self):
         with closing(self.connect()) as db:
             count = db.execute("SELECT COUNT(*) FROM incidents").fetchone()[0]

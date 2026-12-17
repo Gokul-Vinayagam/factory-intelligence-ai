@@ -14,7 +14,6 @@ from app.components.presentation import (
     navigate,
     record_details,
     safe_csv,
-    source_caption,
 )
 from backend.schemas.models import IncidentInput
 
@@ -23,8 +22,45 @@ SEVERITIES = ["low", "medium", "high", "critical"]
 COLORS = ["#087e77", "#487da7", "#8273a5", "#bf7934"]
 
 
-def frame():
-    return pd.DataFrame(call("GET", "/incidents", params={"limit": 1000})["incidents"])
+def frame(limit=1000):
+    return pd.DataFrame(call("GET", "/incidents", params={"limit": limit})["incidents"])
+
+
+def report(machine=None):
+    data = call("GET", "/analytics", params={"machine": machine} if machine else {})
+    if data["available"]:
+        return data
+    # Keep the legacy optional adapter's bounded reporting; never label it exact.
+    df = frame()
+    if not df.empty and machine:
+        df = df[df.machine == machine]
+    if df.empty:
+        return {"count": 0, "count_exact": False}
+    df["month"] = pd.to_datetime(df.date).dt.to_period("M").astype(str)
+    return {
+        "count": len(df),
+        "count_exact": False,
+        "machine_types": df.machine.nunique(),
+        "average_downtime": df.downtime_hours.mean(),
+        "high_critical": int(df.severity.isin(["high", "critical"]).sum()),
+        "synthetic": int(df.synthetic_data.sum()),
+        "cause_count": df.root_cause.nunique(),
+        "machines": df.groupby("machine")
+        .agg(incidents=("incident_id", "count"), downtime_hours=("downtime_hours", "sum"))
+        .reset_index()
+        .to_dict("records"),
+        "severities": df.groupby("severity")
+        .agg(incidents=("incident_id", "count"), downtime_hours=("downtime_hours", "mean"))
+        .reset_index()
+        .to_dict("records"),
+        "trend": df.groupby("month").downtime_hours.sum().reset_index().to_dict("records"),
+        "causes": df.groupby("root_cause")
+        .agg(incidents=("incident_id", "count"), average_downtime=("downtime_hours", "mean"))
+        .reset_index()
+        .sort_values(["incidents", "root_cause"], ascending=[False, True])
+        .head(20)
+        .to_dict("records"),
+    }
 
 
 def bar(data, x, y, color=None):
@@ -38,15 +74,23 @@ def bar(data, x, y, color=None):
     st.altair_chart(chart.properties(height=260), use_container_width=True)
 
 
-def metrics(df):
+def metrics(data):
     values = [
-        ("Records in view", len(df)),
-        ("Machine types", df.machine.nunique()),
-        ("Average recorded downtime", f"{df.downtime_hours.mean():.1f} h"),
-        ("High or critical severity", int(df.severity.isin(["high", "critical"]).sum())),
+        ("Recorded incidents", data["count"]),
+        ("Machine types", data["machine_types"]),
+        ("Average recorded downtime", f"{data['average_downtime']:.1f} h"),
+        ("High or critical severity", data["high_critical"]),
     ]
     for col, (label, value) in zip(st.columns(4), values, strict=True):
         col.metric(label, value)
+    st.caption(
+        f"{data['synthetic']} synthetic · {data['count'] - data['synthetic']} user-supplied / unverified. "
+        + (
+            "Totals cover all matching local records."
+            if data["count_exact"]
+            else "Legacy adapter snapshot: up to 1,000 records; totals may be incomplete."
+        )
+    )
 
 
 def overview():
@@ -74,19 +118,19 @@ def overview():
         args=("Log New Incident",),
         use_container_width=True,
     )
-    df = frame()
-    if df.empty:
+    data = report()
+    if not data["count"]:
         st.info(
             "No incidents yet. Choose Log an observation to start building your maintenance history."
         )
         return
-    source_caption(df)
-    metrics(df)
+    metrics(data)
+    df = frame(8)
     a, b = st.columns([1.4, 1])
     with a:
         st.subheader("Machine breakdown distribution")
         bar(
-            df.groupby("machine").size().reset_index(name="incidents"),
+            pd.DataFrame(data["machines"]),
             "machine:N",
             "incidents:Q",
             "machine:N",
@@ -94,10 +138,10 @@ def overview():
     with b:
         st.subheader("Severity profile")
         counts = (
-            df.groupby("severity")
-            .size()
+            pd.DataFrame(data["severities"])
+            .set_index("severity")
             .reindex(SEVERITIES, fill_value=0)
-            .reset_index(name="incidents")
+            .reset_index()
         )
         st.altair_chart(
             alt.Chart(counts)
@@ -127,7 +171,7 @@ def overview():
         hide_index=True,
         use_container_width=True,
     )
-    st.caption("Bounded snapshot of up to 1,000 records. All supplied records are synthetic.")
+    st.caption("Latest eight records shown. Charts summarize the record scope stated above.")
 
 
 def filters(prefix):
@@ -254,22 +298,55 @@ def copilot():
 def explorer():
     st.title("Incident Explorer")
     st.write("Find a record, read what happened, and review the actions that were documented.")
-    rows = call("GET", "/incidents", params={**filters("explorer"), "limit": 1000})["incidents"]
-    df = pd.DataFrame(rows)
-    text = st.text_input("Search symptoms, causes, components or incident IDs")
-    if df.empty:
-        st.info("No matching records.")
-        return
-    if text:
-        df = df[
-            df[["incident_id", "symptom", "root_cause", "components"]]
-            .astype(str)
-            .apply(lambda c: c.str.contains(text, case=False, regex=False))
-            .any(axis=1)
-        ]
+    selected_filters = filters("explorer")
+    text = st.text_input("Search symptoms, causes, components or incident IDs", max_chars=200)
     sort = st.selectbox("Sort by", ["date", "downtime_hours", "machine", "incident_id"])
-    df = df.sort_values(sort, ascending=sort in ["machine", "incident_id"])
-    st.caption(f"{len(df)} shown · bounded at 1,000 records")
+    selection = (selected_filters, text, sort)
+    if st.session_state.get("explorer_selection") != selection:
+        st.session_state.explorer_page = 1
+        st.session_state.explorer_selection = selection
+    page = st.session_state.explorer_page
+    result = call(
+        "GET",
+        "/incidents",
+        params={
+            **selected_filters,
+            "q": text,
+            "sort": sort,
+            "limit": 100,
+            "offset": (page - 1) * 100,
+        },
+    )
+    rows = result["incidents"]
+    df = pd.DataFrame(rows)
+    if result.get("total_exact"):
+        total = result["total"]
+        st.caption(
+            f"{len(df)} shown · {total} matching records · Page {page} of {max(1, (total + 99) // 100)}"
+        )
+
+        def move_page(delta):
+            st.session_state.explorer_page += delta
+
+        previous, following = st.columns(2)
+        previous.button("Previous page", disabled=page == 1, on_click=move_page, args=(-1,))
+        following.button("Next page", disabled=page * 100 >= total, on_click=move_page, args=(1,))
+    else:
+        rows = call("GET", "/incidents", params={**selected_filters, "limit": 1000})["incidents"]
+        df = pd.DataFrame(rows)
+        if not df.empty:
+            if text:
+                df = df[
+                    df[["incident_id", "symptom", "root_cause", "components"]]
+                    .astype(str)
+                    .apply(lambda c: c.str.contains(text, case=False, regex=False))
+                    .any(axis=1)
+                ]
+            df = df.sort_values(sort, ascending=sort in ["machine", "incident_id"])
+        st.caption(f"{len(df)} shown · legacy adapter bounded at 1,000 records")
+    if df.empty:
+        st.info("No matching records. Try fewer filters or a different search term.")
+        return
     st.dataframe(
         df.drop(columns=["fix_steps", "keywords", "components", "embedding_model", "created_at"]),
         hide_index=True,
@@ -357,50 +434,32 @@ def analytics():
     st.write(
         "Descriptive historical statistics; these charts do not predict future equipment failure."
     )
-    df = frame()
     machine = st.selectbox("Machine segment", ["All machines", *MACHINES])
-    if not df.empty and machine != "All machines":
-        df = df[df.machine == machine]
-    if df.empty:
+    data = report(None if machine == "All machines" else machine)
+    if not data["count"]:
         st.info("No incidents for this segment.")
         return
-    metrics(df)
+    metrics(data)
     a, b = st.columns(2)
     with a:
         st.subheader("Downtime by machine")
-        bar(
-            df.groupby("machine").downtime_hours.sum().reset_index(),
-            "machine:N",
-            "downtime_hours:Q",
-            "machine:N",
-        )
+        bar(pd.DataFrame(data["machines"]), "machine:N", "downtime_hours:Q", "machine:N")
     with b:
-        st.subheader("Downtime by severity")
-        bar(
-            df.groupby("severity").downtime_hours.mean().reset_index(),
-            "severity:N",
-            "downtime_hours:Q",
-            "severity:N",
-        )
+        st.subheader("Average downtime by severity")
+        bar(pd.DataFrame(data["severities"]), "severity:N", "downtime_hours:Q", "severity:N")
     st.subheader("Historical downtime trend")
-    df = df.copy()
-    df["month"] = pd.to_datetime(df.date).dt.to_period("M").astype(str)
-    trend = df.groupby("month").downtime_hours.sum().reset_index()
     st.altair_chart(
-        alt.Chart(trend)
+        alt.Chart(pd.DataFrame(data["trend"]))
         .mark_area(color=COLORS[0], opacity=0.3, line=True)
         .encode(x="month:N", y="downtime_hours:Q", tooltip=["month", "downtime_hours"])
         .properties(height=240),
         use_container_width=True,
     )
     st.subheader("Documented root causes")
-    st.dataframe(
-        df.groupby("root_cause")
-        .agg(incidents=("incident_id", "count"), average_downtime=("downtime_hours", "mean"))
-        .round(2),
-        use_container_width=True,
+    st.dataframe(pd.DataFrame(data["causes"]).round(2), hide_index=True, use_container_width=True)
+    st.caption(
+        f"Top {len(data['causes'])} of {data['cause_count']} documented causes by record count. Template frequency is not real-world prevalence."
     )
-    st.caption("Up to 1,000 records. Template frequency is not real-world prevalence.")
 
 
 def health():

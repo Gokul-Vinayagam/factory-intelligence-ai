@@ -10,7 +10,21 @@ All six Streamlit pages use local FastAPI, hash embeddings and deterministic
 answers from retrieved evidence. MiniLM and cloud adapters remain optional;
 cloud adapters are rejected by the default offline mode.
 
-## Windows executable preview — current verification
+## Full-history reporting — verification in progress
+
+- SQLite totals/charts now use all matching records in one read snapshot; no schema
+  migration, model change, regenerated corpus or additional dependency is required.
+- Explorer searches/sorts the full local database and displays 100-record pages
+  with exact totals, deterministic ties and reset-to-first-page after filter changes.
+- Local full suite: **133 passed; 721/755 core statements = 95.50% coverage**.
+  Added 1,205-record API/UI regression tests, older-record discovery, Unicode/literal
+  search, pagination, validation, empty stores and concurrent-summary consistency.
+- Legacy optional adapter behavior remains explicitly bounded. Independent factory
+  validation, sustained workload qualification and trusted Windows distribution
+  remain open gates. No 10/10 production certification is claimed.
+- Real offline browser and Windows/Docker CI checks are pending for this update.
+
+## Windows executable preview — previous verification and unresolved blocker
 
 **User-reported blocker:** Smart App Control blocked preview 2 on the owner's PC.
 The release is unsigned. Windows Server functional acceptance did not establish

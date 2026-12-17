@@ -43,7 +43,13 @@ those timings are not substituted for the recorded four-worker measurements.
 
 Search still scans matching records and parses their payloads before scoring. There
 is no vector index, sustained-load qualification, HTTP concurrency benchmark or
-multi-user service-level objective. Dashboard summaries remain bounded at 1,000
-records; a successful import does not remove that existing display limit. Choose
+multi-user service-level objective. SQLite dashboard totals and charts now aggregate
+the complete matching database in a read transaction. Explorer searches and sorts
+the full local history and shows 100 records per page, with exact counts and stable
+ID tie-breaking. Root-cause tables display the top 20 groups and state their scope.
+The optional Astra adapter retains its explicitly bounded 1,000-record snapshot.
+Regression tests exercise 1,205 records, older records beyond the previous limit,
+pagination, Unicode/literal search, filters, and a write during a summary snapshot.
+These checks establish correctness, not a large-volume latency guarantee. Choose
 realistic volume/latency targets and test actual records on the intended hardware
 before wider deployment. The supported acceptance scope remains local single-user.

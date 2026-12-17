@@ -286,3 +286,13 @@ contains the verified single executable, SHA-256 checksum and machine-readable r
 Actual packaged acceptance passed on Windows Server 2022 x64: all six pages,
 logging/import, offline search/answers, backup and restart with 502 records retained.
 It is unsigned; physical Windows 10/11 and ARM64 remain unverified.
+
+## Full-history reporting
+
+No database migration or re-embedding is required for the reporting update. Restart
+backend and dashboard from the same checkout. SQLite `/analytics` returns exact
+aggregate totals and chart groups for the full database, optionally filtered by
+`machine`. `/incidents` supports literal `q`, validated `sort`, pagination and exact
+`total`/`total_exact` metadata; page size remains bounded to 1,000 at the API and
+100 in the dashboard. Export downloads only the current view, not a full backup.
+The optional Astra adapter retains its prior bounded behavior and is labeled as such.

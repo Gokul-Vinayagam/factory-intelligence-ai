@@ -265,6 +265,8 @@ def main():
                     )
                     assert lookup["historical_incidents"][0]["match_method"] == "incident_id"
                     page.get_by_text("Incident Explorer", exact=True).click()
+                    page.get_by_role("button", name="Next page", exact=True).click()
+                    page.get_by_text("Page 2 of 6", exact=False).wait_for(timeout=30000)
                     page.get_by_label(
                         "Search symptoms, causes, components or incident IDs", exact=True
                     ).fill(saved["incident_id"])
@@ -272,6 +274,7 @@ def main():
                         "Search symptoms, causes, components or incident IDs", exact=True
                     ).press("Enter")
                     page.get_by_text("1 shown", exact=False).wait_for(timeout=30000)
+                    page.get_by_text("Page 1 of 1", exact=False).wait_for(timeout=30000)
                     page.get_by_text("Analytics", exact=True).click()
                     page.get_by_text("Historical downtime trend", exact=True).wait_for(
                         timeout=30000
@@ -318,6 +321,7 @@ def main():
                     "verified_backup_restore_restart": True,
                     "backend_process_restart": True,
                     "persisted_records": 502,
+                    "browser_pagination_and_filter_reset": True,
                     "no_match_fallback": True,
                     "assisted_query_and_raw_mode": True,
                     "evidence_groups": True,

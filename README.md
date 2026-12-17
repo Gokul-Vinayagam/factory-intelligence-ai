@@ -40,6 +40,8 @@ See [the offline installation procedure](docs/DEPLOYMENT.md).
 
 ## Features
 
+- Full-history SQLite analytics and paginated incident browsing with exact counts,
+  database-wide literal search and stable sorting.
 - Preview-first CSV/JSON import with explicit source labels, duplicate checks and atomic SQLite commits.
 - Batched cosine scoring with measured concurrent workload results and documented capacity limits.
 - A clear, responsive maintenance workspace with quick navigation, readable source records and plain-language errors.
@@ -275,7 +277,7 @@ Playwright Chromium; it starts and stops its own local servers.
 - The 500 records are variations of 20 templates, not 500 independent failure modes.
 - Hash mode is lexical; semantic mode uses a local transformer. Neither proves a diagnosis.
 - Downtime requires three coherent retrieved records and reports min/max, not a calibrated prediction.
-- Dashboard analytics cover a bounded 1,000-record snapshot. Astra snapshot ordering is not globally newest-first.
+- SQLite dashboard analytics cover all matching records; the root-cause table shows the top 20 groups. Explorer displays 100 records per page and exports only the current page. The optional Astra adapter remains bounded at 1,000 records; its snapshot ordering is not globally newest-first.
 - Astra ID uniqueness is atomic; content-duplicate prechecks can race across concurrent different-ID writes.
 - Public deployments need authenticated users, rate limiting, TLS, tenant isolation and operational monitoring.
 - Build current verification status is recorded in [PROJECT_STATUS.md](PROJECT_STATUS.md).
