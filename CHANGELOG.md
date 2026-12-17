@@ -1,5 +1,13 @@
 # Changelog
 
+## HTTP workload and recovery evidence — unreleased
+
+- Add a timed local HTTP workload with per-operation latency, expected error checks,
+  backup during writes, abrupt backend termination and exact acknowledged-write
+  recovery. Report the restored snapshot's actual count and startup timing.
+- Add a smaller recurring CI run and an engineering case study for reviewers.
+  This is synthetic qualification evidence, not a field-tested production rating.
+
 ## Full-history reporting — unreleased
 
 - Replace SQLite's bounded dashboard snapshot with full matching-history aggregates

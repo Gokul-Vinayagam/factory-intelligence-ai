@@ -21,6 +21,11 @@ This application demonstrates how validated records, vector retrieval, metadata
 filters, citations and explicit abstention can make that knowledge inspectable.
 Historical fixes are observations, not guaranteed safe repair procedures.
 
+For a technical review, read the [engineering case study](docs/CASE_STUDY.md),
+[executed verification results](PROJECT_STATUS.md) and
+[production acceptance gates](docs/PRODUCTION_READINESS.md). The case study explains
+the design tradeoffs, defects found during testing and unresolved release limits.
+
 ## Standalone by default — permanent architecture
 
 SQLite is the permanent primary database. FastAPI and Streamlit run locally;

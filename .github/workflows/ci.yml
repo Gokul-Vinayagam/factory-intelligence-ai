@@ -35,6 +35,8 @@ jobs:
         run: |
           docker compose config --quiet
           python -m scripts.verify_docker
+      - name: Timed HTTP workload and abrupt-restart recovery
+        run: python -m scripts.verify_http_workload --seconds 60 --records 500 --output evaluation/results/ci/http-workload.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

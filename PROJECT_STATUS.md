@@ -10,7 +10,16 @@ All six Streamlit pages use local FastAPI, hash embeddings and deterministic
 answers from retrieved evidence. MiniLM and cloud adapters remain optional;
 cloud adapters are rejected by the default offline mode.
 
-## Full-history reporting — current verification
+## HTTP workload and recovery — verification in progress
+
+A real-process HTTP harness now exercises local search, no-match, analytics, browse,
+writes and expected 401/409/422 responses. It snapshots during active writes, kills
+the backend abruptly, checks every acknowledged write after restart and serves a
+restored snapshot. The short smoke check passed; a five-minute 2,500-record run
+and full CI verification are pending. No industrial SLA or 10/10 certification is
+claimed. [Methodology](docs/HTTP_WORKLOAD.md), [engineering case study](docs/CASE_STUDY.md).
+
+## Full-history reporting — previous verification
 
 - SQLite totals/charts now use all matching records in one read snapshot; no schema
   migration, model change, regenerated corpus or additional dependency is required.

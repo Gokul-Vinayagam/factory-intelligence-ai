@@ -296,3 +296,11 @@ aggregate totals and chart groups for the full database, optionally filtered by
 `total`/`total_exact` metadata; page size remains bounded to 1,000 at the API and
 100 in the dashboard. Export downloads only the current view, not a full backup.
 The optional Astra adapter retains its prior bounded behavior and is labeled as such.
+
+## Disposable HTTP and recovery check
+
+With development dependencies installed, run
+`python -m scripts.verify_http_workload --seconds 300 --records 2500` to exercise
+real localhost requests, snapshot during writes, abrupt process restart and restore.
+It uses a temporary database, a random loopback port and a disposable test write key;
+existing application data/configuration is untouched. See [methodology and limits](HTTP_WORKLOAD.md).
