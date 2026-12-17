@@ -1,0 +1,35 @@
+name: Audit Windows release signatures
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/windows_trust.py'
+      - 'packaging/audit-signatures.ps1'
+      - '.github/workflows/windows-trust.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit-existing-release:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyinstaller==6.22.3
+      - name: Download exact reported release and verify checksum
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.4.0-windows.2 --pattern Factory-Intelligence-AI.exe --dir audit-input
+          $hash = (Get-FileHash audit-input/Factory-Intelligence-AI.exe -Algorithm SHA256).Hash.ToLower()
+          if ($hash -ne '97874ac3cfcba4eb70fbab5a2144ab8449444349bffa81b2bc169d3ad9206dfd') { throw 'Release checksum mismatch' }
+      - name: Audit wrapper and extracted native dependencies without executing them
+        run: python -m scripts.windows_trust --exe audit-input/Factory-Intelligence-AI.exe --output audit-results/windows-trust.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-signature-audit
+          path: audit-results/windows-trust.json

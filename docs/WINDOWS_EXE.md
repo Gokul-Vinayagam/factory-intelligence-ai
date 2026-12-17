@@ -1,5 +1,10 @@
 # Single-file Windows edition
 
+> **Known Windows distribution blocker:** the owner reported Smart App Control
+> blocking preview 2. The EXE is unsigned; passing functional tests did not establish
+> Windows 11 trust. See [code signing policy and free options](WINDOWS_TRUST.md).
+> Do not disable protection to run this preview. A replacement trusted EXE is not yet available.
+
 The Windows build bundles Python, FastAPI, Streamlit, SQLite, hash embeddings and
 the 500 synthetic demonstration records into `Factory-Intelligence-AI.exe`.
 No Python installation, API key, external account or model download is needed to run it.

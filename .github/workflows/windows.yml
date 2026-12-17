@@ -6,6 +6,7 @@ on:
       - 'desktop/**'
       - 'packaging/**'
       - 'scripts/verify_windows.py'
+      - 'scripts/windows_trust.py'
       - '.github/workflows/windows.yml'
       - 'requirements.lock'
       - 'database/**'
@@ -39,6 +40,9 @@ jobs:
         run: python -m pip install -r requirements.lock -r packaging/requirements-build.txt
       - name: Build single executable
         run: python -m PyInstaller --clean --noconfirm packaging/windows.spec
+      - name: Audit executable and bundled signatures
+        id: signatures
+        run: python -m scripts.windows_trust --exe dist/Factory-Intelligence-AI.exe --output dist/windows-trust.json
       - name: Verify packaged runtime on Windows
         run: |
           python -m playwright install chromium --only-shell
@@ -49,7 +53,8 @@ jobs:
           $file = Get-Item dist/Factory-Intelligence-AI.exe
           $hash = (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLower()
           "$hash  Factory-Intelligence-AI.exe" | Set-Content dist/SHA256SUMS.txt -Encoding ascii
-          @{file=$file.Name; bytes=$file.Length; sha256=$hash; commit=$env:GITHUB_SHA; platform='Windows x64'; signed=$false} | ConvertTo-Json | Set-Content dist/windows-build.json -Encoding utf8
+          $trust = Get-Content dist/windows-trust.json -Raw | ConvertFrom-Json
+          @{file=$file.Name; bytes=$file.Length; sha256=$hash; commit=$env:GITHUB_SHA; platform='Windows x64'; signed=($trust.files[0].status -eq 'Valid'); all_bundled_signatures_valid=$trust.all_signatures_valid; smart_app_control_tested=$false} | ConvertTo-Json | Set-Content dist/windows-build.json -Encoding utf8
           Copy-Item tests/results/windows/windows-verification.json dist/windows-verification.json
       - name: Show runtime diagnostics
         if: failure()
@@ -64,10 +69,14 @@ jobs:
             tests/results/windows/
             build/Factory-Intelligence-AI/warn-Factory-Intelligence-AI.txt
       - name: Publish verified download
-        if: success()
+        if: success() && steps.signatures.outputs.all_signatures_valid == 'true'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = "v0.4.0-windows.$env:GITHUB_RUN_NUMBER"
-          gh release create $tag dist/Factory-Intelligence-AI.exe dist/SHA256SUMS.txt dist/windows-build.json dist/windows-verification.json --target $env:GITHUB_SHA --title "Factory Intelligence AI — Windows offline build" --notes-file packaging/WINDOWS_RELEASE.md --prerelease
+          gh release create $tag dist/Factory-Intelligence-AI.exe dist/SHA256SUMS.txt dist/windows-build.json dist/windows-verification.json dist/windows-trust.json --target $env:GITHUB_SHA --title "Factory Intelligence AI — Windows offline build" --notes-file packaging/WINDOWS_RELEASE.md --prerelease
+      - name: Explain publication hold
+        if: success() && steps.signatures.outputs.all_signatures_valid != 'true'
+        shell: pwsh
+        run: Write-Output 'Build tested, but publication is held because the executable or bundled binaries lack valid signatures. See windows-trust.json. Smart App Control compatibility is not established.'

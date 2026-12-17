@@ -122,6 +122,11 @@ and embedding identities are preserved; no reindexing or model download is neede
 
 ## Windows executable
 
+> **Smart App Control blocker reported:** the current unsigned preview was blocked
+> on the owner's PC. Functional Windows runner tests passed, but Windows 11 trust is
+> not verified. Automated publication now requires valid signatures on the EXE and
+> its bundled native binaries. See [code signing policy and free options](docs/WINDOWS_TRUST.md).
+
 [Download Factory-Intelligence-AI.exe](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/releases/download/v0.4.0-windows.2/Factory-Intelligence-AI.exe)
 — Windows x64, 130.2 MiB, unsigned preview. Double-click and keep the console open;
 the local dashboard opens in your browser. Python and offline hash-mode dependencies

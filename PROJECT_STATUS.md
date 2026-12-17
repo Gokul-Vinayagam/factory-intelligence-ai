@@ -12,6 +12,14 @@ cloud adapters are rejected by the default offline mode.
 
 ## Windows executable preview — current verification
 
+**User-reported blocker:** Smart App Control blocked preview 2 on the owner's PC.
+The release is unsigned. Windows Server functional acceptance did not establish
+Windows 11 Smart App Control compatibility; this remains unresolved.
+New build-time auditing checks the wrapper and bundled native binaries and holds
+automated publication unless every signature is valid. No paid service or security
+policy changes were introduced. [Trust policy and free options](docs/WINDOWS_TRUST.md).
+The existing release audit and updated CI results are pending.
+
 - Published [Factory-Intelligence-AI.exe](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/releases/download/v0.4.0-windows.2/Factory-Intelligence-AI.exe)
   in [Windows preview 2](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/releases/tag/v0.4.0-windows.2):
   **136,544,286 bytes (130.2 MiB)**, Windows x64, unsigned.

@@ -1,5 +1,13 @@
 # Changelog
 
+## Windows trust checks — 2026-12-17
+
+- Record the user's Smart App Control block without treating functional tests as
+  proof of Windows trust. Document free options and signing eligibility limitations.
+- Audit the exact existing release and future builds with Windows Authenticode,
+  including embedded native libraries. Hold automatic publication if any signature
+  is missing/invalid; leave local data and security policies untouched.
+
 ## Windows preview — 2026-12-17
 
 - Package the existing app into one Windows x64 executable with a bundled Python

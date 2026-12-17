@@ -273,6 +273,10 @@ check as factory workload qualification. Docker retains the same persistent volu
 
 ## Windows single executable
 
+The owner reported a Smart App Control block for the unsigned preview. Functional
+tests are separate from Windows trust. Read the [code signing policy](WINDOWS_TRUST.md)
+for the unresolved limitation, signature audit and free source-install option.
+
 See [Windows executable instructions](WINDOWS_EXE.md) for the build, user-folder
 persistence, bundled hash mode, verification and code-signing limitations. This
 packaging path does not alter the source/Docker database paths or providers.
