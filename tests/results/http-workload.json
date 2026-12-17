@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "scope": "Timed closed-loop synthetic HTTP workload with 0.1s worker pacing; not a maximum-throughput, multi-user or factory SLO qualification",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "initial_records": 2500,
+  "workers": 2,
+  "requested_seconds": 300,
+  "elapsed_seconds": 300.256,
+  "successful_requests": 2312,
+  "unexpected_errors": [],
+  "latency_by_operation": {
+    "health": {
+      "requests": 258,
+      "p50_ms": 9.63,
+      "p95_ms": 197.07,
+      "max_ms": 375.33
+    },
+    "answer": {
+      "requests": 258,
+      "p50_ms": 370.79,
+      "p95_ms": 1095.4,
+      "max_ms": 2536.28
+    },
+    "no_match": {
+      "requests": 258,
+      "p50_ms": 464.2,
+      "p95_ms": 1210.74,
+      "max_ms": 2734.37
+    },
+    "analytics": {
+      "requests": 258,
+      "p50_ms": 149.13,
+      "p95_ms": 485.57,
+      "max_ms": 1470.89
+    },
+    "browse": {
+      "requests": 256,
+      "p50_ms": 94.17,
+      "p95_ms": 239.49,
+      "max_ms": 795.86
+    },
+    "insert": {
+      "requests": 256,
+      "p50_ms": 8.47,
+      "p95_ms": 33.83,
+      "max_ms": 277.03
+    },
+    "duplicate_409": {
+      "requests": 256,
+      "p50_ms": 7.06,
+      "p95_ms": 26.09,
+      "max_ms": 409.94
+    },
+    "invalid_422": {
+      "requests": 256,
+      "p50_ms": 4.73,
+      "p95_ms": 23.73,
+      "max_ms": 97.94
+    },
+    "unauthorized_401": {
+      "requests": 256,
+      "p50_ms": 5.53,
+      "p95_ms": 40.24,
+      "max_ms": 226.08
+    }
+  },
+  "inserted": 256,
+  "persisted_after_abrupt_restart": 2756,
+  "all_inserted_ids_retained": true,
+  "restart_check_seconds": 4.612,
+  "live_backup_records": 2624,
+  "live_backup_seconds": 0.385,
+  "restored_records": 2624,
+  "restore_and_start_seconds": 3.418,
+  "external_network_attempts": []
+}

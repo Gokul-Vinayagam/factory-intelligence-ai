@@ -249,7 +249,7 @@ regression set, not an independent industrial benchmark. Subjective answer quali
 hard in-domain abstention, live Astra performance and production reliability are
 not established by these numbers. All results refer to the recorded run and provider.
 
-**Current verification (full-history reporting):** 133 tests passed; 95.50% core statement coverage (rounded to
+**Current verification (HTTP and recovery):** 135 tests passed; 95.50% core statement coverage (rounded to
 95% in the terminal report; scope now includes `ingestion`). A clean Python 3.12 dependency installation and
 `pip check` also passed. The real offline
 acceptance run exercised all six pages, UI incident logging, search, deterministic
@@ -259,7 +259,10 @@ attempts were observed. [Machine-readable evidence](tests/results/offline-runtim
 The v0.4 browser run also verified CSV preview/confirmation/import and retention of
 502 records after backup restoration and backend restart. Batched scoring passed
 both retrieval regressions and a short concurrent synthetic workload.
-[The latest CI run](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49959844466) passed all checks, including Docker build, bulk import, restart/recreation persistence and backup/restore with 502 records retained. Verified code: `667f0ef`; the final documentation/evidence-only update skips redundant CI. Local-only MiniLM loading and
+A separate [five-minute HTTP/recovery check](docs/HTTP_WORKLOAD.md) validated 2,312
+requests on 2,500 starting records with zero unexpected failures; all 256 new records
+survived an abrupt restart. This paced synthetic experiment is not a factory SLA.
+[The latest CI run](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/50057889470) passed all checks, including Docker build, bulk import, restart/recreation persistence and backup/restore with 502 records retained. Verified code: `9be8ceb`; the final documentation/evidence-only update skips redundant CI. Local-only MiniLM loading and
 artifact integrity are unit-tested with a mocked model; real MiniLM inference and
 platform-specific disconnected installation remain unverified.
 

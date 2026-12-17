@@ -21,8 +21,8 @@ Local snapshots refuse overwrites and validate record/vector consistency.
 | Real records | Authorized, anonymized records with technician-reviewed causes/actions | Preview-first local import available; real records still not supplied |
 | Search reliability | Unseen positive, ambiguous and no-match questions; false-match and missed-match rates | Development regressions only |
 | Decision usefulness | Technician review of citations, conflicting evidence and recommended investigation | Not field-tested |
-| Capacity | Representative record volume, concurrent users and acceptable response times | Short synthetic 500/2,500-record concurrent service checks passed; no sustained, HTTP or factory workload qualification |
-| Recovery operations | Scheduled backups, separate protected copy, measured restore time and responsible owner | Recovery tooling tested; operational schedule/owner not established |
+| Capacity | Representative record volume, concurrent users and acceptable response times | Five-minute, two-worker, 2,500-record synthetic HTTP/recovery check passed; no target-hardware, long-duration or factory SLO qualification |
+| Recovery operations | Scheduled backups, separate protected copy, measured restore time and responsible owner | Live snapshot and abrupt-restart recovery measured in the HTTP check; operational schedule/owner not established |
 | Security | Review on target machines, OS account permissions and backup protection | Bounded code/tests; no independent security audit |
 | Shared access | Authentication, authorization, audit requirements and deployment review | Single-user localhost scope; shared/network deployment not approved |
 | Platform acceptance | Installation, offline startup and recovery on actual target OS/hardware | Linux and Windows Server runner checks passed; user's Windows Smart App Control blocks the unsigned preview; Windows 11 enforcement/macOS remain unverified |

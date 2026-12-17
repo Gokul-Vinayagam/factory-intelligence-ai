@@ -42,8 +42,10 @@ those timings are not substituted for the recorded four-worker measurements.
 ## Limits
 
 Search still scans matching records and parses their payloads before scoring. There
-is no vector index, sustained-load qualification, HTTP concurrency benchmark or
-multi-user service-level objective. SQLite dashboard totals and charts now aggregate
+is no vector index, long-duration factory-load qualification or multi-user
+service-level objective. A separate five-minute HTTP experiment is documented in
+[HTTP_WORKLOAD.md](HTTP_WORKLOAD.md); it is not directly comparable to these shorter
+service-level timings. SQLite dashboard totals and charts now aggregate
 the complete matching database in a read transaction. Explorer searches and sorts
 the full local history and shows 100 records per page, with exact counts and stable
 ID tie-breaking. Root-cause tables display the top 20 groups and state their scope.

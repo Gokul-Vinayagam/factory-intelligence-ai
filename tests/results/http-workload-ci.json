@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "scope": "Timed closed-loop synthetic HTTP workload with 0.1s worker pacing; not a maximum-throughput, multi-user or factory SLO qualification",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "initial_records": 500,
+  "workers": 2,
+  "requested_seconds": 60,
+  "elapsed_seconds": 60.074,
+  "successful_requests": 1079,
+  "unexpected_errors": [],
+  "latency_by_operation": {
+    "health": {
+      "requests": 120,
+      "p50_ms": 2.17,
+      "p95_ms": 3.14,
+      "max_ms": 4
+    },
+    "answer": {
+      "requests": 120,
+      "p50_ms": 28.87,
+      "p95_ms": 32.15,
+      "max_ms": 77.7
+    },
+    "no_match": {
+      "requests": 120,
+      "p50_ms": 27.54,
+      "p95_ms": 58.49,
+      "max_ms": 65.74
+    },
+    "analytics": {
+      "requests": 120,
+      "p50_ms": 13.04,
+      "p95_ms": 14.94,
+      "max_ms": 50.02
+    },
+    "browse": {
+      "requests": 120,
+      "p50_ms": 13.04,
+      "p95_ms": 14.31,
+      "max_ms": 18.81
+    },
+    "insert": {
+      "requests": 120,
+      "p50_ms": 4.26,
+      "p95_ms": 5.24,
+      "max_ms": 13.99
+    },
+    "duplicate_409": {
+      "requests": 120,
+      "p50_ms": 2.57,
+      "p95_ms": 3.52,
+      "max_ms": 11.28
+    },
+    "invalid_422": {
+      "requests": 120,
+      "p50_ms": 1.67,
+      "p95_ms": 2.13,
+      "max_ms": 2.49
+    },
+    "unauthorized_401": {
+      "requests": 119,
+      "p50_ms": 1.88,
+      "p95_ms": 2.87,
+      "max_ms": 3.11
+    }
+  },
+  "inserted": 120,
+  "persisted_after_abrupt_restart": 620,
+  "all_inserted_ids_retained": true,
+  "restart_check_seconds": 1.519,
+  "live_backup_records": 560,
+  "live_backup_seconds": 0.042,
+  "restored_records": 560,
+  "restore_and_start_seconds": 1.541,
+  "external_network_attempts": []
+}

@@ -42,9 +42,32 @@ Supported durations are 10–1800 seconds, record counts 500 or 2500, and worker
 Default: 60 seconds, 500 records, two workers. CI runs that smaller check and uploads
 its own JSON report. Never substitute CI timings for another machine's results.
 
-For the local five-minute run, read
-[http-workload.json](../tests/results/http-workload.json) once verification is complete.
-PROJECT_STATUS.md distinguishes executed results from pending checks.
+## Observed five-minute result
+
+The local run started with 2,500 records and two workers, ran for 300.256 seconds,
+validated 2,312 requests, and reported zero unexpected failures or external requests.
+This count includes the correctly rejected 401/409/422 cases. All 256 acknowledged
+inserts survived an abrupt backend kill and restart (2,756 records). The live snapshot
+contained 2,624 records and restored with that exact count.
+
+| Operation | p50 | p95 | Maximum |
+|---|---:|---:|---:|
+| Matched answer | 370.79 ms | 1,095.40 ms | 2,536.28 ms |
+| No-match answer | 464.20 ms | 1,210.74 ms | 2,734.37 ms |
+| Analytics | 149.13 ms | 485.57 ms | 1,470.89 ms |
+| Literal browse | 94.17 ms | 239.49 ms | 795.86 ms |
+| Insert | 8.47 ms | 33.83 ms | 277.03 ms |
+
+Live snapshot/validation took 0.385 seconds, restart plus retained-ID verification
+4.612 seconds, and restore plus startup/checks 3.418 seconds on this host.
+These are observed timings, not promised recovery objectives. Repeated queries
+benefit from the normal embedding cache after initial requests.
+
+[Full local measurements](../tests/results/http-workload.json) include all operations,
+platform and scope. The [smaller CI run](../tests/results/http-workload-ci.json) also passed: 60 seconds,
+500 starting records, 1,079 validated requests, 120 writes retained after abrupt
+restart, and a 560-record restored snapshot. Its timings remain separate from the
+local result. See PROJECT_STATUS.md for the successful CI run and tested commit.
 
 ## Remaining limits
 

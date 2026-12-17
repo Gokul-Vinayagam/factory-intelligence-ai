@@ -41,6 +41,12 @@ source commits and CI links. Review [full-history evidence](../tests/results/ful
 and [HTTP workload methodology](HTTP_WORKLOAD.md). The tests use disposable stores;
 the bundled dataset, user records and embedding identities remain intact.
 
+A five-minute local HTTP check on 2,500 synthetic records validated 2,312 requests
+with zero unexpected failures. It checked rejected inputs, a backup during writes,
+256 acknowledged inserts after abrupt restart, and a separate restored snapshot.
+Matched-answer p95 was 1,095.40 ms on that host. This is a paced, closed-loop workload;
+it does not establish maximum throughput or field effectiveness.
+
 The next acceptance evidence must come from target Windows machines and authorized,
 technician-reviewed incident data. [Production readiness gates](PRODUCTION_READINESS.md)
 separate implemented engineering checks from those unverified field requirements.

@@ -10,14 +10,38 @@ All six Streamlit pages use local FastAPI, hash embeddings and deterministic
 answers from retrieved evidence. MiniLM and cloud adapters remain optional;
 cloud adapters are rejected by the default offline mode.
 
-## HTTP workload and recovery — verification in progress
+## HTTP workload and recovery — current verification
 
-A real-process HTTP harness now exercises local search, no-match, analytics, browse,
-writes and expected 401/409/422 responses. It snapshots during active writes, kills
-the backend abruptly, checks every acknowledged write after restart and serves a
-restored snapshot. The short smoke check passed; a five-minute 2,500-record run
-and full CI verification are pending. No industrial SLA or 10/10 certification is
-claimed. [Methodology](docs/HTTP_WORKLOAD.md), [engineering case study](docs/CASE_STUDY.md).
+- **135 tests passed; 721/755 core statements = 95.50% coverage**. The two new
+  harness regressions reject unexpected HTTP statuses and verify tail-percentile
+  reporting. Production application behavior/dependencies were unchanged in this pass.
+- A real-process local HTTP workload ran **300.256 seconds**, starting with 2,500
+  synthetic records and two paced workers. **2,312 requests validated; zero unexpected
+  failures and zero external requests.** Correct 401/409/422 responses are included
+  as validated rejection cases, not successful writes.
+- All **256 acknowledged inserts** survived an abrupt backend kill and restart:
+  **2,756 records retained**. A validated snapshot taken while workers were active
+  restored with its expected **2,624 records**. Snapshot duration: 0.385s; restart
+  plus retained-ID verification: 4.612s; restore/start/checks: 3.418s on this host.
+- Matched-answer p50/p95: **370.79/1,095.40 ms**; no-match p95: 1,210.74 ms;
+  analytics p95: 485.57 ms; insert p95: 33.83 ms. These are measurements of this
+  closed-loop synthetic workload, not production latency or recovery guarantees.
+- [Full CI passed](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/50057889470):
+  tests/coverage, lint/format, dataset checks, offline browser, retrieval/capacity
+  regressions, Docker persistence/recovery and the new 60-second HTTP check.
+- The separate CI HTTP run began with 500 records, validated **1,079 requests**,
+  retained **120 writes / 620 records** after abrupt restart and restored its
+  **560-record** live snapshot. It reported zero unexpected failures/external requests.
+- Verified source commit: `9be8ceb5de2be016c52e67b1dfc94251d8ddd661` on `main`.
+  Final documentation/evidence-only changes skip redundant CI. Windows runtime code
+  was unchanged, so this validation-only update did not rebuild the unsigned EXE.
+- Evidence: [local HTTP run](tests/results/http-workload.json),
+  [CI HTTP run](tests/results/http-workload-ci.json), [methodology](docs/HTTP_WORKLOAD.md),
+  [engineering case study](docs/CASE_STUDY.md).
+- Remaining gates: trusted Windows distribution/Smart App Control acceptance,
+  target-PC installation, technician-reviewed real records, independent retrieval
+  evaluation and an agreed operational workload/recovery policy. No field results
+  or 10/10 production certification are claimed; all changes in this pass are free.
 
 ## Full-history reporting — previous verification
 
