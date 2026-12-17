@@ -10,7 +10,7 @@ All six Streamlit pages use local FastAPI, hash embeddings and deterministic
 answers from retrieved evidence. MiniLM and cloud adapters remain optional;
 cloud adapters are rejected by the default offline mode.
 
-## Full-history reporting — verification in progress
+## Full-history reporting — current verification
 
 - SQLite totals/charts now use all matching records in one read snapshot; no schema
   migration, model change, regenerated corpus or additional dependency is required.
@@ -22,7 +22,18 @@ cloud adapters are rejected by the default offline mode.
 - Legacy optional adapter behavior remains explicitly bounded. Independent factory
   validation, sustained workload qualification and trusted Windows distribution
   remain open gates. No 10/10 production certification is claimed.
-- Real offline browser and Windows/Docker CI checks are pending for this update.
+- Local and CI offline browser acceptance passed with all six pages, logging/import,
+  search/fallback, backup and restart. The browser also verified page navigation and
+  filter reset. Zero external requests were observed; 502 records persisted.
+- [Full CI passed](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49959844466),
+  including 133 tests, retrieval/capacity regressions and Docker build/restart/backup.
+- [Actual Windows executable checks passed](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49959844451),
+  including pagination, analytics totals and restart with 502 records retained.
+  Publication was held because signatures remain missing; no replacement EXE is
+  claimed compatible with Smart App Control.
+- Verified source commit: `667f0ef9ce996548f3cab92198e03d545165c012` on `main`.
+  [Recorded evidence](tests/results/full-history-verification.json). The final
+  documentation/evidence-only commit skips redundant CI. No field results have been supplied.
 
 ## Windows executable preview — previous verification and unresolved blocker
 
