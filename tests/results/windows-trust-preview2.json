@@ -1,0 +1,1971 @@
+{
+  "file": "Factory-Intelligence-AI.exe",
+  "sha256": "97874ac3cfcba4eb70fbab5a2144ab8449444349bffa81b2bc169d3ad9206dfd",
+  "all_signatures_valid": false,
+  "smart_app_control_enforcement_tested": false,
+  "binaries_checked": 326,
+  "valid_signatures": 79,
+  "wrapper_status": "NotSigned",
+  "signature_status_counts": {
+    "NotSigned": 247,
+    "Valid": 79
+  },
+  "files": [
+    {
+      "name": "Factory-Intelligence-AI.exe",
+      "status": "NotSigned",
+      "sha256": "97874ac3cfcba4eb70fbab5a2144ab8449444349bffa81b2bc169d3ad9206dfd",
+      "publisher": null
+    },
+    {
+      "name": "payload/MSVCP140.dll",
+      "status": "Valid",
+      "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+      "publisher": "CN=Microsoft Windows Software Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/PIL/_avif.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "3c31d65c8b3b4c91ac2838d5c843a6b2479d775b6904fe654d60b56d41772411",
+      "publisher": null
+    },
+    {
+      "name": "payload/PIL/_imaging.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "7140f56d38dd6cd51512f8122386bcb914c5df2a82eb5f719c973527d9213cee",
+      "publisher": null
+    },
+    {
+      "name": "payload/PIL/_imagingcms.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "2640857cace64d69735bdcaa3987e9ad70f85168abc1a8662079c77ac44b5301",
+      "publisher": null
+    },
+    {
+      "name": "payload/PIL/_imagingtk.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "e1c87f73e96d2269395624d03b3808300f4b0f795f5fad1ecc3d1492e5dcc7c2",
+      "publisher": null
+    },
+    {
+      "name": "payload/PIL/_webp.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "bb9c64d38a6e4857bd3358e14dbe6cf3a4593b1efcd1185fdba1ef8931550896",
+      "publisher": null
+    },
+    {
+      "name": "payload/VCOMP140.DLL",
+      "status": "Valid",
+      "sha256": "f96f3a14d88d8846f31f3ab38a490304ce7d6e4f70fae4304c63e59c7aea2d30",
+      "publisher": "CN=Microsoft Windows Software Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/VCRUNTIME140.dll",
+      "status": "Valid",
+      "sha256": "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4",
+      "publisher": "CN=Microsoft Windows Software Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/VCRUNTIME140_1.dll",
+      "status": "Valid",
+      "sha256": "6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8",
+      "publisher": "CN=Microsoft Windows Software Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/_asyncio.pyd",
+      "status": "Valid",
+      "sha256": "c77de90cad749087a0c5dc5e19d78d24f6ef44e7e5ac19b8420cfc0cea62395d",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/_bz2.pyd",
+      "status": "Valid",
+      "sha256": "65f610646d10d5babea080e060d244b546ec52c54012e5e937dc72dcc2e2e7bc",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/_ctypes.pyd",
+      "status": "Valid",
+      "sha256": "0e56107a891100535f2da79d85a5ae65ff1227b4765bd108f8593ac1a1110d81",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/_decimal.pyd",
+      "status": "Valid",
+      "sha256": "aeacfead2befcc0768063a037bb64bd32109ae09cb144e5f571b04dd7965db9d",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/_elementtree.pyd",
+      "status": "Valid",
+      "sha256": "5009a9a53c03ef8387443b5cf6ce08e5c3a79727466a0b931c5bbca915bf89ca",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/_hashlib.pyd",
+      "status": "Valid",
+      "sha256": "03d233dbace599168eaffec823de6ed7beec8c2a4ebfe9b8a3d8e042a59af3ba",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/_lzma.pyd",
+      "status": "Valid",
+      "sha256": "e3deecc1f59a3b811c608861decd84de1e8df8bafd5e2b39188861318c5a38cf",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/_multiprocessing.pyd",
+      "status": "Valid",
+      "sha256": "2c636df7059cb0dd7e978dd735c7c5c8ddb09cf94754cf9e232296b96c5c545a",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/_overlapped.pyd",
+      "status": "Valid",
+      "sha256": "662126ff80c3a1b4cedf74074029c12ae4743e6d3b37376e39ac70aacb7d4d3c",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/_queue.pyd",
+      "status": "Valid",
+      "sha256": "48e76e0ad63f6932b4a77b5819f41c1e7595636ca8d9e824f0943a14b8bb5035",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/_socket.pyd",
+      "status": "Valid",
+      "sha256": "3efa4636cf9e350856f6927d67a4c2564bf9bd2758a00bbf17d3aece5b60016d",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/_sqlite3.pyd",
+      "status": "Valid",
+      "sha256": "64b51df2805c58b023a875e8ae3be7ac7f61ef664f32ca6c90f6315da47ef0bc",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/_ssl.pyd",
+      "status": "Valid",
+      "sha256": "0bc527d2dbc50009f43b2ed5d5982c4f63f4b647647ffa9eda612dcda80f6040",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/_testcapi.pyd",
+      "status": "Valid",
+      "sha256": "a9ef0d24868b88ef85030166f341ac3cb3a7c246c6fc3eeb7b8364ccdd965786",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/_uuid.pyd",
+      "status": "Valid",
+      "sha256": "acce4f281d7ffb2dec0997527faf25b1df62ad7bd3032c568ddcf65c90edc867",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/_wmi.pyd",
+      "status": "Valid",
+      "sha256": "a980f1e7a29842bd946863fc2693fbeb555a9dc0f9e1630dfed9a2fcdef3ece2",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/_zoneinfo.pyd",
+      "status": "Valid",
+      "sha256": "76f1439cda82ab6976df6ba505c4079444703f6d44d8b0259ce59c0ff4279fb4",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-console-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "88ace577a9c51061cb7d1a36babbbefa48212fadc838ffde98fdfff60de18386",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-datetime-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "1bd81dfd19204b44662510d9054852fb77c9f25c1088d647881c9b976cc16818",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-debug-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "591358eb4d1531e9563ee0813e4301c552ce364c912ce684d16576eabf195dc3",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-errorhandling-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "d56ce7b1cd76108ad6c137326ec694a14c99d48c3d7b0ace8c3ff4d9bcee3ce8",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-fibers-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "91d249d7bc0e38ef6bcb17158b1fdc6dd8888dc086615c9b8b750b87e52a5fb3",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-fibers-l1-1-1.dll",
+      "status": "Valid",
+      "sha256": "fc9d86cec621383eab636ebc87ddd3f5c19a3cb2a33d97be112c051d0b275429",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-file-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "1ca895aba4e7435563a6b43e85eba67a0f8c74aa6a6a94d0fc48fa35535e2585",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-file-l1-2-0.dll",
+      "status": "Valid",
+      "sha256": "4cadbc0c39da7c6722206fdcebd670abe5b8d261e7b041dd94f9397a89d1990d",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-file-l2-1-0.dll",
+      "status": "Valid",
+      "sha256": "93c624b366ba16c643fc8933070a26f03b073ad0cf7f80173266d67536c61989",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-handle-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "39095f59c41d76ec81bb2723d646fde4c148e7cc3402f4980d2ade95cb9c84f9",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-heap-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "8f105771b236dbcb859de271f0a6822ce1cb79c36988dd42c9e3f6f55c5f7eb9",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-interlocked-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "53b25e753ca785bf8b695d89dde5818a318890211dc992a89146f16658f0b606",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-kernel32-legacy-l1-1-1.dll",
+      "status": "Valid",
+      "sha256": "a9b13a1cd1b8c19b0c6b4afcd5bb0dd29c0e2288231ac9e6db8510094ce68ba6",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-libraryloader-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "7f39ba298b41e4963047341288cab36b6a241835ee11ba4ad70f44dacd40906c",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-localization-l1-2-0.dll",
+      "status": "Valid",
+      "sha256": "6ee44dd0d8510dc024c9f7c79b1b9fa88c987b26b6beb6653ddd11751c34e5dc",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-memory-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "0512a35316ec9180437f86696a84c5c06a7e4e82e050055a656e5bf9fca206f9",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-namedpipe-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "c05f1fffe3b5a2738ea54ce9485cca026fb9635f982626fba1e1dcc531897273",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-processenvironment-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "c4eca98c3c67b6395d5b005b00ac1eb0318b86b23aa71035a44c2b1602befba9",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-processthreads-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "5ccb89e93d67bc3288d4e84649c5346e66e15e3d7cd65d989daf3f4cb584be9a",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-processthreads-l1-1-1.dll",
+      "status": "Valid",
+      "sha256": "4ad565a8ba3ef0ea8ab87221ad11f83ee0bc844ce236607958406663b407333e",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-profile-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "7809160932f44e59b021699f5bc68799eb7293ee1fa926d6fcca3c3445302e61",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-rtlsupport-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "9dc1e91e71c7c054854bd1487cb4e6946d82c9f463430f1c4e8d1471005172b1",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-string-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "60fc31d2a0c634412f529dba76af3b9bf991352877c6dae528186d3935704cfd",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-synch-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "3a72b4f29f39a265d32ad12f0ce15dbf60129c840e10d84d427829ede45e78ad",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-synch-l1-2-0.dll",
+      "status": "Valid",
+      "sha256": "efc1e4460984a73cf47a3def033af1c8f3b1dbc1a56cd27781d3aacf3e3330cb",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-sysinfo-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "b203d862ddef1dd62bf623fc866c7f7a9c317c1c2ae30d1f52cb41f955b5698e",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-sysinfo-l1-2-0.dll",
+      "status": "Valid",
+      "sha256": "2703635d835396afd0f138d7c73751afe7e33a24f4225d08c1690b0a371932c0",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-timezone-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "33f4fddc181066fce06b2227bded813f95e94ed1f3d785e982c6b6b56c510c57",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-core-util-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "6eda016742a6171205a387a14b3c0b331841567740376f56768f8c151724207d",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-crt-conio-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "b762061b688aae679afe788904d2c9970f74a7dac98f3b42463d08f25e483d3f",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-crt-convert-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "ebb2ae5535a64f65daeab8235585114fc9dd2cf1a49f5852d446250b998b6ae4",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-crt-environment-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "17d63275d00bdd8670422b95bd264c532998e0a1b041079e54fce4b6b7a55819",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-crt-filesystem-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "9a9e2a65a281644e368d0f272b95ba5f6b445d1c35910d06056c5ebeb77402db",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-crt-heap-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "bab9ac3ec83e380ae51e4295ef3bf2c738627812d3a49d1e713661abbc8dc57a",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-crt-locale-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "bd14c67ea28e21d6257ad780a37122c9b5773f69e693f5db6bffaee4d839526e",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-crt-math-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "606d66d82db562ea7979179d06486a0f94d079941d26b80a1e2c49d29959df6f",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-crt-private-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "1bc82bed6143d2bf1b6b08a7809f4a5e29317d6fddd338a7da3c0223522e4bbf",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-crt-process-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "f6156b1020380ec4f0e48577ebedaaef5fb1ab1f337d8b4e72e6a33a7567a9cc",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-crt-runtime-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "c5902934d026d7e15fbe9917d474f3322846a41a25e66f4b2b1f758801879f4b",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-crt-stdio-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "a9c5a153d8c0286f9b41a2b1c65854ad9e6471b8755b7de87bae4470e60bcab6",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-crt-string-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "25b8f83a7767211b11132775a0e27a45aa4ec8ab4e6572599f9c172ae3606b40",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-crt-time-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "7c7f6393f06de11750adb09cc5698ae55cd9fb27b2e51e207286feb1b5b2b156",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/api-ms-win-crt-utility-l1-1-0.dll",
+      "status": "Valid",
+      "sha256": "d8ba5f17b9ffcbf3aeaf3fa1da226832d2fa90f81acce0cd669464e76ce434ac",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/charset_normalizer/cd.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "9ad3b203a1c35de546e07b5d937f532bd3a2bd1728dc504ac51e8e8af45995a8",
+      "publisher": null
+    },
+    {
+      "name": "payload/charset_normalizer/md.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "afd9899943bc8f3901599cb808c27d4e9abe8d4d67cd1731b5411ac96275b1ba",
+      "publisher": null
+    },
+    {
+      "name": "payload/google/_upb/_message.pyd",
+      "status": "NotSigned",
+      "sha256": "e0c9737d353acff563df0119da336d23eb4e621e7ecfff1253e5c292f13ae6aa",
+      "publisher": null
+    },
+    {
+      "name": "payload/libcrypto-3.dll",
+      "status": "Valid",
+      "sha256": "ccfffddcd3defb8d899026298af9af43bc186130f8483d77e97c93233d5f27d7",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/libffi-8.dll",
+      "status": "Valid",
+      "sha256": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/libssl-3.dll",
+      "status": "Valid",
+      "sha256": "007142039f04d04e0ed607bda53de095e5bc6a8a10d26ecedde94ea7d2d7eefe",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/markupsafe/_speedups.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "a1bf1fb566f920b5670dca3b31acb0148636cfff8aa8108d938f91550358b231",
+      "publisher": null
+    },
+    {
+      "name": "payload/numpy.libs/libscipy_openblas64_-4e39871015dc1470c682dc512497ee22.dll",
+      "status": "NotSigned",
+      "sha256": "4e39871015dc1470c682dc512497ee22cc0dd189fc35aac1d6767605843f2a7a",
+      "publisher": null
+    },
+    {
+      "name": "payload/numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+      "status": "Valid",
+      "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+      "publisher": "CN=Microsoft Windows Software Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/numpy/_core/_multiarray_tests.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "0493a4809f9c427ad266d3b9a2bc1208247757395329fc38baafeff6a2dc3352",
+      "publisher": null
+    },
+    {
+      "name": "payload/numpy/_core/_multiarray_umath.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "50fee2706de28b9bc1d10f8bdbd198668f5a0ddfa8830a4074e7638db8fcccd2",
+      "publisher": null
+    },
+    {
+      "name": "payload/numpy/fft/_pocketfft_umath.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "940cdb765d44d03e2c6d590381cf74a9eb48fa30afb4474e09ea436d36268fae",
+      "publisher": null
+    },
+    {
+      "name": "payload/numpy/linalg/_umath_linalg.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "cae021d0778d9dfc900002916ed1284b252552b4139788098522a0abf4a15b82",
+      "publisher": null
+    },
+    {
+      "name": "payload/numpy/random/_bounded_integers.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "9dc80bbfba29388cac97134a15dac0511cc75b7c30a53ba802bd780cde3d20d6",
+      "publisher": null
+    },
+    {
+      "name": "payload/numpy/random/_common.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "8872db9eb8eb82368465293020d1467d1a345a4d963ecdb72262f1c3a4dea10a",
+      "publisher": null
+    },
+    {
+      "name": "payload/numpy/random/_generator.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "8513c2d0b08481365e4980f3dcb9cd8bbe8e8a153026d5f50eaae46476e9f35c",
+      "publisher": null
+    },
+    {
+      "name": "payload/numpy/random/_mt19937.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "fa73341778575309bd9634f96872ee4e266cd134ae7e241b42c82184f68739cb",
+      "publisher": null
+    },
+    {
+      "name": "payload/numpy/random/_pcg64.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "03c2c316438742c28d01897a186a8ecfeb939de40836c6392b58a2b16440eb08",
+      "publisher": null
+    },
+    {
+      "name": "payload/numpy/random/_philox.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "2c39a1ff19d02c696ac487f1d69d3aa690edaf071405d034a11d96ad2e63fe30",
+      "publisher": null
+    },
+    {
+      "name": "payload/numpy/random/_sfc64.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "b7ebb2f54e0b6f5aac932a047a8250d29d591bc313169c3a97afdfa726bec7d6",
+      "publisher": null
+    },
+    {
+      "name": "payload/numpy/random/bit_generator.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "79cad5a9390b7d946e70f67670abf302a1e9f2183f783fa92c8c90b8ec8b43cf",
+      "publisher": null
+    },
+    {
+      "name": "payload/numpy/random/mtrand.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "c19336d2cd2c57fc3a046f3e3dcbf3f30b5fbed9db5d725019f16dac15397b6a",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+      "status": "Valid",
+      "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+      "publisher": "CN=Microsoft Windows Software Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/pandas/_libs/algos.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "4197e9c08fccbf69dddea0f8ec55b9e714486a20d650cb111c0387d3621171c5",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/arrays.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "46e4c97ec42ffb9129643639ac2d7314ff8a683d3b67a7149f5c3264f9198a70",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/byteswap.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "3b6827ecc6b961a32fdb347ad9518b855199fa6b8fdb60e41c7cec6e25a13ad9",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/groupby.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "458dbcd4ce3200e41a9ad9510f7d2182fa61fe366d4e63936bafa9f76cefaf96",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/hashing.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "f6f07557cb24b9ffccd73f764386397621d6dcc35603d60f385ec0a64f18bdeb",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/hashtable.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "c5e96de686ce166e4e971171206abdf74448d3fe50b9aa4192d9915988eab0ae",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/index.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "b0d97c44062ba2c6c35482580e8b7859aa38862512770ad03b47d30081ed47f3",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/indexing.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "3a6a4b5ac800eff850ddf95f51934d7669f6fa161992686128569f13ec794b97",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/internals.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "bd8140062d5e7318ec2d0caafbfddd4d1a5e8b95b18029fe33ec630ca88f815c",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/interval.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "7381225e70ade686e4bfa566c9a5ce0503900f4c81a65910554f258d9a4d2e83",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/join.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "160cb8b02bb3a3a58e27851a45fb68cfe0d1b8a81443765f77085fe83a8a9584",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/json.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "fe57388a5260a151bd60bfce1754025d2c8119a002bf3c254fe87bfe9b133a37",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/lib.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "bf91214d5fc0ec6ee2958b1768d4fc1b2e08175dc8e43df87406f28c9398042b",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/missing.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "12a5d2691a0a8e1dc650715e9e05212b825c0640620288a1f6f40712d1d815d9",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/ops.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "2361e5ef42eacbceb903362996546a463e07f0b81eb93ea7b330b41a9ade0bf4",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/ops_dispatch.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "7b846f7359084a0d70c4e21b498f8b7b152c5ccab2688c62ddd69bff43f34f03",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/pandas_datetime.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "ab7b5d287f565a4119a256405a34b9dc72dd1fa22c21fa49f454adbce4460343",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/pandas_parser.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "081e88ac42e2e9a445834ea7123e45a0fce1948b03d99cde67816e92ad1c4715",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/parsers.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "e615e5bfd16405f305d3f411cb529273664a8e3e1265383380b89cc4f0162eca",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/properties.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "210dbcb140ee829de00562f2602b19120c2c9671f305148cde9f86a7f1464118",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/reshape.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "530993c9eab7a38bb56b678521711d956875abfe7fd67689946bba6f3d59bab4",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/sas.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "6b3d3859fb97def4f01515ce7d8a53bd68b58e373efafc870d9495a2849b8ab9",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/sparse.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "dd8b19f2edf2c919635ad75450b5f809e5b988f5c1664bb2f0deccb9e65a5c48",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/testing.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "4d3f32f825773c7f7e33187d908a6e60da808d2e75306581d0489d8a4e3fcbc0",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/tslib.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "9d41cf429cbbb9925410d6ffd8a889e2c01adfd41d0d2723e762f1d6d3b30bab",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/tslibs/base.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "8f961dc2506a6004d5aea31fca27e2e27082040531ed4165b34fa69848d9a711",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/tslibs/ccalendar.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "77fc46603f71793059b09528ddab5e9a9525bbfeb46f6d01aac8dfe85e7a4eae",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/tslibs/conversion.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "dd9694be274a68509d6f3a1bacc313dc92cd022587fde95a6f3764ec5a77b0be",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/tslibs/dtypes.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "00e56b11263f9e75d34372f680e02d47d96c481be3ebe92f48b4a481f4c9d159",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/tslibs/fields.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "85ba6ed9f0a55bf80a681265a0159efeca9c45e2f8dc02a1e41a8871026d1364",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/tslibs/nattype.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "8436535416b477b60de1837c035fec4165d36e352a1af33eb82ff59d32beeb47",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/tslibs/np_datetime.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "0225c3c8bc947436f967ea40374d183e831ca061cd932b74ddb3228e6c8303e2",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/tslibs/offsets.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "6e8ac37b69d6b0ed9294895a8bfce9324c94c6b7e4997fa81be0d2923066d945",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/tslibs/parsing.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "57ec1bb05a20867cec1fe8f98248a5f6de983b38c95d024e0017155e69b2f2c5",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/tslibs/period.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "78acabe490934e615ca6fcc9b816abd9e7361af7f014058a2b741bd59fcaec6b",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/tslibs/strptime.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "e13b0b69c40101b8ab38aefd3a1aa5b25477dc6478dbfc858acb92472aafbcf1",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/tslibs/timedeltas.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "1ae76895c4a20d5fd0aa1eb5d06cad026b92dee6c45d616cb9347f9c2378ba23",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/tslibs/timestamps.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "f47f8e7617f4a9b2694321b261e44779a40e37828ec335ba2e2955fa7e8312c5",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/tslibs/timezones.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "412225f922bb2a8956eeadaf584b5e4698965765a56b65e6bb6d48a8f27f2037",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/tslibs/tzconversion.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "8f423f6566086036021684b31b72f10bf64b5b4360d8c75ab583354343fc368f",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/tslibs/vectorized.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "b7273829df256984fe508b2488d17b81501a947f2b7749b6598088f0b343beb5",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/window/aggregations.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "602f72c2577321953e3b9577c9d091322bbbf763e886b478c1296d34b4e724ad",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/window/indexers.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "e347bfe27acf8641e84ee33313a16372181e487efe56c09545df2a492b684c27",
+      "publisher": null
+    },
+    {
+      "name": "payload/pandas/_libs/writers.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "870e4b32f461871a8c5841d02e3d1c44cfebb46c92e430b2600f6dcfef42083e",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow.libs/msvcp140-0fa7eb792d3fbcf2233e4ea47e9144b9.dll",
+      "status": "Valid",
+      "sha256": "0fa7eb792d3fbcf2233e4ea47e9144b9b1309ba8ed5d4731a72fffa8f4f556d6",
+      "publisher": "CN=Microsoft Windows Software Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/pyarrow.libs/msvcp140_atomic_wait-aa4e4b3f35a38f595be5cf8631717b66.dll",
+      "status": "NotSigned",
+      "sha256": "d8ecedcc568cdbf98221c8128a735b348a7ce052a1c69c75b3ef288418af4830",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/_acero.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "0ab29f508f792961c73c22299c3c5756202df56492ed5ee1fdd30f81e4ca0e22",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/_azurefs.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "ee4bb117b36a8eb10c15da20ef50c090c0e154127ef6134fc1799cfaea3a7b6d",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/_compute.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "bd439ab0250b490c017fe93f91216a78f6e4fdfdc89964c18b0a82588aa724fe",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/_csv.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "5618651363d0bbd679e96cb55ab4260d83798efbb41153ceb5c31a2aef39c825",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/_dataset.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "08166fa06fb5f8644a2255e2c8edc2838b89ff7aeee1137ddcdcbb4f56414012",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/_dataset_orc.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "cabc6f4c441b9e898c1bf03d8800402c807e09cc423098b45690c9616dce7297",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/_dataset_parquet.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "a1efbabddefc0e43f8b3a26073b051b01051a3c99acaac25fdfa781c6900a929",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/_dataset_parquet_encryption.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "42253be49282a5a4c01657b1ce44760e58962d8649389305d79bba53a84736ee",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/_feather.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "581b67e3302e6ec59af9113479a3ad68c2e87ccaf0adb0a298bfa72cb0bcc918",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/_flight.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "3d00b5d195c2b8c2cf5f13c3abcc025cc315eeef0c8caca3f5d827e26632a791",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/_fs.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "5fc42256a35246a861dbf4dffa30c3cd1e8710ff586112f04952c49b2138b53b",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/_gcsfs.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "9cb1f79ac4a5b8ecfff32f418cde40b86fa0c8268832249e70f224afdc5136db",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/_hdfs.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "d8263892a341e9ddd3c5f275a96926ecc0b1442303c54b67989dc9774ceb9e3d",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/_json.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "ae5400907725814dda78752f73b6731a11974e95eddfee91551ad5cd468e0ce8",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/_orc.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "1b7e0c71602f0d0e2f4fcbf4b020b1085c7119aa6278ef7156d2a80c608a9ed1",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/_parquet.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "353133c2e281e119721e1d7722aea075e44ca62181b7bb4543a89073dd78e4bc",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/_parquet_encryption.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "bfb7f7dd4b737915e1181af41dc1bfc4069da6618c74945c0438438adede4522",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/_s3fs.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "1300aab5df27f2925ec99253d2e56805388f9e70b73e89a9120fea79dfafde96",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/_substrait.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "c62c7149745c0fb3d498ada4763d37496ae8dd27642fa5da38fbcdd5b54c7fe5",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/arrow.dll",
+      "status": "NotSigned",
+      "sha256": "f91beb13a5bd96ccefc9701e76b867c6345d9e042ea1765309066a11d7f977ce",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/arrow_acero.dll",
+      "status": "NotSigned",
+      "sha256": "306121e9b475283ced320cece1d756048823ce133d9a8ca739a2356b2aed21bb",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/arrow_compute.dll",
+      "status": "NotSigned",
+      "sha256": "da7c5da3b798778f2d33562108cf415d5d52f4a76f17b90b99476ee13ae746c9",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/arrow_dataset.dll",
+      "status": "NotSigned",
+      "sha256": "075b20ce47f08af3ea20efb8a3e877b1fb04238c04c5ddfe52173be5a7a18252",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/arrow_flight.dll",
+      "status": "NotSigned",
+      "sha256": "46d6f3ea33dc0abbbfe3bcc90020cdbb2ef01638b0fd275ea58fbea91bc1511c",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/arrow_python.dll",
+      "status": "NotSigned",
+      "sha256": "2963dc9ad78b2d26adf6c1bb183b0a1818dd3c345bd758fb8aca9105d1b380ad",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/arrow_python_flight.dll",
+      "status": "NotSigned",
+      "sha256": "e04e3b852d44c6669e73530352c24c293a36f4ca1c351a5e1714951beb52cb89",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/arrow_python_parquet_encryption.dll",
+      "status": "NotSigned",
+      "sha256": "fe971bdb4ae064c9e6937de71f2c06c00518042b0451296f2353ae1d852b57e3",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/arrow_s3.dll",
+      "status": "NotSigned",
+      "sha256": "dd23742133f90680f1018007b6a15981fe762293a24401aa65f3e2b2c4b32b12",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/arrow_substrait.dll",
+      "status": "NotSigned",
+      "sha256": "52db55181aa84fb676ee10417c6995c477a8cfb7c4766e317ec4e007e8bc29d8",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/lib.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "faab2b11bd9fc82bb1cdb9aab53febfa39e1680a61a693636766aff25415ce9f",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyarrow/parquet.dll",
+      "status": "NotSigned",
+      "sha256": "efc41a773c2a7f54ef338c4ced49db76fbc7de5db0c2613593dff850563b935c",
+      "publisher": null
+    },
+    {
+      "name": "payload/pydantic_core/_pydantic_core.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "4e5d4f530f6b453112b1d27186c94710c275d19cf765c1f212d9285d032ed2a4",
+      "publisher": null
+    },
+    {
+      "name": "payload/pyexpat.pyd",
+      "status": "Valid",
+      "sha256": "d615e193d1affcdbfe504e90d3621cbdcff94bf72b79d899126534507fd6d27a",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/python3.dll",
+      "status": "Valid",
+      "sha256": "fb975a606e7fbf74f64260e3f60c3490b4f74a183c0926fd6ed1ac4c52ac7b1c",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/python312.dll",
+      "status": "Valid",
+      "sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/rpds/rpds.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "f2151350525864528ac0664f461ea49444b787834f05a0c96f34fb3ac2690046",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy.libs/libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll",
+      "status": "NotSigned",
+      "sha256": "197ee2fc9b4d071f7e048078cac741151a6585d871061cf5f88c0c73e31963a5",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/_cyutility.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "5d31b649995f6e9fb95e15f2ba35de18618347c33aee07b9b3eab506a2fdbd8f",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/_lib/_ccallback_c.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "4ba005064af61e94ad473f09ba67836523db6773458470a6d8d7e5c1234bbdac",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/_lib/_fpumode.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "227637208fefd2c1e41e57da4a161ed08c9b4a52dcb5e90f6a75f1a9f6afa4e0",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/_lib/_uarray/_uarray.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "5b759f7df1ef9d0f61061ed528f6e9d0fe5c8938729ae9fcc26c557302403a23",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/_lib/messagestream.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "a45ee93e69c84e9c198444df93b6f8ffc4ce09c852f3892137b5b6f6034bae6a",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/cluster/hierarchy/_hierarchy.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "15968b75c9f81d564f8158e8651a099703b7c44981334ea80aaf67502e5920cd",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/cluster/hierarchy/_optimal_leaf_ordering.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "e3d0273bec8f079e1771169e86ac11e0cf2a9d4632130c0386e75a1a779cbcd0",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/cluster/vq/_vq.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "70b06cdc4c39ce88e1d8a4c83c98f03d0c65e4834ef7e277094ed6fd00d667d4",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/fft/_duccfft/pyduccfft.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "18398ec2696b44bda1e57036be146534d916a01fdb82d6632c73472a2dfd49af",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/integrate/_dop.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "63cc8187017f0bd2a5e33b7db7d487bb33ae264befb6861467994653dac1e3b1",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/integrate/_odepack.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "8cec2d7783e804794aa7eecc6eb80e3380b350af35c92bc419b977ef35d901c1",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/integrate/_quadpack.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "03e0ed70dc1910b227f32676d4f4c8621f4b82ab45429e6f167dc582c4c67dd8",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/integrate/_vode.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "3b858a16e3408b25b6d3ef03066aa222e3c50f96e0526966d715a5fb93e17e5d",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/interpolate/_dierckx.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "608680528ee32e54e13316fdd191c6a94e4bf54c64e389bf2b9f59a0ec3f9c2d",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/interpolate/_fitpack.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "af4120e06472c88e2b44beb834a8e249ecc40de777a2d3d7f74508fa8292b8de",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/interpolate/_interpnd.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "c3976f6cef4d797f6ad156435cba96782fd164695beb5d44dae2ebe138eb48d1",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/interpolate/_ppoly.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "a3ef6ca12445cc777e0d07da7890959509e96905701d87b97f368e045fd6bd0d",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/interpolate/_rbfinterp_pythran.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "d2392f5b85d9fbf0d3422ee8a531dd805fcb502d64ab04afb6cb0eb21e03b5f7",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/interpolate/_rgi_cython.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "430673f962ef25cdfe4587915541fc843ab77c99756af741d1cdf6c9dfe12cdf",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/linalg/_batched_linalg.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "4ff2e41e64d34a0f34ca4363d48074451e1e9977bfc366bf0b80d4c2f4a50268",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/linalg/_cythonized_array_utils.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "deab4aaecda674e2b45c4a19742da78dc03f624ce023846417b7a18a8339031f",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/linalg/_decomp_interpolative.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "cd4acc7a49f36691c2aeaa128cbe2bcaa8f85ac71b8cf131ea58ef1291b00166",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/linalg/_decomp_update.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "2bf6c314edd1a8bf354f238415f3295ae464fde97e1f276ca7efcdc177afe546",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/linalg/_fblas.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "4832bd6d4e8f9ba7317985fdfa8656e8661e98ce952ba757671e3c2d236d9389",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/linalg/_flapack.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "ea9fc3ba84abfb7bc1be930d94a237ae494df9ede89a919602d661b606f55138",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/linalg/_internal_matfuncs.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "ad0ec88336620b15d80f8588a212cade3700b90c329c90b26bb10c5d4b8579c8",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/linalg/_linalg_pythran.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "6ac6bea5e09d9f07f9e986bc2edbe2b632cafacdfab9815865573427814a03e4",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/linalg/_matfuncs_sqrtm_triu.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "ea95b4aa9018f7e059ce81047279d5f569d37ff6fb5eccf9da8511d115c4dc00",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/linalg/_solve_toeplitz.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "f7627f12ffc46542802ed6940a7c449589226548d32b8db6dd1c9abc04cd0671",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/linalg/cython_blas.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "3b74e06f76feab1041954f5b3efedee516bd1259cc97846338d9570ebd39c0a5",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/linalg/cython_lapack.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "5f9f5128647dc62ebbf518b8f4993061b01497adf19cf26ffa1021f9db88ca5b",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/ndimage/_nd_image.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "24b51c516e9344dfe459f5fd3932d04049f6ab7f9a131e2789e27c69ea7157fd",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/ndimage/_ni_label.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "94e09844b8a3371f1b523a0aa2ce32ada0e3627456afd1e785c5a5e67849a27a",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/ndimage/_rank_filter_1d.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "77f996dd45d7f2aa4e563340015791c067cda9971bf55dbaebedc117e26e9dc1",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/optimize/_bglu_dense.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "f1932732b5384833a4d36b4ab715e79d36c941d538ad9379445ede7dca77c7ec",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/optimize/_direct.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "7ccd80c266d65fa2a15b7e11dd998f3a8e81937fafc48c9f1ba4786fc867a4d7",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/optimize/_group_columns.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "7b2ea108304b87833e64c3ba9e5e6e8e6421d0d2e8eda15ed5ea91a1d75ecc4a",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/optimize/_highspy/_core.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "e6beb8321a4905c9bd0ba0eec2dfa7e27d76a01ab7d0abeab81fcce9ae6732e1",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/optimize/_highspy/_highs_options.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "8b3ca9f9f5c5c56152bcd757a44c574f2e9c907fda564ed9ff6a5552cdf0cfa6",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/optimize/_lbfgsb.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "3ab8d1a5a2391952c66a4de2126c3f151c7efdaa2e8f340c465bf79b488a2739",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/optimize/_lsap.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "34e851d39d8c07b071e1206752073b86d29e5cfb63001bc611805ac1d0db7772",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/optimize/_lsq/givens_elimination.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "c7a2d232bc5d4e6afed937df153fb36d128f5c2416527f2eb7cc8306ab6bc970",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/optimize/_minpack.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "24fe418dba91526e9aa41cd44902884ba42d63c67261c4c9cab514f608f0ebca",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/optimize/_moduleTNC.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "b6d7facc4f94f9c07bade87ad7e9a096a4b112a2ca56fea9b4bc19ded68d0959",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/optimize/_pava_pybind.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "8b63297bce9cb14ebf4d51ac87cdad1eb27ed3b6f6867524fe06554623baff1d",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/optimize/_slsqplib.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "a108ab846bccb35169dc86b37c14e25a2ec4162b0235ea5282ba28ea057ff011",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/optimize/_trlib/_trlib.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "5a24ca0f7984cfce5ab7b0de61bd4d4f61593d1da1817d4cd168061cee3bc99c",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/optimize/_zeros.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "8d1797a4cf71c48e1c22d38dafeb4cdd9bf882d7c59a16b2d9670a1a0a1808c2",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/sparse/_csparsetools.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "aed673d21bb62c5c21448c954439522629e6aeba99e031ca60f45731358d2162",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/sparse/_sparsetools.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "c582d431dcc2e3f6863de23c1ba875eb88a88b8ba9bda833c15cb0eba306010e",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/sparse/csgraph/_flow.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "ce057155684ca47b9d27c0f7385e272eae38ea433d642e5c357333cdc7528d04",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/sparse/csgraph/_matching.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "9023df3bdaeb6aedb9a10803c14e10cb12afdc58c29e82c753bb364426138a6f",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/sparse/csgraph/_min_spanning_tree.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "18425046fb2de5d66e0c2505ce117ffd8cdd2dc205dfa8b01764f4c2ebccc5ac",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/sparse/csgraph/_reordering.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "573cf78e0d4a66fd11b49b2a33ed020503afb4aece6d703ad08e4830226b6418",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/sparse/csgraph/_shortest_path.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "c26246270d52776546da89396c8126c906d8b6fe9dfb9c011915e1cfa47f4a6c",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/sparse/csgraph/_tools.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "d0f89d2f11afeea1d8ee26b2ff68daebbef7060306e6befc05cadca870a8b09b",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/sparse/csgraph/_traversal.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "4051d206a9080264c95ed2c76e060abd2a7631b34f3a1a4f4fdf7cf0842ad8e1",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/sparse/linalg/_dsolve/_superlu.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "44a265b0bf2b4c6e278799a0de9a34fd7cfffd595cb8733736765402781e18bc",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/sparse/linalg/_eigen/arpack/_arpacklib.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "e984176605364e73cc249bbba86424e52da831e6a148b865c1def3690f3a696f",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/sparse/linalg/_propack.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "faf5c9659a05df0d712632f44baa6acc6537c3f4177eed2015839c701a1b70b1",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/spatial/_ckdtree.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "c7ba13c929c2cc4cf29bec12c35176575dfcd7ab52af3ad850d8262bce0e1cab",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/spatial/_distance_pybind.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "3f7567c238ca2970586ce8a7a22420053c009f9be1113cb2cb59ccbde2411b64",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/spatial/_distance_wrap.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "eb9331555f5e41913cf427588277fd54ae6abb6e84a67feb66e103efcf3d3967",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/spatial/_hausdorff.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "e475c94dbb2e89a0349135be436579c718ba51a288709e183f33ba4a3a4c4698",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/spatial/_qhull.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "0fda7b02882cf95ac6e870b4472837366afe8bb45da148c9c7a91fe7f8678f47",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/spatial/_voronoi.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "c77df5feaf55ab9c54ef5290e6d5af51e3b92729841ea9db1c6ea9f21410cc84",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/spatial/transform/_rigid_transform_cy.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "7243e5be688306c3c024aef4372e8b7cbcb17880edce50838815d55758eec7b1",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/spatial/transform/_rotation_cy.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "3f9c4835b41355056dfc8e9a0070931edd5f7866063ef9623338a20411f14cd9",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/special/_comb.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "b11317038aba00d901591974e3ff3866be148424300e7324684729af94f5d178",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/special/_ellip_harm_2.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "86df2b3aa07f1fb3fa2849d63a0cc133099a518bf164465360099b1f088c5fe5",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/special/_gufuncs.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "3a0b65590282876be90bcbf6c4e7a0e407faab76f2cf8f99fb7adb715d136c65",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/special/_specfun.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "57218e37f6c0ac1da054745868e6e962e210013aa50d614c80850599a1ee9629",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/special/_special_ufuncs.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "7b8968e440aa7d613f0d90f5994f7c72268679409e0ea40685532452383a3cac",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/special/_ufuncs.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "4ee53d84cd5fff84e7c82292aa3e986a91f0309b1952ae800fcb2af68fb2161d",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/special/_ufuncs_cxx.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "11a9cdb4608a02bfef01f68f73aa033ba0e6474a2d9527cd300f0410e9c87f46",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/special/cython_special.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "4f7b6a5e901044b8ee82bf45a09129598da71478c962e661127cee0549fb9e9f",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/stats/_ansari_swilk_statistics.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "6bd2d42b8e6d22a1d4c4ec4af90aee02b8dc6fbaeb0acd62a6319c0797d4b3d5",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/stats/_biasedurn.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "6cd89cd9c564e82d07576ccfc7c9447df4ed2e4efce6060228ea6198dcb5d6e7",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/stats/_levy_stable/levyst.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "17265c24b0978d827b8366f706a54cb005fc8939422cbf0405443bbc66435b4a",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/stats/_qmc_cy.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "46cd196028df91704be4ea927178425cb5d83b5041c8cd190163fe038c8ced29",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/stats/_qmvnt_cy.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "9b9b0cc4916000266c426460d99c8f1bb9388727ba029bda6cf19d7c78cf607e",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/stats/_rcont/rcont.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "fcfeb902482d2ed3f1cf8733c0e86df4fa9210b51e18bd39b3b34b1e1bace8b9",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/stats/_sobol.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "ee5fcd62c8d7f327aaff3d43ee84ac95d5c507ffcfa795d2eeaba615a33f504a",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/stats/_stats.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "93d050e77912aec0db0cae5d283298a3c0c69910e7e8918a2043e877a632d3a9",
+      "publisher": null
+    },
+    {
+      "name": "payload/scipy/stats/_stats_pythran.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "94a6b599baacd810a57746517ffc56741a9173defd611983553204ffd3ad0128",
+      "publisher": null
+    },
+    {
+      "name": "payload/select.pyd",
+      "status": "Valid",
+      "sha256": "d4d7181b11db0bd22a6cd5cda6f8583d1f5c77615fd0a6ca33350619d6e0438a",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/sklearn/.libs/msvcp140.dll",
+      "status": "Valid",
+      "sha256": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685",
+      "publisher": "CN=Microsoft Windows Software Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/sklearn/.libs/vcomp140.dll",
+      "status": "Valid",
+      "sha256": "294397f642d824a97de354aa625f993a97f34d729eca1bde56d5a897ae574888",
+      "publisher": "CN=Microsoft Windows Software Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/sklearn/__check_build/_check_build.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "f726f550a0c5ce6a4a7c7e17cc73b645a7b01b14f30e13a9cb8c1aed0fd7fa09",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/_cyutility.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "b6734c56f55e66754dcf7dc50b9b7fd0124c5a2ed824881505b706731939e9d7",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/_isotonic.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "711ef2ca9da5038bb3b7565b74b1775781ec44e63a295610ec8a5aa7b411883a",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/_loss/_loss.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "61a988ba73ed18c8ab7b0eb1356da0595ad442d1ef33386792ab90e7ab0e275c",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/cluster/_dbscan_inner.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "8de2a477cc5fadf119ce86c71ad4cf89f8052228bcca82ab74cceadae478d509",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/cluster/_hdbscan/_linkage.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "fa3edb7cfd6c9d68ba745330890f14b268679adc9960b819114ad9819ebf0c78",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/cluster/_hdbscan/_reachability.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "c422462eae2c8ae3017de8bf810183641a5d90e7fd2bc8809406fb967c46f339",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/cluster/_hdbscan/_tree.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "b74f73892d93d27ff8439146d7bdd65a5004eea5adabc0dc67f2ea6796b10347",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/cluster/_hierarchical_fast.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "e403b1f3143da1cb9ac37bf3371046476fe6a2dd0924fe1a38182bad059c168e",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/cluster/_k_means_common.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "f66cd83d8e4552e75cfb73f315b7287a61082a4fef2eb5984ae98ed7940cc0ee",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/cluster/_k_means_elkan.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "985f272b7a24f6aa50294ae92b4c78509ead083aa25e038231a958096ea6c13f",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/cluster/_k_means_lloyd.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "6e2c14777d4bf2f6216f37ca59484c41f8ae6f28d7ea78854be09ba8480b141e",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/cluster/_k_means_minibatch.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "de9c00890b44e6e12124e850c5878619e7bbdd4c502b4f3dff798d8bf9891e9e",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/decomposition/_cdnmf_fast.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "835bee174fba837cd96bd6f9e5e9d4c38033cbcf05d6adbf87b86671fd4d840f",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/decomposition/_online_lda_fast.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "a4adc271d058f03152af92b6e554611715bf9ce164677519358f1a3f1d88ae31",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/feature_extraction/_hashing_fast.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "2cb6bb778fe101aaf05f3863b17d18067bfe994ef0807eae343592668a772193",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/linear_model/_cd_fast.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "448e71401ea6d8344be0ca7b4516161db20c2ce8f4ecb8781c9901511e81df82",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/linear_model/_sag_fast.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "4fc19b5c6c0ceaeec0494b6d1dda510cbe9d513b78616dd2cbb739f738dddd15",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/linear_model/_sgd_fast.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "5df24c05c0199f2a8ab24edb65987f4db72a7ebd0d1995a0e3ba17fd66340bb4",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/manifold/_barnes_hut_tsne.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "01c455f8b9b3fb9ec5e1a1d5f47ff3c4b8e2b0c43661d8070095b9be2bb66082",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/manifold/_utils.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "0f68a11d4de511629097d4aa04dba0fb5b789905efdf1a798637e08acde5c447",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/metrics/_dist_metrics.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "98af9e799b87380e4a706f382a5ef166982b75d60d75f074916681466dfcb680",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/metrics/_pairwise_distances_reduction/_argkmin.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "5a6b651cf934de0ebf29e21696a791669ec46f339745792bc9b4f36c8b5c03d9",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/metrics/_pairwise_distances_reduction/_argkmin_classmode.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "444e47de47690dd1ceaf1a1085623c4490f8f9377a327601a0496df076be0a0e",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/metrics/_pairwise_distances_reduction/_base.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "112a3168013ba4450234a34130a0189525bbacdfaa65376018b3afd5958e4893",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/metrics/_pairwise_distances_reduction/_datasets_pair.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "2b035bb3eee1e3eee1431b37dd49935abac3bbe14f6dc311a79b03ec213fc815",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/metrics/_pairwise_distances_reduction/_middle_term_computer.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "7e51a6abf4a7b991f204b6181ee99fe0b7fe3bb84aaa1dbf59b29ecbcfc892ad",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/metrics/_pairwise_distances_reduction/_radius_neighbors.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "357a6eff1573595eea749d501ac6acff454751ce03d9209e9ad2e1aff6a1ba66",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/metrics/_pairwise_distances_reduction/_radius_neighbors_classmode.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "e25705fdf83dc9fdc2f3c9f4b1f47e1d2c11396fbfc080724ca01bde7d4d3a58",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/metrics/_pairwise_fast.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "97464af785958b9bc54eb41ae6d9d61254d0edc56302bf606527d8a822555d46",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/metrics/cluster/_expected_mutual_info_fast.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "34b2f0a9f4eb46fb7dfed8bc776f6cb0b1b88c3a99694002d211c41f9c7e65f7",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/neighbors/_ball_tree.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "5f5c878ad0f266753f90a7cd90a6b8b2737058730d35552ed639dc98be69ce18",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/neighbors/_kd_tree.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "abf3393f582f831c30b052e1834018a83878c58d023dd51f455eb985f23edfec",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/neighbors/_partition_nodes.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "ceab0b17f39bf16d1088c01033196f5981b65500110a2b14823c63336aa249b7",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/neighbors/_quad_tree.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "529b851653bc9cf393637a00b81aa8492aa4847e5815350ff4a4d769fb9279ef",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/preprocessing/_csr_polynomial_expansion.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "2f37e342e2c69dd05119f74c1186f28cfd9e6b08fc4b0ad9cc97d99a82a4f6c7",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/preprocessing/_target_encoder_fast.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "9dc034b117a312050bfaa20d4bf547a695a09acdfab7e8b1c1f60fd785435102",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/svm/_liblinear.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "022118301bc70578dade166be9c7d66783cb7dbfdd8783b02ff0b318075854a1",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/svm/_libsvm.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "a966c785b0343e216fb9d49915c994276056151f7392279f665115a1453286f9",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/svm/_libsvm_sparse.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "c3ba12c27a2dde748a269110b1103c150ca08822304c4c7e8e7ac5ef5483d6a2",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/tree/_criterion.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "47c02fc26db979b75f5cea2dbc34df97a84fc813f65ff914d7d9f2f4313dfc1c",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/tree/_partitioner.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "62ce6503ff81655b77f3cb7b1ddc17565c857433f69c165949ef17752fe33887",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/tree/_splitter.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "d6827fce4c5fdc6d1f015850d5714a3788861eddb70b6bc34159b5c0abb44a97",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/tree/_tree.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "045d77285ba590d4e264145971e8160b05d629149a1902d93b1da0e2421895f7",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/tree/_utils.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "cb5d74de6cc13bfadd4a6977e6ebd14275a05c46b5627dc7da72a6e9e018449e",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/utils/_cython_blas.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "1d60ec27d86c65d5c3ed527f724748de3bcfcd580e589536534db97d76fb1a21",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/utils/_fast_dict.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "32777541e1c72e1f55e834f8b857d0401e3e6a7452c89bb0467d46a07f3ec7b2",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/utils/_isfinite.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "6fdcb4e36edfc73b70883276c2151705f84d18e040e15d00bce9537957fa2455",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/utils/_openmp_helpers.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "aafddf37225d56ecbc1842e90f5d45a855ba1988f8bcc30f67d3a3cebf98e700",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/utils/_random.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "7d70a2fe6982888e07c275119e2573b2c9b5f1fbfde4bea1f57e20e1c4ef64ed",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/utils/_seq_dataset.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "ed6f8774ede14195e741f5a00deec084db39f2d5fe70c9027d05473e23e6e701",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/utils/_sorting.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "3fcc19054b920f4384dd3fb893bbdbaefeb700eff1021fafbc73e2a8e5515f65",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/utils/_typedefs.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "8caf7db8a6369caefe3f60d97b67501ea2bb19eae4c486c9b234ea963cef7032",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/utils/_vector_sentinel.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "b57631e0407adb64ba6f77dbea470022deca95c6147ec8706de090b683f6c35f",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/utils/_weight_vector.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "635e864aced6ae64503e19ecc3af39fe56e55a5ca4a8d33d88b4453acffea79b",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/utils/arrayfuncs.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "94cf1b7061089c9db213a9f033f8c0b71a64a7da58b50c524181066b526684e4",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/utils/murmurhash.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "0a3d9651c3262817c7e42719157a7bf5a5e8a88c7479f36fec89daa4d78054e7",
+      "publisher": null
+    },
+    {
+      "name": "payload/sklearn/utils/sparsefuncs_fast.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "20bca2ca0d669184df5f33fd68b3baa717a4cdc4dc0a9e3ea61be40c57ebe2d7",
+      "publisher": null
+    },
+    {
+      "name": "payload/sqlite3.dll",
+      "status": "Valid",
+      "sha256": "8daa45684bf6688fca28d956b2e8942f2fa98f656675ce68e6d61dd869848a7a",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/ucrtbase.dll",
+      "status": "Valid",
+      "sha256": "2e5fb14b7bf8540278f3614a12f0226e56a7cc9e64b81cbd976c6fcf2f71cbfb",
+      "publisher": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    {
+      "name": "payload/unicodedata.pyd",
+      "status": "Valid",
+      "sha256": "208ee1cd3cbad0828433ca7246b05be2b1ff5569983d27d296c0b38888585488",
+      "publisher": "CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US"
+    },
+    {
+      "name": "payload/websockets/speedups.cp312-win_amd64.pyd",
+      "status": "NotSigned",
+      "sha256": "3529146aa3008abc8259a07b945ede5c4712e96130416b2330e33924156f793f",
+      "publisher": null
+    }
+  ]
+}

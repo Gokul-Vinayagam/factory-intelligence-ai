@@ -7,6 +7,13 @@ That release is unsigned. Its functional tests passed on Windows Server 2022,
 but that runner did not test Smart App Control enforcement on Windows 11.
 The block is unresolved. A checksum proves file integrity, not publisher trust.
 
+The [Windows audit of preview 2](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49957176427)
+checked **326 native binaries: 247 NotSigned, 79 Valid**. The outer EXE is NotSigned.
+The input checksum matched the published download. Full per-file results:
+[windows-trust-preview2.json](../tests/results/windows-trust-preview2.json).
+This is signature evidence, not a diagnosis of the exact blocked module on the
+owner's PC; that requires the device's CodeIntegrity event details.
+
 Microsoft recommends trusted code signing and testing every loaded binary under
 Smart App Control. A self-signed certificate, renamed EXE, new icon or repackaging
 does not establish public trust. This project does not alter Windows security
@@ -31,7 +38,11 @@ The dedicated **Audit Windows release signatures** workflow inspects the exact
 reported release, pinned by its SHA-256, without rebuilding or executing it.
 The regular Windows workflow audits future builds and holds unsigned releases.
 An audit workflow succeeding means the audit completed; inspect its JSON results
-to learn whether signatures are valid.
+to learn whether signatures are valid. The updated Windows workflow completed on
+17 December 2026: functional checks passed and release publication was skipped
+because 247 signatures were missing. [Observed run](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49957176520).
+The full CI suite also passed: 126 tests, 95.58% core coverage, offline and Docker
+restart checks with 502 records retained. These results do not resolve the trust blocker.
 
 ## Free options and their limits
 

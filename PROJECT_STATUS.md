@@ -18,7 +18,22 @@ Windows 11 Smart App Control compatibility; this remains unresolved.
 New build-time auditing checks the wrapper and bundled native binaries and holds
 automated publication unless every signature is valid. No paid service or security
 policy changes were introduced. [Trust policy and free options](docs/WINDOWS_TRUST.md).
-The existing release audit and updated CI results are pending.
+The [existing release audit completed](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49957176427):
+**326 native binaries checked, 247 NotSigned, 79 Valid; outer EXE NotSigned**.
+The input SHA-256 matches preview 2. [Per-file evidence](tests/results/windows-trust-preview2.json).
+The workflow succeeded at collecting evidence; the signatures did not pass the
+publication gate. Smart App Control enforcement remains untested on a target device.
+Updated [full CI passed](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49957176461):
+**126 tests, 95.58% core coverage**, lint/format, offline browser, retrieval/capacity
+checks and Docker build/restart/backup with 502 records retained.
+The [Windows build and runtime checks passed](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/actions/runs/49957176520)
+with all six pages, backup and 502 records retained after restart; zero external
+requests were observed. Its signature audit again found 247 unsigned native binaries.
+**Publication was correctly skipped** and the hold explanation succeeded. No new
+release is presented as a fix. Verified source: `b12c5b4612bfa5e296320d4c5838bb9d45ab2fb0`.
+Final evidence/documentation-only changes skip a redundant CI run. Free signing
+requires external project approval and adequate dependency coverage; no application
+has been submitted and no credentials, purchases or Windows policy changes were made.
 
 - Published [Factory-Intelligence-AI.exe](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/releases/download/v0.4.0-windows.2/Factory-Intelligence-AI.exe)
   in [Windows preview 2](https://github.com/Gokul-Vinayagam/factory-intelligence-ai/releases/tag/v0.4.0-windows.2):
